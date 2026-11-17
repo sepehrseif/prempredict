@@ -88,6 +88,7 @@ You can also document commands to lint the code or run tests. These steps help t
 - Miguel Rotunno
 - Omar Moussa
 - Abulfazl Muhammadi
+- Sepehr Seif
 
 ## License
 For open source projects, say how it is licensed.
