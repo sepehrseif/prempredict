@@ -1,0 +1,381 @@
+Date,HomeTeam,AwayTeam,FTR
+2023-08-11,Burnley,Man City,A
+2023-08-12,Arsenal,Nott'm Forest,H
+2023-08-12,Bournemouth,West Ham,D
+2023-08-12,Brighton,Luton,H
+2023-08-12,Everton,Fulham,A
+2023-08-12,Sheffield United,Crystal Palace,A
+2023-08-12,Newcastle,Aston Villa,H
+2023-08-13,Brentford,Tottenham,D
+2023-08-13,Chelsea,Liverpool,D
+2023-08-14,Man United,Wolves,H
+2023-08-18,Nott'm Forest,Sheffield United,H
+2023-08-19,Fulham,Brentford,A
+2023-08-19,Liverpool,Bournemouth,H
+2023-08-19,Wolves,Brighton,A
+2023-08-19,Tottenham,Man United,H
+2023-08-19,Man City,Newcastle,H
+2023-08-20,Aston Villa,Everton,H
+2023-08-20,West Ham,Chelsea,H
+2023-08-21,Crystal Palace,Arsenal,A
+2023-08-25,Chelsea,Luton,H
+2023-08-26,Bournemouth,Tottenham,A
+2023-08-26,Arsenal,Fulham,D
+2023-08-26,Brentford,Crystal Palace,D
+2023-08-26,Everton,Wolves,A
+2023-08-26,Man United,Nott'm Forest,H
+2023-08-26,Brighton,West Ham,A
+2023-08-27,Burnley,Aston Villa,A
+2023-08-27,Sheffield United,Man City,A
+2023-08-27,Newcastle,Liverpool,A
+2023-09-01,Luton,West Ham,A
+2023-09-02,Sheffield United,Everton,D
+2023-09-02,Brentford,Bournemouth,D
+2023-09-02,Burnley,Tottenham,A
+2023-09-02,Chelsea,Nott'm Forest,A
+2023-09-02,Man City,Fulham,H
+2023-09-02,Brighton,Newcastle,H
+2023-09-03,Crystal Palace,Wolves,H
+2023-09-03,Liverpool,Aston Villa,H
+2023-09-03,Arsenal,Man United,H
+2023-09-16,Wolves,Liverpool,A
+2023-09-16,Aston Villa,Crystal Palace,H
+2023-09-16,Fulham,Luton,H
+2023-09-16,Man United,Brighton,A
+2023-09-16,Tottenham,Sheffield United,H
+2023-09-16,West Ham,Man City,A
+2023-09-16,Newcastle,Brentford,H
+2023-09-17,Bournemouth,Chelsea,D
+2023-09-17,Everton,Arsenal,A
+2023-09-18,Nott'm Forest,Burnley,D
+2023-09-23,Crystal Palace,Fulham,D
+2023-09-23,Luton,Wolves,D
+2023-09-23,Man City,Nott'm Forest,H
+2023-09-23,Brentford,Everton,A
+2023-09-23,Burnley,Man United,A
+2023-09-24,Arsenal,Tottenham,D
+2023-09-24,Brighton,Bournemouth,H
+2023-09-24,Chelsea,Aston Villa,A
+2023-09-24,Liverpool,West Ham,H
+2023-09-24,Sheffield United,Newcastle,A
+2023-09-30,Aston Villa,Brighton,H
+2023-09-30,Bournemouth,Arsenal,A
+2023-09-30,Everton,Luton,A
+2023-09-30,Man United,Crystal Palace,A
+2023-09-30,Newcastle,Burnley,H
+2023-09-30,West Ham,Sheffield United,H
+2023-09-30,Wolves,Man City,H
+2023-09-30,Tottenham,Liverpool,H
+2023-10-01,Nott'm Forest,Brentford,D
+2023-10-02,Fulham,Chelsea,A
+2023-10-03,Luton,Burnley,A
+2023-10-07,Luton,Tottenham,A
+2023-10-07,Burnley,Chelsea,A
+2023-10-07,Everton,Bournemouth,H
+2023-10-07,Fulham,Sheffield United,H
+2023-10-07,Man United,Brentford,H
+2023-10-07,Crystal Palace,Nott'm Forest,D
+2023-10-08,Brighton,Liverpool,D
+2023-10-08,West Ham,Newcastle,D
+2023-10-08,Wolves,Aston Villa,D
+2023-10-08,Arsenal,Man City,H
+2023-10-21,Liverpool,Everton,H
+2023-10-21,Bournemouth,Wolves,A
+2023-10-21,Brentford,Burnley,H
+2023-10-21,Man City,Brighton,H
+2023-10-21,Newcastle,Crystal Palace,H
+2023-10-21,Nott'm Forest,Luton,D
+2023-10-21,Chelsea,Arsenal,D
+2023-10-21,Sheffield United,Man United,A
+2023-10-22,Aston Villa,West Ham,H
+2023-10-23,Tottenham,Fulham,H
+2023-10-27,Crystal Palace,Tottenham,A
+2023-10-28,Chelsea,Brentford,A
+2023-10-28,Arsenal,Sheffield United,H
+2023-10-28,Bournemouth,Burnley,H
+2023-10-28,Wolves,Newcastle,D
+2023-10-29,West Ham,Everton,A
+2023-10-29,Aston Villa,Luton,H
+2023-10-29,Brighton,Fulham,D
+2023-10-29,Liverpool,Nott'm Forest,H
+2023-10-29,Man United,Man City,A
+2023-11-04,Fulham,Man United,A
+2023-11-04,Brentford,West Ham,H
+2023-11-04,Burnley,Crystal Palace,A
+2023-11-04,Everton,Brighton,D
+2023-11-04,Man City,Bournemouth,H
+2023-11-04,Sheffield United,Wolves,H
+2023-11-04,Newcastle,Arsenal,H
+2023-11-05,Nott'm Forest,Aston Villa,H
+2023-11-05,Luton,Liverpool,D
+2023-11-06,Tottenham,Chelsea,A
+2023-11-11,Wolves,Tottenham,H
+2023-11-11,Arsenal,Burnley,H
+2023-11-11,Crystal Palace,Everton,A
+2023-11-11,Man United,Luton,H
+2023-11-11,Bournemouth,Newcastle,H
+2023-11-12,Aston Villa,Fulham,H
+2023-11-12,Brighton,Sheffield United,D
+2023-11-12,Liverpool,Brentford,H
+2023-11-12,West Ham,Nott'm Forest,H
+2023-11-12,Chelsea,Man City,D
+2023-11-25,Man City,Liverpool,D
+2023-11-25,Burnley,West Ham,A
+2023-11-25,Luton,Crystal Palace,H
+2023-11-25,Newcastle,Chelsea,H
+2023-11-25,Nott'm Forest,Brighton,A
+2023-11-25,Sheffield United,Bournemouth,A
+2023-11-25,Brentford,Arsenal,A
+2023-11-26,Tottenham,Aston Villa,A
+2023-11-26,Everton,Man United,A
+2023-11-27,Fulham,Wolves,H
+2023-12-02,Arsenal,Wolves,H
+2023-12-02,Brentford,Luton,H
+2023-12-02,Burnley,Sheffield United,H
+2023-12-02,Nott'm Forest,Everton,A
+2023-12-02,Newcastle,Man United,H
+2023-12-03,Bournemouth,Aston Villa,D
+2023-12-03,Chelsea,Brighton,H
+2023-12-03,Liverpool,Fulham,H
+2023-12-03,West Ham,Crystal Palace,D
+2023-12-03,Man City,Tottenham,D
+2023-12-05,Wolves,Burnley,H
+2023-12-05,Luton,Arsenal,A
+2023-12-06,Brighton,Brentford,H
+2023-12-06,Crystal Palace,Bournemouth,A
+2023-12-06,Fulham,Nott'm Forest,H
+2023-12-06,Sheffield United,Liverpool,A
+2023-12-06,Aston Villa,Man City,H
+2023-12-06,Man United,Chelsea,H
+2023-12-07,Everton,Newcastle,H
+2023-12-07,Tottenham,West Ham,A
+2023-12-09,Crystal Palace,Liverpool,A
+2023-12-09,Brighton,Burnley,D
+2023-12-09,Man United,Bournemouth,A
+2023-12-09,Sheffield United,Brentford,H
+2023-12-09,Wolves,Nott'm Forest,D
+2023-12-09,Aston Villa,Arsenal,H
+2023-12-10,Everton,Chelsea,H
+2023-12-10,Fulham,West Ham,H
+2023-12-10,Luton,Man City,A
+2023-12-10,Tottenham,Newcastle,H
+2023-12-15,Nott'm Forest,Tottenham,A
+2023-12-16,Chelsea,Sheffield United,H
+2023-12-16,Man City,Crystal Palace,D
+2023-12-16,Newcastle,Fulham,H
+2023-12-16,Burnley,Everton,A
+2023-12-17,Arsenal,Brighton,H
+2023-12-17,Brentford,Aston Villa,A
+2023-12-17,West Ham,Wolves,H
+2023-12-17,Liverpool,Man United,D
+2023-12-21,Crystal Palace,Brighton,D
+2023-12-22,Aston Villa,Sheffield United,D
+2023-12-23,West Ham,Man United,H
+2023-12-23,Fulham,Burnley,A
+2023-12-23,Luton,Newcastle,H
+2023-12-23,Nott'm Forest,Bournemouth,A
+2023-12-23,Tottenham,Everton,H
+2023-12-23,Liverpool,Arsenal,D
+2023-12-24,Wolves,Chelsea,H
+2023-12-26,Newcastle,Nott'm Forest,A
+2023-12-26,Bournemouth,Fulham,H
+2023-12-26,Sheffield United,Luton,A
+2023-12-26,Burnley,Liverpool,A
+2023-12-26,Man United,Aston Villa,H
+2023-12-27,Brentford,Wolves,A
+2023-12-27,Chelsea,Crystal Palace,H
+2023-12-27,Everton,Man City,A
+2023-12-28,Brighton,Tottenham,H
+2023-12-28,Arsenal,West Ham,A
+2023-12-30,Luton,Chelsea,A
+2023-12-30,Aston Villa,Burnley,H
+2023-12-30,Crystal Palace,Brentford,H
+2023-12-30,Man City,Sheffield United,H
+2023-12-30,Wolves,Everton,H
+2023-12-30,Nott'm Forest,Man United,H
+2023-12-31,Fulham,Arsenal,H
+2023-12-31,Tottenham,Bournemouth,H
+2024-01-01,Liverpool,Newcastle,H
+2024-01-02,West Ham,Brighton,D
+2024-01-12,Burnley,Luton,D
+2024-01-13,Chelsea,Fulham,H
+2024-01-13,Newcastle,Man City,A
+2024-01-14,Everton,Aston Villa,D
+2024-01-14,Man United,Tottenham,D
+2024-01-20,Arsenal,Crystal Palace,H
+2024-01-20,Brentford,Nott'm Forest,H
+2024-01-21,Sheffield United,West Ham,D
+2024-01-21,Bournemouth,Liverpool,A
+2024-01-22,Brighton,Wolves,D
+2024-01-30,Nott'm Forest,Arsenal,A
+2024-01-30,Fulham,Everton,D
+2024-01-30,Luton,Brighton,H
+2024-01-30,Crystal Palace,Sheffield United,H
+2024-01-30,Aston Villa,Newcastle,A
+2024-01-31,Man City,Burnley,H
+2024-01-31,Tottenham,Brentford,H
+2024-01-31,Liverpool,Chelsea,H
+2024-02-01,West Ham,Bournemouth,D
+2024-02-01,Wolves,Man United,A
+2024-02-03,Everton,Tottenham,D
+2024-02-03,Brighton,Crystal Palace,H
+2024-02-03,Burnley,Fulham,D
+2024-02-03,Newcastle,Luton,D
+2024-02-03,Sheffield United,Aston Villa,A
+2024-02-04,Bournemouth,Nott'm Forest,D
+2024-02-04,Chelsea,Wolves,A
+2024-02-04,Man United,West Ham,H
+2024-02-04,Arsenal,Liverpool,H
+2024-02-05,Brentford,Man City,A
+2024-02-10,Man City,Everton,H
+2024-02-10,Fulham,Bournemouth,H
+2024-02-10,Liverpool,Burnley,H
+2024-02-10,Luton,Sheffield United,A
+2024-02-10,Tottenham,Brighton,H
+2024-02-10,Wolves,Brentford,A
+2024-02-10,Nott'm Forest,Newcastle,A
+2024-02-11,West Ham,Arsenal,A
+2024-02-11,Aston Villa,Man United,A
+2024-02-12,Crystal Palace,Chelsea,A
+2024-02-17,Brentford,Liverpool,A
+2024-02-17,Burnley,Arsenal,A
+2024-02-17,Fulham,Aston Villa,A
+2024-02-17,Newcastle,Bournemouth,D
+2024-02-17,Nott'm Forest,West Ham,H
+2024-02-17,Tottenham,Wolves,A
+2024-02-17,Man City,Chelsea,D
+2024-02-18,Sheffield United,Brighton,A
+2024-02-18,Luton,Man United,A
+2024-02-19,Everton,Crystal Palace,D
+2024-02-20,Man City,Brentford,H
+2024-02-21,Liverpool,Luton,H
+2024-02-24,Aston Villa,Nott'm Forest,H
+2024-02-24,Brighton,Everton,D
+2024-02-24,Crystal Palace,Burnley,H
+2024-02-24,Man United,Fulham,A
+2024-02-24,Bournemouth,Man City,A
+2024-02-24,Arsenal,Newcastle,H
+2024-02-25,Wolves,Sheffield United,H
+2024-02-26,West Ham,Brentford,H
+2024-03-02,Brentford,Chelsea,D
+2024-03-02,Everton,West Ham,A
+2024-03-02,Fulham,Brighton,H
+2024-03-02,Newcastle,Wolves,H
+2024-03-02,Nott'm Forest,Liverpool,A
+2024-03-02,Tottenham,Crystal Palace,H
+2024-03-02,Luton,Aston Villa,A
+2024-03-03,Burnley,Bournemouth,A
+2024-03-03,Man City,Man United,H
+2024-03-04,Sheffield United,Arsenal,A
+2024-03-09,Man United,Everton,H
+2024-03-09,Bournemouth,Sheffield United,D
+2024-03-09,Crystal Palace,Luton,D
+2024-03-09,Wolves,Fulham,H
+2024-03-09,Arsenal,Brentford,H
+2024-03-10,Aston Villa,Tottenham,A
+2024-03-10,Brighton,Nott'm Forest,H
+2024-03-10,West Ham,Burnley,D
+2024-03-10,Liverpool,Man City,D
+2024-03-11,Chelsea,Newcastle,H
+2024-03-13,Bournemouth,Luton,H
+2024-03-16,Burnley,Brentford,H
+2024-03-16,Luton,Nott'm Forest,D
+2024-03-16,Fulham,Tottenham,H
+2024-03-17,West Ham,Aston Villa,D
+2024-03-30,Newcastle,West Ham,H
+2024-03-30,Bournemouth,Everton,H
+2024-03-30,Chelsea,Burnley,D
+2024-03-30,Nott'm Forest,Crystal Palace,D
+2024-03-30,Sheffield United,Fulham,D
+2024-03-30,Tottenham,Luton,H
+2024-03-30,Aston Villa,Wolves,H
+2024-03-30,Brentford,Man United,D
+2024-03-31,Liverpool,Brighton,H
+2024-03-31,Man City,Arsenal,D
+2024-04-02,Newcastle,Everton,D
+2024-04-02,Nott'm Forest,Fulham,H
+2024-04-02,Bournemouth,Crystal Palace,H
+2024-04-02,Burnley,Wolves,D
+2024-04-02,West Ham,Tottenham,D
+2024-04-03,Arsenal,Luton,H
+2024-04-03,Brentford,Brighton,D
+2024-04-03,Man City,Aston Villa,H
+2024-04-04,Liverpool,Sheffield United,H
+2024-04-04,Chelsea,Man United,H
+2024-04-06,Crystal Palace,Man City,A
+2024-04-06,Aston Villa,Brentford,D
+2024-04-06,Everton,Burnley,H
+2024-04-06,Fulham,Newcastle,A
+2024-04-06,Luton,Bournemouth,H
+2024-04-06,Wolves,West Ham,A
+2024-04-06,Brighton,Arsenal,A
+2024-04-07,Man United,Liverpool,D
+2024-04-07,Sheffield United,Chelsea,D
+2024-04-07,Tottenham,Nott'm Forest,H
+2024-04-13,Newcastle,Tottenham,H
+2024-04-13,Brentford,Sheffield United,H
+2024-04-13,Burnley,Brighton,D
+2024-04-13,Man City,Luton,H
+2024-04-13,Nott'm Forest,Wolves,D
+2024-04-13,Bournemouth,Man United,D
+2024-04-14,Liverpool,Crystal Palace,A
+2024-04-14,West Ham,Fulham,A
+2024-04-14,Arsenal,Aston Villa,A
+2024-04-15,Chelsea,Everton,H
+2024-04-20,Luton,Brentford,A
+2024-04-20,Sheffield United,Burnley,A
+2024-04-20,Wolves,Arsenal,A
+2024-04-21,Everton,Nott'm Forest,H
+2024-04-21,Aston Villa,Bournemouth,H
+2024-04-21,Crystal Palace,West Ham,H
+2024-04-21,Fulham,Liverpool,A
+2024-04-23,Arsenal,Chelsea,H
+2024-04-24,Wolves,Bournemouth,A
+2024-04-24,Crystal Palace,Newcastle,H
+2024-04-24,Everton,Liverpool,H
+2024-04-24,Man United,Sheffield United,H
+2024-04-25,Brighton,Man City,A
+2024-04-27,West Ham,Liverpool,D
+2024-04-27,Fulham,Crystal Palace,D
+2024-04-27,Man United,Burnley,D
+2024-04-27,Newcastle,Sheffield United,H
+2024-04-27,Wolves,Luton,H
+2024-04-27,Everton,Brentford,H
+2024-04-27,Aston Villa,Chelsea,D
+2024-04-28,Bournemouth,Brighton,H
+2024-04-28,Tottenham,Arsenal,A
+2024-04-28,Nott'm Forest,Man City,A
+2024-05-02,Chelsea,Tottenham,H
+2024-05-03,Luton,Everton,D
+2024-05-04,Arsenal,Bournemouth,H
+2024-05-04,Brentford,Fulham,D
+2024-05-04,Burnley,Newcastle,A
+2024-05-04,Sheffield United,Nott'm Forest,A
+2024-05-04,Man City,Wolves,H
+2024-05-05,Brighton,Aston Villa,H
+2024-05-05,Chelsea,West Ham,H
+2024-05-05,Liverpool,Tottenham,H
+2024-05-06,Crystal Palace,Man United,H
+2024-05-11,Fulham,Man City,A
+2024-05-11,Bournemouth,Brentford,A
+2024-05-11,Everton,Sheffield United,H
+2024-05-11,Newcastle,Brighton,D
+2024-05-11,Tottenham,Burnley,H
+2024-05-11,West Ham,Luton,H
+2024-05-11,Wolves,Crystal Palace,A
+2024-05-11,Nott'm Forest,Chelsea,A
+2024-05-12,Man United,Arsenal,A
+2024-05-13,Aston Villa,Liverpool,D
+2024-05-14,Tottenham,Man City,A
+2024-05-15,Brighton,Chelsea,A
+2024-05-15,Man United,Newcastle,H
+2024-05-19,Arsenal,Everton,H
+2024-05-19,Brentford,Newcastle,A
+2024-05-19,Brighton,Man United,A
+2024-05-19,Burnley,Nott'm Forest,A
+2024-05-19,Chelsea,Bournemouth,H
+2024-05-19,Crystal Palace,Aston Villa,H
+2024-05-19,Liverpool,Wolves,H
+2024-05-19,Luton,Fulham,A
+2024-05-19,Man City,West Ham,H
+2024-05-19,Sheffield United,Tottenham,A
