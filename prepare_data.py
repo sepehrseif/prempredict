@@ -18,9 +18,14 @@ matches = original[columns].copy()
 for column in columns:
     matches[column] = matches[column].str.strip()
 
-# Check for missing values
-if matches.isna().any().any() or matches.eq("").any().any():
-    raise ValueError("Missing values found.")
+# Treat empty text as missing
+matches = matches.replace("", pd.NA)
+
+# Remove rows with missing information
+before = len(matches)
+matches = matches.dropna(subset=columns).copy()
+
+print(f"Removed incomplete matches: {before - len(matches)}")
 
 # Convert the date column
 matches["Date"] = pd.to_datetime(
