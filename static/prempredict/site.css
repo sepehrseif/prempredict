@@ -59,7 +59,7 @@ body {
   color: var(--accent);
 }
 
-.login-layout {
+.auth-layout {
   display: grid;
   grid-template-columns: 1fr 0.95fr;
   max-width: 59rem;
@@ -70,7 +70,7 @@ body {
   background: var(--surface);
 }
 
-.login-panel {
+.auth-panel {
   padding: clamp(2rem, 5.5vw, 4.5rem);
 }
 
@@ -115,15 +115,30 @@ h1 {
   cursor: pointer;
 }
 
-.primary-button:hover {
+.primary-button:enabled:hover {
   background: #d7ff94;
 }
 
-.primary-button:active {
+.primary-button:enabled:active {
   background: #b0e355;
 }
 
-.form-field input:focus, button:focus-visible {
+.primary-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.auth-note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.auth-note a {
+  color: var(--accent);
+}
+
+.form-field input:focus, button:focus-visible, .auth-note a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -235,12 +250,12 @@ h1 {
     min-height: 4rem;
   }
 
-  .login-layout {
+  .auth-layout {
     grid-template-columns: 1fr;
     max-width: 28rem;
   }
 
-  .login-panel {
+  .auth-panel {
     padding: 2rem clamp(1.25rem, 6vw, 2.5rem);
   }
 
