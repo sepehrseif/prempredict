@@ -268,4 +268,24 @@ h1 {
   .primary-button {
     transition: background-color 140ms ease;
   }
+
+  .register-layout .auth-panel {
+    animation: register-enter 280ms ease-out;
+  }
+
+  .register-layout .pitch::after {
+    animation: kickoff-pulse 600ms ease-out 120ms;
+  }
+
+  @keyframes register-enter {
+    from {
+      opacity: 0.75;
+      transform: translateY(0.375rem);
+    }
+  }
+
+  @keyframes kickoff-pulse {
+    from { box-shadow: 0 0 0 0 rgb(196 246 106 / 55%); }
+    to { box-shadow: 0 0 0 1rem rgb(196 246 106 / 0%); }
+  }
 }
