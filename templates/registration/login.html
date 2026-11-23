@@ -9,7 +9,11 @@
 
       <form method="post" action="{% url 'login' %}">
         {% csrf_token %}
-        {% if form.non_field_errors %}
+        {% if login_unavailable %}
+          <div class="form-error" role="alert">
+            <p>Log in is currently unavailable.</p>
+          </div>
+        {% elif form.non_field_errors %}
           <div class="form-error" role="alert">
             {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
           </div>
