@@ -3,24 +3,36 @@
 {% block title %}Log in{% endblock %}
 
 {% block content %}
-  <h1>Log in</h1>
+  <div class="login-layout">
+    <section class="login-panel" aria-labelledby="login-heading">
+      <h1 id="login-heading">Log in</h1>
 
-  <form method="post" action="{% url 'login' %}">
-    {% csrf_token %}
-    {% if form.non_field_errors %}
-      <div role="alert">
-        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="form-error" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        {% for field in form %}
+          <div class="form-field">
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+
+        <button class="primary-button" type="submit">Log in</button>
+      </form>
+    </section>
+
+    <div class="pitch-panel" aria-hidden="true">
+      <div class="pitch">
+        <span class="pitch-box pitch-box-top"></span>
+        <span class="pitch-box pitch-box-bottom"></span>
+        <span class="pitch-circle"></span>
       </div>
-    {% endif %}
-
-    {% for field in form %}
-      <div>
-        {{ field.label_tag }}
-        {{ field }}
-        {{ field.errors }}
-      </div>
-    {% endfor %}
-
-    <button type="submit">Log in</button>
-  </form>
+    </div>
+  </div>
 {% endblock %}

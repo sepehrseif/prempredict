@@ -55,6 +55,27 @@ Every project is different, so consider which of these sections apply to yours. 
 ## Name
 PremPredict
 
+## Run PremPredict locally
+
+Use the existing Conda environment for Django.
+
+```sh
+conda env create -f environment.yml
+conda activate prempredict
+python manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/login/` to preview the login page before setting up a database.
+
+To test sign-in, initialize Django's local SQLite database and create an administrator.
+
+```sh
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+The administrator lands on the Django admin dashboard. To try the fan flow, create a user there with **Staff status** unchecked, log out, and sign in as that user. The match prediction screen is a placeholder.
+
 ## Description
 Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 

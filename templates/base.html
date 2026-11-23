@@ -1,13 +1,26 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a1011">
     <title>{% block title %}{% endblock %} | PremPredict</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Manrope:wght@700;800&amp;display=swap">
+    <link rel="stylesheet" href="{% static 'prempredict/site.css' %}">
   </head>
   <body>
-    <header>PremPredict</header>
-    <main>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>PremPredict<span class="brand-period" aria-hidden="true">.</span></span>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
       {% block content %}{% endblock %}
     </main>
   </body>
