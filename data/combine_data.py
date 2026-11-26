@@ -100,12 +100,11 @@ def normalize_team_name(name):
 all_seasons = []
 missing_files = []
 columns_to_keep = [
-    "Div", "Date", "Time",
+    "Div", "Date",
     "HomeTeam", "AwayTeam",
     "FTHG", "FTAG", "FTR",
     "HTHG", "HTAG", "HTR",
     "Referee",
-    "HxG", "AxG",
     "HS", "AS", "HST", "AST",
     "HF", "AF", "HC", "AC",
     "HY", "AY", "HR", "AR"
