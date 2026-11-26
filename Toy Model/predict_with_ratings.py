@@ -15,7 +15,10 @@ data["Date"] = pd.to_datetime(data["Date"], format="%Y-%m-%d")
 data = data.sort_values("Date", kind="stable").reset_index(drop=True)
 
 # Split near the middle and keep the same date together
-cutoff_date = data.iloc[len(data) // 2]["Date"]
+#cutoff_date = data.iloc[len(data) // 2]["Date"]
+split_ratio = 0.5
+cutoff_index = int(len(data) * split_ratio)
+cutoff_date = data.iloc[cutoff_index]["Date"]
 train = data[data["Date"] < cutoff_date]
 test = data[data["Date"] >= cutoff_date]
 
