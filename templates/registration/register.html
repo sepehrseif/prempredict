@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Create an account{% endblock %}
+
+{% block content %}
+  <div class="auth-layout register-layout">
+    <section class="auth-panel" aria-labelledby="register-heading">
+      <h1 id="register-heading">Create an account</h1>
+
+      <form aria-describedby="register-preview">
+        <div class="form-field">
+          <label for="register-username">Username</label>
+          <input id="register-username" type="text" autocomplete="username" required>
+        </div>
+        <div class="form-field">
+          <label for="register-password">Password</label>
+          <input id="register-password" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="form-field">
+          <label for="register-confirmation">Confirm password</label>
+          <input id="register-confirmation" type="password" autocomplete="new-password" required>
+        </div>
+        <button class="primary-button" type="submit" disabled>Create an account</button>
+        <p class="auth-note" id="register-preview">Account creation is currently unavailable.</p>
+      </form>
+      <p class="auth-note">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    </section>
+
+    {% include "registration/pitch.html" %}
+  </div>
+{% endblock %}
