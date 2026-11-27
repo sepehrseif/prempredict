@@ -1,0 +1,10 @@
+.gitignore
+.git
+.vscode
+.idea
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+Toy Model
