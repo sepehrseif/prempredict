@@ -1,0 +1,14 @@
+# Start the app:  docker compose up --build
+# Then open:      http://localhost:8000
+# Stop:           Ctrl+C, then docker compose down
+name: prempredict
+
+services:            # top level: the list of containers in this app
+  web:               # our Django web app
+    build: .         # build the image from the Dockerfile in this folder
+    ports:
+      - "8000:8000"  # <your machine>:<container>, so localhost:8000 reaches Django
+    environment:
+      DJANGO_DEBUG: "1"  # development mode (read in prempredict/settings.py)
+    volumes:
+      - .:/app       # share the project folder so code edits reload without rebuilding
