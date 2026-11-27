@@ -55,6 +55,46 @@ Every project is different, so consider which of these sections apply to yours. 
 ## Name
 PremPredict
 
+## Run PremPredict with Docker (recommended)
+
+Docker runs the app in a container, so it behaves the same on every machine. You don't need Python or Conda installed.
+
+### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows, macOS or Linux)
+- Docker Desktop must be **running** before you use any `docker` command.
+
+### Start the app
+
+From the project root (the folder containing `docker-compose.yml`):
+
+```sh
+docker compose up --build
+```
+
+The first build takes a few minutes; later starts are much faster. When the terminal shows `Starting development server at http://0.0.0.0:8000/`, open <http://localhost:8000>. You should be redirected to the login page.
+
+### While developing
+
+- Code and template changes are picked up automatically. Refresh the browser, no restart needed.
+- If `requirements.txt` changes (for example after pulling from `main`), run `docker compose up --build` again so the new packages are installed.
+
+### Stop the app
+
+Press `Ctrl+C` in the terminal, then remove the container:
+
+```sh
+docker compose down
+```
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `failed to connect to the docker API` | Docker Desktop is not running. Start it and wait until it says "Engine running". |
+| `port is already allocated` | Something else is using port 8000. Stop it, or check `docker ps` for an old container and stop that. |
+| Login says it is unavailable | Expected for now: the app has no user database yet. |
+
 ## Run PremPredict locally
 
 Use the existing Conda environment for Django.
@@ -64,6 +104,8 @@ conda env create -f environment.yml
 conda activate prempredict
 python manage.py runserver
 ```
+
+If you created the environment before, update it to the pinned versions in `requirements.txt` with `conda env update -f environment.yml --prune`.
 
 Open `http://127.0.0.1:8000/login/` to preview the login page. Account sign-in will be available once the team connects the user database. The match prediction screen is a placeholder.
 
