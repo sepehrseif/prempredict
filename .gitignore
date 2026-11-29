@@ -1,3 +1,14 @@
 __pycache__/
 *.py[cod]
 .vscode
+
+# macOS folder metadata.
+.DS_Store
+
+
+# Generated SQLite database and temporary SQLite files.
+/data/matches.sqlite3
+/data/matches.sqlite3-journal
+/data/matches.sqlite3-wal
+/data/matches.sqlite3-shm
+
