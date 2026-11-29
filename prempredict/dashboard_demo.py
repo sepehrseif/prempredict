@@ -8,3 +8,18 @@ VERSIONS = [
     {"id": "v2.0", "start": "Aug 2018", "end": "May 2025", "trees": 200,
      "depth": 6, "accuracy": "56.7%", "loss": "0.98", "status": "Previous"},
 ]
+
+PREDICTIONS = [
+    {
+        "date": "2026-11-28", "home": "Arsenal", "away": "Brighton", "version": "v2.1",
+        "home_win": 54, "draw": 25, "away_win": 21, "home_xg": "1.82", "away_xg": "1.07",
+    },
+    {
+        "date": "2026-11-21", "home": "Everton", "away": "Fulham", "version": "v2.1",
+        "home_win": 36, "draw": 31, "away_win": 33, "home_xg": "1.27", "away_xg": "1.20",
+    },
+    {
+        "date": "2026-04-18", "home": "Chelsea", "away": "Liverpool", "version": "v2.0",
+        "home_win": 30, "draw": 26, "away_win": 44, "home_xg": "1.35", "away_xg": "1.66",
+    },
+]

@@ -44,10 +44,14 @@ document.querySelectorAll("[data-open]").forEach(button => {
     }
     if (dialog.id === "release") {
       operation = button.dataset.operation;
-      const target = releaseTarget();
+      byId("candidate-field").hidden = operation !== "deploy";
+      const candidates = byId("candidate-version");
+      candidates.replaceChildren();
+      for (const model of versions.filter(model => !deploymentHistory.includes(model))) {
+        candidates.add(new Option(model.id, model.id));
+      }
       byId("release-title").textContent = button.textContent;
-      byId("release-note").textContent = "Switch demo predictions from " + active.id + " to " + target.id + "?";
-      byId("confirm-release").textContent = button.textContent + " (" + target.id + ")";
+      showRelease();
     }
     dialog.showModal();
   });
@@ -107,8 +111,15 @@ function candidate() {
 }
 
 function releaseTarget() {
-  return operation === "deploy" ? candidate() : deploymentHistory.at(-2);
+  return operation === "deploy" ? selected("candidate-version") : deploymentHistory.at(-2);
 }
+
+function showRelease() {
+  const target = releaseTarget();
+  byId("release-note").textContent = "Switch demo predictions from " + active.id + " to " + target.id + "?";
+  byId("confirm-release").textContent = byId("release-title").textContent + " (" + target.id + ")";
+}
+byId("candidate-version").addEventListener("change", showRelease);
 
 byId("release").addEventListener("close", event => {
   if (event.target.returnValue !== "confirm") return;
@@ -117,6 +128,9 @@ byId("release").addEventListener("close", event => {
   else deploymentHistory.pop();
   active = target;
   showActive();
+  if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    byId("active-id").animate([{opacity: .45}, {opacity: 1}], {duration: 180});
+  }
   byId("feedback").textContent = active.id + " is now active for demo predictions.";
   // The opener can become disabled after the switch.
   if (byId(operation + "-button").disabled) {

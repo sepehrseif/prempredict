@@ -54,6 +54,24 @@
       </details>
     {% endfor %}
   </section>
+  <section class="ledger" aria-labelledby="log-heading">
+    <header class="section-head"><h2 id="log-heading">Prediction log</h2></header>
+    {% for entry in predictions %}
+      <details class="prediction-row">
+        <summary>
+          <time datetime="{{ entry.date }}">{{ entry.date }}</time>
+          <b>{{ entry.home }} vs {{ entry.away }}</b>
+          <span class="log-version">{{ entry.version }}</span>
+        </summary>
+        <dl class="facts">
+          <div><dt>Home win</dt><dd>{{ entry.home_win }}%</dd></div>
+          <div><dt>Draw</dt><dd>{{ entry.draw }}%</dd></div>
+          <div><dt>Away win</dt><dd>{{ entry.away_win }}%</dd></div>
+          <div><dt>Expected goals</dt><dd>{{ entry.home }} {{ entry.home_xg }} / {{ entry.away }} {{ entry.away_xg }}</dd></div>
+        </dl>
+      </details>
+    {% endfor %}
+  </section>
   <p class="feedback" role="status" id="feedback"></p>
 </div>
 <dialog id="batch" aria-labelledby="batch-title">
@@ -95,6 +113,7 @@
 </dialog>
 <dialog id="release" aria-labelledby="release-title">
   <h2 id="release-title"></h2>
+  <label id="candidate-field">Candidate version <select id="candidate-version"></select></label>
   <p id="release-note"></p>
   <form method="dialog" class="actions">
     <button>Cancel</button><button class="confirm" id="confirm-release" value="confirm"></button>
