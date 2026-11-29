@@ -30,6 +30,11 @@
         <button class="primary-button" type="submit">Log in</button>
       </form>
       <p class="auth-note">New to PremPredict? <a href="{% url 'register' %}">Create an account</a></p>
+      <form class="preview-links" method="post" action="{% url 'dashboard_preview' %}">
+        {% csrf_token %}
+        <button name="role" value="admin">Preview as admin</button>
+        <button name="role" value="fan">Preview as fan</button>
+      </form>
     </section>
 
     {% include "registration/pitch.html" %}
