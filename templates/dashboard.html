@@ -1,8 +1,68 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Admin dashboard{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'prempredict/dashboard.css' %}">
+<script defer src="{% static 'prempredict/dashboard.js' %}"></script>
+{% endblock %}
 {% block header_actions %}{% include "dashboard_exit.html" %}{% endblock %}
 {% block content %}
-<section class="dashboard">
-  <header class="dashboard-title"><h1>Admin dashboard</h1><span>Demo data</span></header>
-</section>
+<div class="dashboard">
+  <header class="dashboard-title"><h1>Admin dashboard</h1><span class="demo-tag">Demo data</span></header>
+  <section class="model-banner" aria-labelledby="active-label">
+    <div class="model-info">
+      <h2 id="active-label">Active model</h2>
+      <p class="model-version" id="active-id"></p>
+      <p>Training data <strong id="active-range"></strong></p>
+    </div>
+    {% include "registration/pitch.html" %}
+  </section>
+  <div class="tools-grid">
+    <section>
+      <h2>Match data</h2>
+      <p id="batch-note">Latest batch <strong>October 2026 matches</strong></p>
+      <button data-open="batch">Add new batch</button>
+    </section>
+    <section>
+      <h2>Model management</h2>
+      <p id="training-note">Training configuration <strong>Random forest</strong></p>
+      <div class="actions">
+        <button data-open="retrain">Retrain model</button>
+      </div>
+    </section>
+  </div>
+  <section class="ledger" aria-labelledby="versions-heading">
+    <h2 id="versions-heading">Version history</h2>
+    {% for model in versions %}
+      <details class="version-row" data-version="{{ model.id }}">
+        <summary><b>{{ model.id }}</b> <span class="summary-range">{{ model.start }} – {{ model.end }}</span>
+          <span class="status">{{ model.status }}</span></summary>
+        <dl class="facts">
+          <div><dt>Training data</dt><dd>{{ model.start }} – {{ model.end }}</dd></div>
+          <div><dt>Configuration</dt><dd>Random forest, {{ model.trees }} trees, depth {{ model.depth }}</dd></div>
+          <div><dt>Accuracy</dt><dd>{{ model.accuracy }}</dd></div>
+          <div><dt>Log loss</dt><dd>{{ model.loss }}</dd></div>
+        </dl>
+      </details>
+    {% endfor %}
+  </section>
+  <p class="feedback" role="status" id="feedback"></p>
+</div>
+<dialog id="batch" aria-labelledby="batch-title">
+  <h2 id="batch-title">Add new batch</h2>
+  <p>Select a match CSV to preview locally.</p>
+  <label>Match file <input id="match-file" type="file" accept=".csv,text/csv"></label>
+  <p id="file-note" role="status"></p>
+  <pre id="file-sample" hidden tabindex="0" aria-label="CSV preview"></pre>
+  <form method="dialog" class="actions">
+    <button>Cancel</button><button class="confirm" value="confirm" disabled>Confirm batch</button>
+  </form>
+</dialog>
+<dialog id="retrain" aria-labelledby="retrain-title">
+  <h2 id="retrain-title">Retrain model</h2>
+  <p>Queue a demo run using the active configuration and the latest match batch.</p>
+  <p id="run-summary"></p>
+  <form method="dialog" class="actions"><button>Cancel</button><button value="confirm" class="confirm">Queue demo run</button></form>
+</dialog>
+{{ versions|json_script:"model-data" }}
 {% endblock %}

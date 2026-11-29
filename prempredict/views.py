@@ -9,6 +9,9 @@ from django.views.decorators.http import require_POST
 from django.urls import reverse
 
 
+from .dashboard_demo import VERSIONS
+
+
 class PremPredictAuthenticationForm(AuthenticationForm):
     error_messages = {
         "invalid_login": "Invalid username or password",
@@ -71,4 +74,4 @@ def dashboard(request):
         preview = True
     if not allowed:
         return render(request, "dashboard_denied.html", {"preview": preview}, status=403)
-    return render(request, "dashboard.html", {"preview": preview})
+    return render(request, "dashboard.html", {"preview": preview, "versions": VERSIONS})

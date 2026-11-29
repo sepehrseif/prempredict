@@ -1,0 +1,38 @@
+.dashboard { margin: 2.75rem 0 5rem; }
+.dashboard-title, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.dashboard-title { justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.dashboard-title h1 { margin: 0; }
+.demo-tag, .status { padding: .2rem .65rem; border: 1px solid var(--control-border); border-radius: 2rem; font-size: .82rem; }
+.dashboard h2, dialog h2 { font: 800 1.45rem/1.25 var(--heading-font); letter-spacing: -.035em; margin: 0 0 .8rem; }
+.model-banner { display: grid; grid-template-columns: 3fr 2fr; border: 1px solid #496641; border-radius: 1rem; background: #18291e; overflow: hidden; }
+.model-info { padding: 1.5rem 2rem; }
+.model-info h2 { color: var(--accent); font-size: 1rem; }
+.model-version { font: 800 clamp(3rem, 7vw, 5.5rem)/1 var(--heading-font); letter-spacing: -.07em; margin: .5rem 0 1rem; }
+.model-info p:last-child, .tools-grid p { margin: .5rem 0; color: var(--muted); }
+.model-info strong, .tools-grid strong { color: var(--text); margin-left: .3rem; }
+.model-banner .pitch { width: 65%; }
+.tools-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; margin: 2rem 0; }
+.tools-grid section { min-width: 0; overflow-wrap: anywhere; }
+.tools-grid p { margin-bottom: 1rem; }
+.dashboard button, dialog button, dialog select {
+  cursor: pointer; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--control-border); border-radius: .5rem; padding: .5rem .85rem;
+}
+.dashboard button:hover, dialog button:hover { border-color: var(--accent); }
+dialog button.confirm { background: var(--accent); color: var(--background); font-weight: 700; }
+dialog button:disabled { opacity: .5; cursor: default; }
+.ledger { margin-top: 2.25rem; }
+.ledger details { border-bottom: 1px solid var(--line); }
+.ledger summary { cursor: pointer; padding: 1rem .65rem; }
+.ledger summary::marker { color: var(--muted); }
+.ledger summary b { margin-inline: .35rem 1rem; }
+.status { float: right; }
+.status[data-state="Active"] { background: var(--accent); border-color: var(--accent); color: var(--background); }
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 0 1rem 1rem; margin: 0; }
+dt, .summary-range { color: var(--muted); }
+dd { margin: .2rem 0 0; }
+dialog { color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: 1rem; width: min(34rem, calc(100% - 2rem)); padding: 1.75rem; }
+dialog::backdrop { background: rgb(0 0 0 / 70%); }
+dialog .actions { justify-content: end; margin-top: 1.5rem; }
+dialog input, dialog select { display: block; margin-top: .4rem; max-width: 100%; font: inherit; }
+dialog pre { overflow: auto; padding: .7rem; background: var(--background); }
