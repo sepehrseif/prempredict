@@ -50,3 +50,68 @@ def convert_match(row):
                 match[column] = float(match[column])
 
     return match
+
+
+
+
+def import_matches():
+    # Build in memory first to protect the saved database from invalid input.
+    with sqlite3.connect(":memory:") as connection:
+        connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+
+        # Get the schema columns, excluding the generated ID.
+        columns = [
+            column[1]
+            for column in connection.execute("PRAGMA table_info(matches)")
+            if column[1] != "id"
+        ]
+
+        # Quote names because AS is an SQL keyword.
+        column_names = ", ".join(f'"{column}"' for column in columns)
+        placeholders = ", ".join("?" for _ in columns)
+        insert_sql = (
+            f"INSERT INTO matches ({column_names}) "
+            f"VALUES ({placeholders})"
+        )
+
+        with CSV_PATH.open(encoding="utf-8-sig", newline="") as csv_file:
+            reader = csv.DictReader(csv_file)
+
+            if reader.fieldnames != columns:
+                raise ValueError("CSV columns do not match the database schema")
+
+            count = 0
+            for line_number, row in enumerate(reader, start=2):
+                try:
+                    if None in row or any(
+                        value is None for value in row.values()
+                    ):
+                        raise ValueError("Incorrect number of CSV fields")
+
+                    match = convert_match(row)
+                    values = [match[column] for column in columns]
+                    connection.execute(insert_sql, values)
+
+                except (ValueError, TypeError, sqlite3.IntegrityError) as error:
+                    raise ValueError(
+                        f"CSV line {line_number}: {error}"
+                    ) from error
+
+                count += 1
+
+        if count == 0:
+            raise ValueError("CSV contains no matches")
+
+        connection.commit()
+
+        # Save the database only after every row passes.
+        with sqlite3.connect(DATABASE_PATH) as destination:
+            connection.backup(destination)
+
+    print(f"Imported {count} matches into {DATABASE_PATH.name}")
+
+
+# Run only when this script is executed directly.
+if __name__ == "__main__":
+    import_matches()
+
