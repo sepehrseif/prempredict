@@ -1,6 +1,8 @@
 const versions = JSON.parse(document.getElementById("model-data").textContent);
 const byId = id => document.getElementById(id);
 let active = versions.find(model => model.status === "Active");
+const deploymentHistory = [versions.find(model => model.status === "Previous"), active];
+let operation;
 let latestBatch = "October 2026 matches";
 
 function range(model) {
@@ -8,6 +10,18 @@ function range(model) {
 }
 
 function showActive() {
+  const previous = deploymentHistory.at(-2);
+  for (const model of versions) {
+    const badge = document.querySelector(`[data-version="${model.id}"] .status`);
+    let state = "Candidate";
+    if (model === active) state = "Active";
+    else if (model === previous) state = "Previous";
+    else if (deploymentHistory.includes(model)) state = "Archived";
+    badge.textContent = state;
+    badge.dataset.state = state;
+  }
+  byId("deploy-button").disabled = !candidate();
+  byId("rollback-button").disabled = !previous;
   byId("active-id").textContent = active.id;
   byId("active-range").textContent = range(active);
 }
@@ -18,6 +32,22 @@ document.querySelectorAll("[data-open]").forEach(button => {
     dialog.returnValue = "";
     if (dialog.id === "retrain") {
       byId("run-summary").textContent = active.id + " / " + latestBatch;
+    }
+    if (dialog.id === "evaluate") {
+      byId("evaluation-version").value = active.id;
+      showEvaluation();
+    }
+    if (dialog.id === "compare") {
+      byId("first-version").value = active.id;
+      byId("second-version").value = (candidate() || deploymentHistory.at(-2)).id;
+      showComparison();
+    }
+    if (dialog.id === "release") {
+      operation = button.dataset.operation;
+      const target = releaseTarget();
+      byId("release-title").textContent = button.textContent;
+      byId("release-note").textContent = "Switch demo predictions from " + active.id + " to " + target.id + "?";
+      byId("confirm-release").textContent = button.textContent + " (" + target.id + ")";
     }
     dialog.showModal();
   });
@@ -71,5 +101,68 @@ byId("retrain").addEventListener("close", event => {
   byId("training-note").textContent = "Demo run queued for " + active.id + " using " + latestBatch + ".";
   byId("feedback").textContent = "Retraining queued in this demo.";
 });
+
+function candidate() {
+  return versions.find(model => !deploymentHistory.includes(model));
+}
+
+function releaseTarget() {
+  return operation === "deploy" ? candidate() : deploymentHistory.at(-2);
+}
+
+byId("release").addEventListener("close", event => {
+  if (event.target.returnValue !== "confirm") return;
+  const target = releaseTarget();
+  if (operation === "deploy") deploymentHistory.push(target);
+  else deploymentHistory.pop();
+  active = target;
+  showActive();
+  byId("feedback").textContent = active.id + " is now active for demo predictions.";
+  // The opener can become disabled after the switch.
+  if (byId(operation + "-button").disabled) {
+    byId(operation === "deploy" ? "rollback-button" : "deploy-button").focus();
+  }
+});
+
+for (const id of ["evaluation-version", "first-version", "second-version"]) {
+  for (const model of versions) byId(id).add(new Option(model.id, model.id));
+}
+
+function selected(id) {
+  return versions.find(model => model.id === byId(id).value);
+}
+
+function showEvaluation() {
+  const model = selected("evaluation-version");
+  byId("evaluation-accuracy").textContent = model.accuracy;
+  byId("evaluation-loss").textContent = model.loss;
+}
+byId("evaluation-version").addEventListener("change", showEvaluation);
+
+function showComparison() {
+  const first = selected("first-version");
+  const secondSelect = byId("second-version");
+  if (first.id === secondSelect.value) {
+    secondSelect.value = versions.find(model => model !== first).id;
+  }
+  for (const option of secondSelect.options) option.disabled = option.value === first.id;
+  const second = selected("second-version");
+  const body = byId("comparison-values");
+  body.replaceChildren();
+  for (const [label, value] of [
+    ["Training data", range], ["Trees", model => model.trees], ["Max depth", model => model.depth],
+    ["Accuracy", model => model.accuracy], ["Log loss", model => model.loss],
+  ]) {
+    const row = body.insertRow();
+    const heading = document.createElement("th");
+    heading.scope = "row";
+    heading.textContent = label;
+    row.append(heading);
+    row.insertCell().textContent = value(first);
+    row.insertCell().textContent = value(second);
+  }
+}
+byId("first-version").addEventListener("change", showComparison);
+byId("second-version").addEventListener("change", showComparison);
 
 showActive();

@@ -36,3 +36,10 @@ dialog::backdrop { background: rgb(0 0 0 / 70%); }
 dialog .actions { justify-content: end; margin-top: 1.5rem; }
 dialog input, dialog select { display: block; margin-top: .4rem; max-width: 100%; font: inherit; }
 dialog pre { overflow: auto; padding: .7rem; background: var(--background); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.section-head h2 { margin: 0; }
+.dashboard button:disabled { opacity: .5; cursor: default; }
+.comparison { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.comparison th, .comparison td { text-align: left; padding: .6rem .25rem; border-bottom: 1px solid var(--line); }
+.comparison th { font-weight: 500; }
+.comparison select { width: 100%; }

@@ -28,11 +28,19 @@
       <p id="training-note">Training configuration <strong>Random forest</strong></p>
       <div class="actions">
         <button data-open="retrain">Retrain model</button>
+        <button data-open="evaluate">Evaluate performance</button>
+        <button data-open="compare">Compare versions</button>
       </div>
     </section>
   </div>
   <section class="ledger" aria-labelledby="versions-heading">
-    <h2 id="versions-heading">Version history</h2>
+    <header class="section-head">
+      <h2 id="versions-heading">Version history</h2>
+      <div class="actions">
+        <button id="deploy-button" data-open="release" data-operation="deploy">Deploy version</button>
+        <button id="rollback-button" data-open="release" data-operation="rollback">Roll back</button>
+      </div>
+    </header>
     {% for model in versions %}
       <details class="version-row" data-version="{{ model.id }}">
         <summary><b>{{ model.id }}</b> <span class="summary-range">{{ model.start }} – {{ model.end }}</span>
@@ -63,6 +71,34 @@
   <p>Queue a demo run using the active configuration and the latest match batch.</p>
   <p id="run-summary"></p>
   <form method="dialog" class="actions"><button>Cancel</button><button value="confirm" class="confirm">Queue demo run</button></form>
+</dialog>
+<dialog id="evaluate" aria-labelledby="evaluate-title">
+  <h2 id="evaluate-title">Evaluate performance</h2>
+  <label>Model version <select id="evaluation-version"></select></label>
+  <p>Validation set: November 2026 matches.</p>
+  <dl class="facts">
+    <div><dt>Accuracy</dt><dd id="evaluation-accuracy"></dd></div>
+    <div><dt>Log loss</dt><dd id="evaluation-loss"></dd></div>
+  </dl>
+  <form method="dialog" class="actions"><button>Close</button></form>
+</dialog>
+<dialog id="compare" aria-labelledby="compare-title">
+  <h2 id="compare-title">Compare versions</h2>
+  <table class="comparison">
+    <thead><tr><th scope="col">Measure</th>
+      <th scope="col"><select id="first-version" aria-label="First version"></select></th>
+      <th scope="col"><select id="second-version" aria-label="Second version"></select></th>
+    </tr></thead>
+    <tbody id="comparison-values"></tbody>
+  </table>
+  <form method="dialog" class="actions"><button>Close</button></form>
+</dialog>
+<dialog id="release" aria-labelledby="release-title">
+  <h2 id="release-title"></h2>
+  <p id="release-note"></p>
+  <form method="dialog" class="actions">
+    <button>Cancel</button><button class="confirm" id="confirm-release" value="confirm"></button>
+  </form>
 </dialog>
 {{ versions|json_script:"model-data" }}
 {% endblock %}
