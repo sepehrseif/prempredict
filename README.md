@@ -55,6 +55,70 @@ Every project is different, so consider which of these sections apply to yours. 
 ## Name
 PremPredict
 
+
+## Historical match database
+
+We store match results and team ratings in SQLite. The database is
+generated from our source files, so it does not need to be committed to Git.
+
+### Data files
+
+- `data/Seasons information/` — Premier League match CSVs.
+- `data/seasonal rating/` — Excel files containing team ratings.
+- `data/combine_data.py` — matches team names and combines results with ratings.
+- `data/schema.sql` — defines the database columns and rules.
+
+The combined data covers 2006-2007 to 2026-2027 and currently contains
+7,700 matches. The 2026-2027 season is incomplete. Earlier seasons are
+not included because we do not have their team ratings.
+
+### Build the database
+
+From the project folder, activate the environment and install dependencies:
+
+```sh
+conda activate prempredict
+python -m pip install -r requirements.txt
+```
+
+Then run:
+
+```sh
+python data/rebuild_database.py
+```
+
+This runs the combining script, then imports the combined CSV into
+`data/matches.sqlite3`.
+
+A successful run ends with:
+
+```text
+Imported 7700 matches into matches.sqlite3
+```
+
+Running the command again rebuilds the database instead of adding
+duplicate matches. It replaces the previous database contents, so do not
+use this generated database to keep manually entered data.
+
+### Data checks
+
+The importer checks the CSV columns, converts dates to `YYYY-MM-DD`,
+and converts goals, statistics, and ratings to numbers.
+
+The database rejects duplicate matches, negative goals or statistics,
+and result codes other than `H`, `D`, or `A`.
+
+The importer checks all rows before replacing the saved database.
+
+### Files in Git
+
+Keep the source files, scripts, and schema in Git. The generated database
+is excluded through `.gitignore`.
+
+If the source files become too large for Git, remove them from tracking
+and add download links and setup instructions here.
+
+
 ## Run PremPredict with Docker (recommended)
 
 Docker runs the app in a container, so it behaves the same on every machine. You don't need Python or Conda installed.
