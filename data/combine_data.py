@@ -13,7 +13,7 @@ project_folder = Path(__file__).resolve().parent
 
 # Folders inside the same data directory
 matches_folder = project_folder / "Seasons information"
-ratings_folder = project_folder / "Seasonal rating"
+ratings_folder = project_folder / "seasonal rating"
 
 print("Matches folder:", matches_folder)
 print("Ratings folder:", ratings_folder)
