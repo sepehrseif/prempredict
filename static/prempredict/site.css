@@ -289,24 +289,3 @@ h1 {
     to { box-shadow: 0 0 0 1rem rgb(196 246 106 / 0%); }
   }
 }
-
-.preview-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-
-.preview-exit { margin-left: auto; }
-.preview-links button, .preview-exit button {
-  background: transparent;
-  border: 0;
-  padding: .5rem 0;
-  color: var(--accent);
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
