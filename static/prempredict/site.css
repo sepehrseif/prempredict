@@ -33,7 +33,19 @@ body {
 .header-inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   min-height: 5rem;
+}
+
+.account-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
 }
 
 .brand {
@@ -134,11 +146,11 @@ h1 {
   font-size: 0.9375rem;
 }
 
-.auth-note a {
+.auth-note a, .account-nav a {
   color: var(--accent);
 }
 
-.form-field input:focus, button:focus-visible, .auth-note a:focus-visible {
+.form-field input:focus, button:focus-visible, .auth-note a:focus-visible, .account-nav a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }

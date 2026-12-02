@@ -19,7 +19,16 @@
           <span class="brand-mark" aria-hidden="true">P</span>
           <span>PremPredict<span class="brand-period" aria-hidden="true">.</span></span>
         </div>
-        {% block header_actions %}{% endblock %}
+        {% block header_actions %}
+          {% if user.is_authenticated %}
+            <div class="account-nav">
+              <span>Signed in as {{ user.get_username }}</span>
+              {% if request.resolver_match.url_name != 'login' %}
+                <a href="{% url 'login' %}">Switch account</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endblock %}
       </div>
     </header>
     <main class="shell">
