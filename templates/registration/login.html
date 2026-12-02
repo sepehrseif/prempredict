@@ -1,6 +1,8 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Log in{% endblock %}
+{% block head %}<script defer src="{% static 'prempredict/password-toggle.js' %}"></script>{% endblock %}
 
 {% block content %}
   <div class="auth-layout">
@@ -9,11 +11,7 @@
 
       <form method="post" action="{% url 'login' %}">
         {% csrf_token %}
-        {% if login_unavailable %}
-          <div class="form-error" role="alert">
-            <p>Log in is currently unavailable.</p>
-          </div>
-        {% elif form.non_field_errors %}
+        {% if form.non_field_errors %}
           <div class="form-error" role="alert">
             {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
           </div>
@@ -30,10 +28,6 @@
         <button class="primary-button" type="submit">Log in</button>
       </form>
       <p class="auth-note">New to PremPredict? <a href="{% url 'register' %}">Create an account</a></p>
-      <form class="preview-links" method="post" action="{% url 'dashboard_preview' %}">
-        {% csrf_token %}
-        <button name="role" value="admin">Preview as admin</button>
-      </form>
     </section>
 
     {% include "registration/pitch.html" %}

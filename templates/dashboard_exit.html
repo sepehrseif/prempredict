@@ -1,6 +1,0 @@
-{% if preview %}
-  <form class="preview-exit" method="post" action="{% url 'dashboard_preview' %}">
-    {% csrf_token %}
-    <button name="role" value="exit">Exit preview</button>
-  </form>
-{% endif %}

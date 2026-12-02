@@ -133,10 +133,20 @@ Docker runs the app in a container, so it behaves the same on every machine. You
 From the project root (the folder containing `docker-compose.yml`):
 
 ```sh
-docker compose up --build
+docker compose build web
+docker compose run --rm web python manage.py migrate
+docker compose up
 ```
 
 The first build takes a few minutes; later starts are much faster. When the terminal shows `Starting development server at http://0.0.0.0:8000/`, open <http://localhost:8000>. You should be redirected to the login page.
+
+To create a local administrator while the app is running, open a second terminal in the project root and run:
+
+```sh
+docker compose exec web python manage.py createsuperuser --email ""
+```
+
+Compose mounts the project folder at `/app`. Django stores accounts and sessions in `/app/db.sqlite3`, so the same file on your Mac is available after `docker compose down` and `docker compose up`. To check persistence, register a fan, run `docker compose up -d --force-recreate web`, then sign in with the same credentials in a private browser window.
 
 ### While developing
 
@@ -157,21 +167,26 @@ docker compose down
 |---|---|
 | `failed to connect to the docker API` | Docker Desktop is not running. Start it and wait until it says "Engine running". |
 | `port is already allocated` | Something else is using port 8000. Stop it, or check `docker ps` for an old container and stop that. |
-| Login says it is unavailable | Expected for now: the app has no user database yet. |
+| Django reports a missing auth or session table | Run `docker compose run --rm web python manage.py migrate` from the project root. |
 
 ## Run PremPredict locally
 
-Use the existing Conda environment for Django.
+If you need to create the Conda environment, run `conda env create -f environment.yml` once. From the project root:
 
 ```sh
-conda env create -f environment.yml
 conda activate prempredict
+python manage.py migrate
+python manage.py createsuperuser --email ""  # Optional local administrator
 python manage.py runserver
 ```
 
 If you created the environment before, update it to the pinned versions in `requirements.txt` with `conda env update -f environment.yml --prune`.
 
-Open `http://127.0.0.1:8000/login/` to preview the login page. Account sign-in will be available once the team connects the user database. The match prediction screen is a placeholder.
+Open <http://127.0.0.1:8000/register/> to create a fan account. Registration takes you to the login page. Sign in with the same username and password to reach the match prediction screen. Select **Log out** in the header to end the session and return to the login page. Staff accounts land on the admin dashboard.
+
+The standard Django `createsuperuser` command prompts for an optional email address. Press Enter to leave it blank, or use `--email ""` as shown above to skip the prompt.
+
+Django's built-in migrations create the account and session tables in `db.sqlite3` in the project root. Git ignores this local file. Registration and login work independently of `data/matches.sqlite3`. Run `python manage.py test` to check the account flow in an isolated test database.
 
 ## Description
 Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.

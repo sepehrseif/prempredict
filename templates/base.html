@@ -19,7 +19,17 @@
           <span class="brand-mark" aria-hidden="true">P</span>
           <span>PremPredict<span class="brand-period" aria-hidden="true">.</span></span>
         </div>
-        {% block header_actions %}{% endblock %}
+        {% block header_actions %}
+          {% if user.is_authenticated %}
+            <div class="account-nav">
+              <span>Signed in as {{ user.get_username }}</span>
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+              </form>
+            </div>
+          {% endif %}
+        {% endblock %}
       </div>
     </header>
     <main class="shell">

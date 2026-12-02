@@ -8,3 +8,5 @@ venv/
 __pycache__/
 *.py[cod]
 Toy Model
+db.sqlite3
+db.sqlite3-*

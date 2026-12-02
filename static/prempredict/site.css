@@ -33,7 +33,30 @@ body {
 .header-inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   min-height: 5rem;
+}
+
+.account-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.account-nav button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 
 .brand {
@@ -101,6 +124,39 @@ h1 {
   font: inherit;
 }
 
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 3.25rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--text);
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye,
+.password-toggle:not([aria-pressed="true"]) .icon-eye-off {
+  display: none;
+}
+
 .primary-button {
   width: 100%;
   min-height: 3.25rem;
@@ -134,11 +190,11 @@ h1 {
   font-size: 0.9375rem;
 }
 
-.auth-note a {
+.auth-note a, .account-nav a {
   color: var(--accent);
 }
 
-.form-field input:focus, button:focus-visible, .auth-note a:focus-visible {
+.form-field input:focus, button:focus-visible, .auth-note a:focus-visible, .account-nav a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -288,25 +344,4 @@ h1 {
     from { box-shadow: 0 0 0 0 rgb(196 246 106 / 55%); }
     to { box-shadow: 0 0 0 1rem rgb(196 246 106 / 0%); }
   }
-}
-
-.preview-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-
-.preview-exit { margin-left: auto; }
-.preview-links button, .preview-exit button {
-  background: transparent;
-  border: 0;
-  padding: .5rem 0;
-  color: var(--accent);
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: .25em;
 }
