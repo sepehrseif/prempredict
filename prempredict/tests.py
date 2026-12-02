@@ -1,0 +1,71 @@
+from django.contrib.auth import SESSION_KEY
+from django.contrib.auth.hashers import identify_hasher
+from django.contrib.auth.models import User
+from django.contrib.sessions.models import Session
+from django.test import TestCase
+from django.urls import reverse
+
+
+class AccountTests(TestCase):
+    password = "Matchday-pass-956!"
+
+    def register(self, username, **extra):
+        return self.client.post(reverse("register"), {
+            "username": username,
+            "password1": self.password,
+            "password2": self.password,
+            **extra,
+        })
+
+    def login(self, username, password):
+        return self.client.post(reverse("login"), {"username": username, "password": password})
+
+    def test_registered_fan_can_log_in_and_reach_prediction(self):
+        response = self.register("fan", is_staff="1", is_superuser="1")
+        self.assertRedirects(response, reverse("login"))
+        user = User.objects.get()  # Registration created exactly one account.
+        self.assertEqual(user.username, "fan")
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
+        self.assertTrue(identify_hasher(user.password).algorithm)
+        self.assertTrue(user.check_password(self.password))
+
+        self.assertRedirects(self.login("fan", self.password), reverse("prediction"))
+        self.assertEqual(self.client.session[SESSION_KEY], str(user.pk))
+        self.assertContains(self.client.get(reverse("prediction")), "Match prediction")
+
+    def test_duplicate_preserves_original_password_and_staff_access(self):
+        staff = User.objects.create_user("captain", password=self.password, is_staff=True)
+        original_hash = staff.password
+        response = self.register("captain", password1="Another-pass-789!", password2="Another-pass-789!")
+        self.assertContains(response, "A user with that username already exists.")
+        self.assertEqual(User.objects.count(), 1)
+        staff.refresh_from_db()
+        self.assertEqual(staff.password, original_hash)
+        self.assertTrue(staff.is_staff)
+        self.assertRedirects(self.login("captain", self.password), reverse("dashboard"))
+        self.assertContains(self.client.get(reverse("dashboard")), "<h1>Admin dashboard</h1>", html=True)
+
+    def test_invalid_registration_creates_no_account(self):
+        response = self.register("fan", password2="Different-pass-123!")
+        self.assertIn("password2", response.context["form"].errors)
+        self.assertFalse(User.objects.exists())
+
+    def test_invalid_credentials_leave_visitor_signed_out(self):
+        User.objects.create_user("fan", password=self.password)
+        for username, password in [("unknown", self.password), ("fan", "incorrect")]:
+            with self.subTest(username=username):
+                response = self.login(username, password)
+                self.assertContains(response, "Invalid username or password")
+                self.assertFalse(response.wsgi_request.user.is_authenticated)
+                self.assertFalse(Session.objects.exists())
+
+    def test_dashboard_redirects_anonymous_visitors_and_rejects_fans(self):
+        dashboard = reverse("dashboard")
+        self.assertRedirects(self.client.get(dashboard), f"{reverse('login')}?next={dashboard}")
+        self.client.force_login(User.objects.create_user("fan"))
+        self.assertContains(self.client.get(dashboard), "Access denied", status_code=403)
+
+    def test_preview_access_has_been_removed(self):
+        self.assertNotContains(self.client.get(reverse("login")), "Preview as admin")
+        self.assertEqual(self.client.post("/dashboard/preview/", {"role": "admin"}).status_code, 404)
