@@ -87,6 +87,11 @@ class AccountTests(TestCase):
         self.client.force_login(User.objects.create_user("fan"))
         self.assertContains(self.client.get(dashboard), "Access denied", status_code=403)
 
+    def test_login_and_registration_include_the_password_toggle_script(self):
+        for page in ["login", "register"]:
+            with self.subTest(page=page):
+                self.assertContains(self.client.get(reverse(page)), "password-toggle.js")
+
     def test_preview_access_has_been_removed(self):
         self.assertNotContains(self.client.get(reverse("login")), "Preview as admin")
         self.assertEqual(self.client.post("/dashboard/preview/", {"role": "admin"}).status_code, 404)
