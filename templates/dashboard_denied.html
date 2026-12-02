@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block header_actions %}{% include "dashboard_exit.html" %}{% endblock %}
+{% block content %}
+<section class="prediction-panel">
+  <h1>Access denied</h1>
+  <p>The admin dashboard is available to administrators only.</p>
+  {% if not preview %}<a href="{% url 'prediction' %}">Match prediction</a>{% endif %}
+</section>
+{% endblock %}
