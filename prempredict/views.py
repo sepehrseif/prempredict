@@ -20,6 +20,7 @@ class PremPredictAuthenticationForm(AuthenticationForm):
 
 class PremPredictLoginView(LoginView):
     authentication_form = PremPredictAuthenticationForm
+    redirect_authenticated_user = True
     template_name = "registration/login.html"
 
     def get_success_url(self):

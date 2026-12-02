@@ -182,7 +182,7 @@ python manage.py runserver
 
 If you created the environment before, update it to the pinned versions in `requirements.txt` with `conda env update -f environment.yml --prune`.
 
-Open <http://127.0.0.1:8000/register/> to create a fan account. Registration takes you to the login page. Sign in with the same username and password to reach the match prediction screen. Select **Switch account** to return to login and enter another account's credentials. The header shows the current account until the new login succeeds. Staff accounts land on the admin dashboard.
+Open <http://127.0.0.1:8000/register/> to create a fan account. Registration takes you to the login page. Sign in with the same username and password to reach the match prediction screen. Select **Log out** in the header to end the session and return to the login page. Staff accounts land on the admin dashboard.
 
 The standard Django `createsuperuser` command prompts for an optional email address. Press Enter to leave it blank, or use `--email ""` as shown above to skip the prompt.
 

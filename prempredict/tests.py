@@ -51,24 +51,26 @@ class AccountTests(TestCase):
         self.assertIn("password2", response.context["form"].errors)
         self.assertFalse(User.objects.exists())
 
-    def test_staff_can_register_and_switch_to_a_fan_in_the_same_browser(self):
-        staff = User.objects.create_user("captain", password=self.password, is_staff=True)
-        self.assertRedirects(self.login("captain", self.password), reverse("dashboard"))
-
-        response = self.register("fan", is_staff="1")
-        self.assertRedirects(response, reverse("login"))
-        login_page = self.client.get(reverse("login"))
-        self.assertContains(login_page, "Signed in as captain")
-        self.assertContains(login_page, 'name="password"')
-        self.assertEqual(self.client.session[SESSION_KEY], str(staff.pk))
-
-        dashboard = self.client.get(reverse("dashboard"))
-        self.assertContains(dashboard, f'<a href="{reverse("login")}">Switch account</a>', html=True)
+    def test_logout_ends_the_session_and_returns_to_login(self):
+        User.objects.create_user("fan", password=self.password)
         self.assertRedirects(self.login("fan", self.password), reverse("prediction"))
-        fan = User.objects.get(username="fan")
-        self.assertFalse(fan.is_staff)
-        self.assertEqual(self.client.session[SESSION_KEY], str(fan.pk))
-        self.assertEqual(self.client.get(reverse("dashboard")).status_code, 403)
+
+        prediction_page = self.client.get(reverse("prediction"))
+        self.assertContains(prediction_page, "Signed in as fan")
+        self.assertContains(prediction_page, "Log out")
+
+        self.assertRedirects(self.client.post(reverse("logout")), reverse("login"))
+        self.assertNotIn(SESSION_KEY, self.client.session)
+        self.assertRedirects(
+            self.client.get(reverse("prediction")),
+            f"{reverse('login')}?next={reverse('prediction')}",
+        )
+
+    def test_login_page_redirects_already_authenticated_users(self):
+        self.client.force_login(User.objects.create_user("fan", password=self.password))
+        self.assertRedirects(self.client.get(reverse("login")), reverse("prediction"))
+        self.client.force_login(User.objects.create_user("captain", password=self.password, is_staff=True))
+        self.assertRedirects(self.client.get(reverse("login")), reverse("dashboard"))
 
     def test_invalid_credentials_leave_visitor_signed_out(self):
         User.objects.create_user("fan", password=self.password)

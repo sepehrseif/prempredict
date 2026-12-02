@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.contrib.auth.views import LogoutView
 from django.urls import path
 from django.views.generic import RedirectView
 
@@ -12,6 +13,7 @@ admin.site.index_title = "Admin dashboard"
 urlpatterns = [
     path("", RedirectView.as_view(pattern_name="login")),
     path("login/", PremPredictLoginView.as_view(), name="login"),
+    path("logout/", LogoutView.as_view(), name="logout"),
     path("register/", register, name="register"),
     path("dashboard/", dashboard, name="dashboard"),
     path("prediction/", prediction, name="prediction"),

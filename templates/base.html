@@ -23,9 +23,10 @@
           {% if user.is_authenticated %}
             <div class="account-nav">
               <span>Signed in as {{ user.get_username }}</span>
-              {% if request.resolver_match.url_name != 'login' %}
-                <a href="{% url 'login' %}">Switch account</a>
-              {% endif %}
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+              </form>
             </div>
           {% endif %}
         {% endblock %}
