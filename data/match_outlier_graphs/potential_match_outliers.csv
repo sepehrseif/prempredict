@@ -1,0 +1,1974 @@
+Season,Date,HomeTeam,AwayTeam,Statistic,Value,Lower bound,Upper bound
+2006-2007,23/12/06,Arsenal,Blackburn,FTHG,6.0,-3.0,5.0
+2006-2007,01/01/07,Reading,West Ham,FTHG,6.0,-3.0,5.0
+2006-2007,23/08/06,Charlton,Man United,FTAG,3.0,-1.5,2.5
+2006-2007,28/08/06,Middlesbrough,Portsmouth,FTAG,4.0,-1.5,2.5
+2006-2007,02/10/06,Watford,Fulham,FTAG,3.0,-1.5,2.5
+2006-2007,14/10/06,Wigan,Man United,FTAG,3.0,-1.5,2.5
+2006-2007,22/10/06,Reading,Arsenal,FTAG,4.0,-1.5,2.5
+2006-2007,28/10/06,Bolton,Man United,FTAG,4.0,-1.5,2.5
+2006-2007,29/11/06,Aston Villa,Man City,FTAG,3.0,-1.5,2.5
+2006-2007,02/12/06,Wigan,Liverpool,FTAG,4.0,-1.5,2.5
+2006-2007,09/12/06,Blackburn,Newcastle,FTAG,3.0,-1.5,2.5
+2006-2007,16/12/06,Charlton,Liverpool,FTAG,3.0,-1.5,2.5
+2006-2007,17/12/06,Everton,Chelsea,FTAG,3.0,-1.5,2.5
+2006-2007,23/12/06,Aston Villa,Man United,FTAG,3.0,-1.5,2.5
+2006-2007,23/12/06,Wigan,Chelsea,FTAG,3.0,-1.5,2.5
+2006-2007,01/01/07,Wigan,Blackburn,FTAG,3.0,-1.5,2.5
+2006-2007,13/01/07,Charlton,Middlesbrough,FTAG,3.0,-1.5,2.5
+2006-2007,13/01/07,Watford,Liverpool,FTAG,3.0,-1.5,2.5
+2006-2007,13/01/07,West Ham,Fulham,FTAG,3.0,-1.5,2.5
+2006-2007,14/01/07,Tottenham,Newcastle,FTAG,3.0,-1.5,2.5
+2006-2007,20/01/07,Man City,Blackburn,FTAG,3.0,-1.5,2.5
+2006-2007,04/02/07,Tottenham,Man United,FTAG,4.0,-1.5,2.5
+2006-2007,24/02/07,Watford,Everton,FTAG,3.0,-1.5,2.5
+2006-2007,04/03/07,West Ham,Tottenham,FTAG,4.0,-1.5,2.5
+2006-2007,07/04/07,Wigan,Bolton,FTAG,3.0,-1.5,2.5
+2006-2007,09/04/07,Fulham,Man City,FTAG,3.0,-1.5,2.5
+2006-2007,14/04/07,Middlesbrough,Aston Villa,FTAG,3.0,-1.5,2.5
+2006-2007,15/04/07,Wigan,Tottenham,FTAG,3.0,-1.5,2.5
+2006-2007,18/04/07,West Ham,Chelsea,FTAG,4.0,-1.5,2.5
+2006-2007,21/04/07,Bolton,Reading,FTAG,3.0,-1.5,2.5
+2006-2007,28/04/07,Everton,Man United,FTAG,4.0,-1.5,2.5
+2006-2007,28/04/07,Middlesbrough,Tottenham,FTAG,3.0,-1.5,2.5
+2006-2007,28/04/07,Wigan,West Ham,FTAG,3.0,-1.5,2.5
+2006-2007,13/05/07,Blackburn,Reading,FTAG,3.0,-1.5,2.5
+2006-2007,23/12/06,Arsenal,Blackburn,TotalGoals,8.0,-2.0,6.0
+2006-2007,04/03/07,West Ham,Tottenham,TotalGoals,7.0,-2.0,6.0
+2006-2007,09/12/06,Liverpool,Fulham,HS,32.0,-1.5,26.5
+2006-2007,30/12/06,Man United,Reading,HS,28.0,-1.5,26.5
+2006-2007,13/01/07,Man United,Aston Villa,HS,27.0,-1.5,26.5
+2006-2007,31/03/07,Man United,Blackburn,HS,27.0,-1.5,26.5
+2006-2007,07/04/07,Arsenal,West Ham,HS,29.0,-1.5,26.5
+2006-2007,13/05/07,Man United,West Ham,HS,28.0,-1.5,26.5
+2006-2007,23/08/06,Charlton,Man United,AS,21.0,-0.5,19.5
+2006-2007,09/09/06,Everton,Liverpool,AS,21.0,-0.5,19.5
+2006-2007,30/09/06,Charlton,Arsenal,AS,21.0,-0.5,19.5
+2006-2007,18/11/06,Sheffield United,Man United,AS,22.0,-0.5,19.5
+2006-2007,16/12/06,Charlton,Liverpool,AS,22.0,-0.5,19.5
+2006-2007,01/01/07,Newcastle,Man United,AS,20.0,-0.5,19.5
+2006-2007,02/01/07,Aston Villa,Chelsea,AS,22.0,-0.5,19.5
+2006-2007,13/01/07,Watford,Liverpool,AS,22.0,-0.5,19.5
+2006-2007,30/01/07,Reading,Wigan,AS,21.0,-0.5,19.5
+2006-2007,21/10/06,Chelsea,Portsmouth,HST,18.0,-3.5,16.5
+2006-2007,09/12/06,Liverpool,Fulham,HST,19.0,-3.5,16.5
+2006-2007,13/01/07,Man United,Aston Villa,HST,17.0,-3.5,16.5
+2006-2007,14/01/07,Tottenham,Newcastle,HST,17.0,-3.5,16.5
+2006-2007,31/03/07,Man United,Blackburn,HST,17.0,-3.5,16.5
+2006-2007,13/05/07,Man United,West Ham,HST,20.0,-3.5,16.5
+2006-2007,18/11/06,Sheffield United,Man United,AST,15.0,-3.0,13.0
+2006-2007,30/01/07,Reading,Wigan,AST,14.0,-3.0,13.0
+2006-2007,02/10/06,Watford,Fulham,HF,24.0,2.5,22.5
+2006-2007,17/12/06,West Ham,Man United,HF,25.0,2.5,22.5
+2006-2007,23/12/06,Man City,Bolton,HF,23.0,2.5,22.5
+2006-2007,23/12/06,Middlesbrough,Charlton,HF,1.0,2.5,22.5
+2006-2007,25/02/07,Tottenham,Bolton,HF,2.0,2.5,22.5
+2006-2007,16/09/06,Everton,Wigan,AF,23.0,2.5,22.5
+2006-2007,20/01/07,Newcastle,West Ham,AF,26.0,2.5,22.5
+2006-2007,10/02/07,West Ham,Watford,AF,23.0,2.5,22.5
+2006-2007,07/04/07,Portsmouth,Man United,AF,2.0,2.5,22.5
+2006-2007,19/08/06,Arsenal,Aston Villa,HC,18.0,-2.0,14.0
+2006-2007,09/09/06,Arsenal,Middlesbrough,HC,15.0,-2.0,14.0
+2006-2007,28/10/06,Arsenal,Everton,HC,16.0,-2.0,14.0
+2006-2007,11/11/06,Portsmouth,Fulham,HC,19.0,-2.0,14.0
+2006-2007,03/03/07,Arsenal,Reading,HC,16.0,-2.0,14.0
+2006-2007,22/04/07,Aston Villa,Portsmouth,HC,15.0,-2.0,14.0
+2006-2007,19/08/06,Sheffield United,Liverpool,AC,12.0,-1.88,11.12
+2006-2007,14/10/06,Middlesbrough,Everton,AC,13.0,-1.88,11.12
+2006-2007,28/10/06,Portsmouth,Reading,AC,13.0,-1.88,11.12
+2006-2007,04/11/06,Charlton,Man City,AC,12.0,-1.88,11.12
+2006-2007,18/11/06,Middlesbrough,Liverpool,AC,12.0,-1.88,11.12
+2006-2007,18/11/06,Sheffield United,Man United,AC,14.0,-1.88,11.12
+2006-2007,03/12/06,Everton,West Ham,AC,14.0,-1.88,11.12
+2006-2007,30/12/06,Everton,Newcastle,AC,12.0,-1.88,11.12
+2006-2007,13/01/07,Watford,Liverpool,AC,12.0,-1.88,11.12
+2006-2007,05/05/07,Fulham,Liverpool,AC,14.0,-1.88,11.12
+2006-2007,23/08/06,Blackburn,Everton,HY,4.0,-0.5,3.5
+2006-2007,30/09/06,Charlton,Arsenal,HY,4.0,-0.5,3.5
+2006-2007,01/10/06,West Ham,Reading,HY,4.0,-0.5,3.5
+2006-2007,14/10/06,Portsmouth,West Ham,HY,4.0,-0.5,3.5
+2006-2007,11/11/06,Blackburn,Man United,HY,4.0,-0.5,3.5
+2006-2007,29/11/06,Fulham,Arsenal,HY,4.0,-0.5,3.5
+2006-2007,13/01/07,Blackburn,Arsenal,HY,4.0,-0.5,3.5
+2006-2007,10/02/07,West Ham,Watford,HY,4.0,-0.5,3.5
+2006-2007,11/02/07,Arsenal,Wigan,HY,6.0,-0.5,3.5
+2006-2007,25/02/07,Wigan,Newcastle,HY,6.0,-0.5,3.5
+2006-2007,04/03/07,West Ham,Tottenham,HY,6.0,-0.5,3.5
+2006-2007,17/03/07,Blackburn,West Ham,HY,4.0,-0.5,3.5
+2006-2007,18/03/07,Everton,Arsenal,HY,6.0,-0.5,3.5
+2006-2007,17/04/07,Man United,Sheffield United,HY,5.0,-0.5,3.5
+2006-2007,18/04/07,West Ham,Chelsea,HY,5.0,-0.5,3.5
+2006-2007,21/04/07,Charlton,Sheffield United,HY,5.0,-0.5,3.5
+2007-2008,18/08/07,Tottenham,Derby,FTHG,4.0,-0.5,3.5
+2007-2008,01/09/07,Liverpool,Derby,FTHG,6.0,-0.5,3.5
+2007-2008,22/09/07,Arsenal,Derby,FTHG,5.0,-0.5,3.5
+2007-2008,29/09/07,Portsmouth,Reading,FTHG,7.0,-0.5,3.5
+2007-2008,01/10/07,Tottenham,Aston Villa,FTHG,4.0,-0.5,3.5
+2007-2008,06/10/07,Man United,Wigan,FTHG,4.0,-0.5,3.5
+2007-2008,20/10/07,Blackburn,Reading,FTHG,4.0,-0.5,3.5
+2007-2008,27/10/07,Chelsea,Man City,FTHG,6.0,-0.5,3.5
+2007-2008,27/10/07,Man United,Middlesbrough,FTHG,4.0,-0.5,3.5
+2007-2008,11/11/07,Tottenham,Wigan,FTHG,4.0,-0.5,3.5
+2007-2008,24/11/07,Everton,Sunderland,FTHG,7.0,-0.5,3.5
+2007-2008,02/12/07,Liverpool,Bolton,FTHG,4.0,-0.5,3.5
+2007-2008,08/12/07,Man United,Derby,FTHG,4.0,-0.5,3.5
+2007-2008,09/12/07,Bolton,Wigan,FTHG,4.0,-0.5,3.5
+2007-2008,15/12/07,Man City,Bolton,FTHG,4.0,-0.5,3.5
+2007-2008,15/12/07,Wigan,Blackburn,FTHG,5.0,-0.5,3.5
+2007-2008,22/12/07,Liverpool,Portsmouth,FTHG,4.0,-0.5,3.5
+2007-2008,26/12/07,Chelsea,Aston Villa,FTHG,4.0,-0.5,3.5
+2007-2008,26/12/07,Tottenham,Fulham,FTHG,5.0,-0.5,3.5
+2007-2008,29/12/07,Tottenham,Reading,FTHG,6.0,-0.5,3.5
+2007-2008,12/01/08,Man United,Newcastle,FTHG,6.0,-0.5,3.5
+2007-2008,09/02/08,Aston Villa,Newcastle,FTHG,4.0,-0.5,3.5
+2007-2008,24/02/08,Blackburn,Bolton,FTHG,4.0,-0.5,3.5
+2007-2008,01/03/08,Birmingham,Tottenham,FTHG,4.0,-0.5,3.5
+2007-2008,05/03/08,Liverpool,West Ham,FTHG,4.0,-0.5,3.5
+2007-2008,09/03/08,Tottenham,West Ham,FTHG,4.0,-0.5,3.5
+2007-2008,12/03/08,Chelsea,Derby,FTHG,6.0,-0.5,3.5
+2007-2008,12/03/08,Portsmouth,Birmingham,FTHG,4.0,-0.5,3.5
+2007-2008,19/03/08,Tottenham,Chelsea,FTHG,4.0,-0.5,3.5
+2007-2008,29/03/08,Man United,Aston Villa,FTHG,4.0,-0.5,3.5
+2007-2008,05/04/08,Aston Villa,Bolton,FTHG,4.0,-0.5,3.5
+2007-2008,20/04/08,Aston Villa,Birmingham,FTHG,5.0,-0.5,3.5
+2007-2008,03/05/08,Man United,West Ham,FTHG,4.0,-0.5,3.5
+2007-2008,11/05/08,Birmingham,Blackburn,FTHG,4.0,-0.5,3.5
+2007-2008,11/05/08,Middlesbrough,Man City,FTHG,8.0,-0.5,3.5
+2007-2008,12/04/08,Derby,Aston Villa,FTAG,6.0,-3.0,5.0
+2007-2008,28/04/08,Derby,Arsenal,FTAG,6.0,-3.0,5.0
+2007-2008,29/09/07,Portsmouth,Reading,TotalGoals,11.0,-3.5,8.5
+2007-2008,29/12/07,Tottenham,Reading,TotalGoals,10.0,-3.5,8.5
+2007-2008,11/05/08,Middlesbrough,Man City,TotalGoals,9.0,-3.5,8.5
+2007-2008,12/01/08,Man United,Newcastle,HS,30.0,-1.5,26.5
+2007-2008,30/12/07,Derby,Blackburn,AS,23.0,-2.0,22.0
+2007-2008,23/02/08,Birmingham,Arsenal,AS,26.0,-2.0,22.0
+2007-2008,29/09/07,Portsmouth,Reading,HST,17.0,-1.0,15.0
+2007-2008,24/11/07,Everton,Sunderland,HST,18.0,-1.0,15.0
+2007-2008,12/01/08,Man United,Newcastle,HST,21.0,-1.0,15.0
+2007-2008,23/02/08,Wigan,Derby,HST,18.0,-1.0,15.0
+2007-2008,30/12/07,Derby,Blackburn,AST,18.0,-3.0,13.0
+2007-2008,15/09/07,Tottenham,Arsenal,HF,28.0,0.0,24.0
+2007-2008,25/11/07,West Ham,Tottenham,HF,33.0,0.0,24.0
+2007-2008,01/12/07,Chelsea,West Ham,AF,26.0,2.5,22.5
+2007-2008,08/12/07,Aston Villa,Portsmouth,AF,23.0,2.5,22.5
+2007-2008,15/12/07,Wigan,Blackburn,AF,24.0,2.5,22.5
+2007-2008,19/01/08,Blackburn,Middlesbrough,AF,26.0,2.5,22.5
+2007-2008,12/01/08,Man United,Newcastle,HC,16.0,-2.0,14.0
+2007-2008,05/03/08,Liverpool,West Ham,HC,16.0,-2.0,14.0
+2007-2008,01/09/07,Fulham,Tottenham,AC,14.0,-3.0,13.0
+2007-2008,29/09/07,West Ham,Arsenal,AC,14.0,-3.0,13.0
+2007-2008,26/08/07,Middlesbrough,Newcastle,HY,6.0,-3.0,5.0
+2007-2008,02/02/08,Tottenham,Man United,AY,7.0,-2.0,6.0
+2008-2009,21/09/08,Man City,Portsmouth,FTHG,6.0,-3.0,5.0
+2008-2009,27/09/08,Man United,Bolton,HS,31.0,-0.5,27.5
+2008-2009,29/12/08,Man United,Middlesbrough,HS,28.0,-0.5,27.5
+2008-2009,17/01/09,Chelsea,Stoke,HS,37.0,-0.5,27.5
+2008-2009,29/10/08,Hull,Chelsea,AS,27.0,-1.0,23.0
+2008-2009,19/04/09,Man City,West Brom,AS,26.0,-1.0,23.0
+2008-2009,27/09/08,Man United,Bolton,HST,24.0,-2.5,17.5
+2008-2009,17/01/09,Chelsea,Stoke,HST,22.0,-2.5,17.5
+2008-2009,19/04/09,Tottenham,Newcastle,HST,18.0,-2.5,17.5
+2008-2009,19/04/09,Man City,West Brom,AST,17.0,-4.5,15.5
+2008-2009,21/09/08,West Brom,Aston Villa,HF,22.0,1.5,21.5
+2008-2009,26/12/08,Middlesbrough,Everton,HF,28.0,1.5,21.5
+2008-2009,15/11/08,Arsenal,Aston Villa,AF,22.0,1.5,21.5
+2008-2009,10/01/09,Everton,Hull,AF,26.0,1.5,21.5
+2008-2009,18/04/09,Sunderland,Hull,AF,23.0,1.5,21.5
+2008-2009,20/09/08,Liverpool,Stoke,HC,20.0,-2.0,14.0
+2008-2009,27/09/08,Arsenal,Hull,HC,15.0,-2.0,14.0
+2008-2009,27/09/08,Man United,Bolton,HC,16.0,-2.0,14.0
+2008-2009,18/10/08,Man United,West Brom,HC,15.0,-2.0,14.0
+2008-2009,01/12/08,Liverpool,West Ham,HC,17.0,-2.0,14.0
+2008-2009,26/12/08,Liverpool,Bolton,HC,16.0,-2.0,14.0
+2008-2009,27/01/09,Portsmouth,Aston Villa,HC,17.0,-2.0,14.0
+2008-2009,24/05/09,Man City,Bolton,HC,15.0,-2.0,14.0
+2008-2009,20/09/08,Bolton,Arsenal,AC,17.0,-1.5,10.5
+2008-2009,13/12/08,Sunderland,West Brom,AC,11.0,-1.5,10.5
+2008-2009,13/12/08,Tottenham,Man United,AC,14.0,-1.5,10.5
+2008-2009,17/01/09,Man City,Wigan,AC,11.0,-1.5,10.5
+2008-2009,07/02/09,Blackburn,Aston Villa,AC,13.0,-1.5,10.5
+2008-2009,08/02/09,West Ham,Man United,AC,11.0,-1.5,10.5
+2008-2009,21/02/09,Aston Villa,Chelsea,AC,11.0,-1.5,10.5
+2008-2009,21/02/09,Bolton,West Ham,AC,13.0,-1.5,10.5
+2008-2009,23/02/09,Hull,Tottenham,AC,13.0,-1.5,10.5
+2008-2009,18/04/09,Aston Villa,West Ham,AC,11.0,-1.5,10.5
+2008-2009,02/05/09,Portsmouth,Arsenal,AC,11.0,-1.5,10.5
+2008-2009,21/09/08,Chelsea,Man United,AY,7.0,-2.0,6.0
+2009-2010,19/08/09,Liverpool,Stoke,FTHG,4.0,-0.5,3.5
+2009-2010,22/08/09,Arsenal,Portsmouth,FTHG,4.0,-0.5,3.5
+2009-2010,12/09/09,Liverpool,Burnley,FTHG,4.0,-0.5,3.5
+2009-2010,12/09/09,Man City,Arsenal,FTHG,4.0,-0.5,3.5
+2009-2010,12/09/09,Sunderland,Hull,FTHG,4.0,-0.5,3.5
+2009-2010,19/09/09,Arsenal,Wigan,FTHG,4.0,-0.5,3.5
+2009-2010,20/09/09,Man United,Man City,FTHG,4.0,-0.5,3.5
+2009-2010,26/09/09,Liverpool,Hull,FTHG,6.0,-0.5,3.5
+2009-2010,26/09/09,Tottenham,Burnley,FTHG,5.0,-0.5,3.5
+2009-2010,27/09/09,Sunderland,Wolves,FTHG,5.0,-0.5,3.5
+2009-2010,04/10/09,Arsenal,Blackburn,FTHG,6.0,-0.5,3.5
+2009-2010,24/10/09,Chelsea,Blackburn,FTHG,5.0,-0.5,3.5
+2009-2010,31/10/09,Portsmouth,Wigan,FTHG,4.0,-0.5,3.5
+2009-2010,07/11/09,Aston Villa,Bolton,FTHG,5.0,-0.5,3.5
+2009-2010,21/11/09,Chelsea,Wolves,FTHG,4.0,-0.5,3.5
+2009-2010,22/11/09,Tottenham,Wigan,FTHG,9.0,-0.5,3.5
+2009-2010,28/11/09,West Ham,Burnley,FTHG,5.0,-0.5,3.5
+2009-2010,19/12/09,Man City,Sunderland,FTHG,4.0,-0.5,3.5
+2009-2010,30/12/09,Man United,Wigan,FTHG,5.0,-0.5,3.5
+2009-2010,11/01/10,Man City,Blackburn,FTHG,4.0,-0.5,3.5
+2009-2010,16/01/10,Chelsea,Sunderland,FTHG,7.0,-0.5,3.5
+2009-2010,20/01/10,Arsenal,Bolton,FTHG,4.0,-0.5,3.5
+2009-2010,23/01/10,Man United,Hull,FTHG,4.0,-0.5,3.5
+2009-2010,06/02/10,Man United,Portsmouth,FTHG,5.0,-0.5,3.5
+2009-2010,21/02/10,Aston Villa,Burnley,FTHG,5.0,-0.5,3.5
+2009-2010,07/03/10,Everton,Hull,FTHG,5.0,-0.5,3.5
+2009-2010,09/03/10,Sunderland,Bolton,FTHG,4.0,-0.5,3.5
+2009-2010,13/03/10,Bolton,Wigan,FTHG,4.0,-0.5,3.5
+2009-2010,13/03/10,Chelsea,West Ham,FTHG,4.0,-0.5,3.5
+2009-2010,15/03/10,Liverpool,Portsmouth,FTHG,4.0,-0.5,3.5
+2009-2010,27/03/10,Chelsea,Aston Villa,FTHG,7.0,-0.5,3.5
+2009-2010,11/04/10,Man City,Birmingham,FTHG,5.0,-0.5,3.5
+2009-2010,25/04/10,Chelsea,Stoke,FTHG,7.0,-0.5,3.5
+2009-2010,09/05/10,Arsenal,Fulham,FTHG,4.0,-0.5,3.5
+2009-2010,09/05/10,Burnley,Tottenham,FTHG,4.0,-0.5,3.5
+2009-2010,09/05/10,Chelsea,Wigan,FTHG,8.0,-0.5,3.5
+2009-2010,09/05/10,Man United,Stoke,FTHG,4.0,-0.5,3.5
+2009-2010,15/08/09,Everton,Arsenal,FTAG,6.0,-3.0,5.0
+2009-2010,03/04/10,Burnley,Man City,FTAG,6.0,-3.0,5.0
+2009-2010,04/10/09,Arsenal,Blackburn,TotalGoals,8.0,-1.0,7.0
+2009-2010,22/11/09,Tottenham,Wigan,TotalGoals,10.0,-1.0,7.0
+2009-2010,28/11/09,West Ham,Burnley,TotalGoals,8.0,-1.0,7.0
+2009-2010,16/01/10,Chelsea,Sunderland,TotalGoals,9.0,-1.0,7.0
+2009-2010,27/03/10,Chelsea,Aston Villa,TotalGoals,8.0,-1.0,7.0
+2009-2010,09/05/10,Chelsea,Wigan,TotalGoals,8.0,-1.0,7.0
+2009-2010,22/11/09,Tottenham,Wigan,HS,28.0,-0.5,27.5
+2009-2010,06/02/10,Tottenham,Aston Villa,HS,28.0,-0.5,27.5
+2009-2010,14/03/10,Man United,Fulham,HS,33.0,-0.5,27.5
+2009-2010,25/04/10,Chelsea,Stoke,HS,29.0,-0.5,27.5
+2009-2010,29/08/09,Bolton,Liverpool,AS,26.0,-2.0,22.0
+2009-2010,31/10/09,Bolton,Chelsea,AS,27.0,-2.0,22.0
+2009-2010,28/11/09,Aston Villa,Tottenham,AS,23.0,-2.0,22.0
+2009-2010,26/12/09,Birmingham,Chelsea,AS,27.0,-2.0,22.0
+2009-2010,04/10/09,Arsenal,Blackburn,HST,18.0,-2.5,17.5
+2009-2010,16/01/10,Tottenham,Hull,HST,18.0,-2.5,17.5
+2009-2010,14/03/10,Man United,Fulham,HST,19.0,-2.5,17.5
+2009-2010,25/04/10,Chelsea,Stoke,HST,18.0,-2.5,17.5
+2009-2010,19/09/09,West Ham,Liverpool,AST,15.0,-2.62,14.38
+2009-2010,31/10/09,Bolton,Chelsea,AST,17.0,-2.62,14.38
+2009-2010,28/11/09,Aston Villa,Tottenham,AST,17.0,-2.62,14.38
+2009-2010,19/08/09,Hull,Tottenham,HF,23.0,1.5,21.5
+2009-2010,30/08/09,Everton,Wigan,AF,24.0,2.5,22.5
+2009-2010,24/10/09,Hull,Portsmouth,AF,23.0,2.5,22.5
+2009-2010,25/11/09,Hull,Everton,AF,23.0,2.5,22.5
+2009-2010,06/02/10,Liverpool,Everton,AF,23.0,2.5,22.5
+2009-2010,20/03/10,Arsenal,West Ham,AF,24.0,2.5,22.5
+2009-2010,23/03/10,West Ham,Wolves,AF,24.0,2.5,22.5
+2009-2010,16/01/10,Chelsea,Sunderland,HC,15.0,-2.0,14.0
+2009-2010,17/01/10,Aston Villa,West Ham,HC,16.0,-2.0,14.0
+2009-2010,18/08/09,Sunderland,Chelsea,AC,14.0,-3.0,13.0
+2009-2010,12/09/09,Stoke,Chelsea,AC,14.0,-3.0,13.0
+2009-2010,04/11/09,West Ham,Aston Villa,AC,14.0,-3.0,13.0
+2010-2011,14/08/10,Chelsea,West Brom,FTHG,6.0,-0.5,3.5
+2010-2011,21/08/10,Arsenal,Blackpool,FTHG,6.0,-0.5,3.5
+2010-2011,22/08/10,Newcastle,Aston Villa,FTHG,6.0,-0.5,3.5
+2010-2011,11/09/10,Arsenal,Bolton,FTHG,4.0,-0.5,3.5
+2010-2011,19/09/10,Chelsea,Blackpool,FTHG,4.0,-0.5,3.5
+2010-2011,31/10/10,Newcastle,Sunderland,FTHG,5.0,-0.5,3.5
+2010-2011,06/11/10,Bolton,Tottenham,FTHG,4.0,-0.5,3.5
+2010-2011,13/11/10,Tottenham,Blackburn,FTHG,4.0,-0.5,3.5
+2010-2011,20/11/10,Bolton,Newcastle,FTHG,5.0,-0.5,3.5
+2010-2011,27/11/10,Man United,Blackburn,FTHG,7.0,-0.5,3.5
+2010-2011,28/12/10,Man City,Aston Villa,FTHG,4.0,-0.5,3.5
+2010-2011,05/01/11,Newcastle,West Ham,FTHG,5.0,-0.5,3.5
+2010-2011,15/01/11,Man City,Wolves,FTHG,4.0,-0.5,3.5
+2010-2011,22/01/11,Man United,Birmingham,FTHG,5.0,-0.5,3.5
+2010-2011,05/02/11,Everton,Blackpool,FTHG,5.0,-0.5,3.5
+2010-2011,05/02/11,Newcastle,Arsenal,FTHG,4.0,-0.5,3.5
+2010-2011,05/02/11,Wigan,Blackburn,FTHG,4.0,-0.5,3.5
+2010-2011,26/02/11,Aston Villa,Blackburn,FTHG,4.0,-0.5,3.5
+2010-2011,26/02/11,Wolves,Blackpool,FTHG,4.0,-0.5,3.5
+2010-2011,19/03/11,Stoke,Newcastle,FTHG,4.0,-0.5,3.5
+2010-2011,02/04/11,Newcastle,Wolves,FTHG,4.0,-0.5,3.5
+2010-2011,03/04/11,Man City,Sunderland,FTHG,5.0,-0.5,3.5
+2010-2011,23/04/11,Liverpool,Birmingham,FTHG,5.0,-0.5,3.5
+2010-2011,23/04/11,Sunderland,Wigan,FTHG,4.0,-0.5,3.5
+2010-2011,14/05/11,Blackpool,Bolton,FTHG,4.0,-0.5,3.5
+2010-2011,22/05/11,Man United,Blackpool,FTHG,4.0,-0.5,3.5
+2010-2011,21/08/10,Wigan,Chelsea,FTAG,6.0,-3.0,5.0
+2010-2011,27/11/10,Man United,Blackburn,TotalGoals,8.0,-1.0,7.0
+2010-2011,05/02/11,Everton,Blackpool,TotalGoals,8.0,-1.0,7.0
+2010-2011,05/02/11,Newcastle,Arsenal,TotalGoals,8.0,-1.0,7.0
+2010-2011,19/09/10,Chelsea,Blackpool,HS,27.0,2.0,26.0
+2010-2011,20/11/10,Birmingham,Chelsea,HS,1.0,2.0,26.0
+2010-2011,28/12/10,Sunderland,Blackpool,HS,32.0,2.0,26.0
+2010-2011,15/01/11,Chelsea,Blackburn,HS,27.0,2.0,26.0
+2010-2011,20/11/10,Birmingham,Chelsea,AS,24.0,0.5,20.5
+2010-2011,22/01/11,Aston Villa,Man City,AS,24.0,0.5,20.5
+2010-2011,23/01/11,Blackburn,West Brom,AS,24.0,0.5,20.5
+2010-2011,01/02/11,Sunderland,Chelsea,AS,21.0,0.5,20.5
+2010-2011,14/02/11,Fulham,Chelsea,AS,23.0,0.5,20.5
+2010-2011,22/02/11,Blackpool,Tottenham,AS,25.0,0.5,20.5
+2010-2011,16/04/11,West Ham,Aston Villa,AS,21.0,0.5,20.5
+2010-2011,14/05/11,West Brom,Everton,AS,23.0,0.5,20.5
+2010-2011,14/08/10,Tottenham,Man City,HST,18.0,-2.5,17.5
+2010-2011,23/01/11,Blackburn,West Brom,AST,20.0,-2.0,14.0
+2010-2011,15/01/11,Wigan,Fulham,HF,21.0,0.5,20.5
+2010-2011,29/12/10,Chelsea,Bolton,AF,24.0,1.5,21.5
+2010-2011,14/08/10,Aston Villa,West Ham,HC,16.0,-2.0,14.0
+2010-2011,28/08/10,Tottenham,Wigan,HC,16.0,-2.0,14.0
+2010-2011,25/09/10,Arsenal,West Brom,HC,16.0,-2.0,14.0
+2010-2011,24/10/10,Liverpool,Blackburn,HC,15.0,-2.0,14.0
+2010-2011,09/11/10,Tottenham,Sunderland,HC,17.0,-2.0,14.0
+2010-2011,10/11/10,Everton,Bolton,HC,15.0,-2.0,14.0
+2010-2011,29/08/10,Aston Villa,Everton,AC,16.0,-3.0,13.0
+2010-2011,20/11/10,Birmingham,Chelsea,AC,14.0,-3.0,13.0
+2010-2011,02/04/11,West Ham,Man United,AC,16.0,-3.0,13.0
+2010-2011,28/08/10,Wolves,Newcastle,HY,7.0,-0.5,3.5
+2010-2011,29/08/10,Aston Villa,Everton,HY,4.0,-0.5,3.5
+2010-2011,11/09/10,Wigan,Sunderland,HY,4.0,-0.5,3.5
+2010-2011,19/09/10,Man United,Liverpool,HY,4.0,-0.5,3.5
+2010-2011,25/09/10,Arsenal,West Brom,HY,4.0,-0.5,3.5
+2010-2011,16/10/10,Aston Villa,Chelsea,HY,4.0,-0.5,3.5
+2010-2011,12/12/10,Bolton,Blackburn,HY,4.0,-0.5,3.5
+2010-2011,01/01/11,Stoke,Everton,HY,4.0,-0.5,3.5
+2010-2011,15/01/11,Wigan,Fulham,HY,4.0,-0.5,3.5
+2010-2011,01/02/11,West Brom,Wigan,HY,4.0,-0.5,3.5
+2010-2011,05/03/11,Bolton,Aston Villa,HY,5.0,-0.5,3.5
+2010-2011,02/04/11,Newcastle,Wolves,HY,5.0,-0.5,3.5
+2010-2011,07/05/11,Everton,Man City,HY,4.0,-0.5,3.5
+2010-2011,09/05/11,Fulham,Liverpool,HY,5.0,-0.5,3.5
+2010-2011,15/05/11,Chelsea,Newcastle,HY,4.0,-0.5,3.5
+2010-2011,02/01/11,Chelsea,Aston Villa,AY,7.0,-2.0,6.0
+2011-2012,15/08/11,Man City,Swansea,FTHG,4.0,-0.5,3.5
+2011-2012,28/08/11,Man United,Arsenal,FTHG,8.0,-0.5,3.5
+2011-2012,17/09/11,Blackburn,Arsenal,FTHG,4.0,-0.5,3.5
+2011-2012,18/09/11,Sunderland,Stoke,FTHG,4.0,-0.5,3.5
+2011-2012,18/09/11,Tottenham,Liverpool,FTHG,4.0,-0.5,3.5
+2011-2012,24/09/11,Chelsea,Swansea,FTHG,4.0,-0.5,3.5
+2011-2012,02/10/11,Fulham,QPR,FTHG,6.0,-0.5,3.5
+2011-2012,15/10/11,Man City,Aston Villa,FTHG,4.0,-0.5,3.5
+2011-2012,06/11/11,Bolton,Stoke,FTHG,5.0,-0.5,3.5
+2011-2012,03/12/11,Blackburn,Swansea,FTHG,4.0,-0.5,3.5
+2011-2012,03/12/11,Man City,Norwich,FTHG,5.0,-0.5,3.5
+2011-2012,10/12/11,Man United,Wolves,FTHG,4.0,-0.5,3.5
+2011-2012,10/12/11,Norwich,Newcastle,FTHG,4.0,-0.5,3.5
+2011-2012,26/12/11,Man United,Wigan,FTHG,5.0,-0.5,3.5
+2011-2012,21/01/12,Fulham,Newcastle,FTHG,5.0,-0.5,3.5
+2011-2012,04/02/12,Arsenal,Blackburn,FTHG,7.0,-0.5,3.5
+2011-2012,11/02/12,Tottenham,Newcastle,FTHG,5.0,-0.5,3.5
+2011-2012,25/02/12,West Brom,Sunderland,FTHG,4.0,-0.5,3.5
+2011-2012,26/02/12,Arsenal,Tottenham,FTHG,5.0,-0.5,3.5
+2011-2012,04/03/12,Fulham,Wolves,FTHG,5.0,-0.5,3.5
+2011-2012,09/04/12,Everton,Sunderland,FTHG,4.0,-0.5,3.5
+2011-2012,11/04/12,Man City,West Brom,FTHG,4.0,-0.5,3.5
+2011-2012,15/04/12,Man United,Aston Villa,FTHG,4.0,-0.5,3.5
+2011-2012,22/04/12,Man United,Everton,FTHG,4.0,-0.5,3.5
+2011-2012,28/04/12,Everton,Fulham,FTHG,4.0,-0.5,3.5
+2011-2012,28/04/12,Swansea,Wolves,FTHG,4.0,-0.5,3.5
+2011-2012,28/04/12,Wigan,Newcastle,FTHG,4.0,-0.5,3.5
+2011-2012,29/04/12,Chelsea,QPR,FTHG,6.0,-0.5,3.5
+2011-2012,08/05/12,Liverpool,Chelsea,FTHG,4.0,-0.5,3.5
+2011-2012,23/10/11,Man United,Man City,FTAG,6.0,-3.0,5.0
+2011-2012,14/04/12,Norwich,Man City,FTAG,6.0,-3.0,5.0
+2011-2012,28/08/11,Man United,Arsenal,TotalGoals,10.0,-1.0,7.0
+2011-2012,29/10/11,Chelsea,Arsenal,TotalGoals,8.0,-1.0,7.0
+2011-2012,04/02/12,Arsenal,Blackburn,TotalGoals,8.0,-1.0,7.0
+2011-2012,22/04/12,Man United,Everton,TotalGoals,8.0,-1.0,7.0
+2011-2012,28/04/12,Swansea,Wolves,TotalGoals,8.0,-1.0,7.0
+2011-2012,13/05/12,Man City,QPR,HS,35.0,0.5,28.5
+2011-2012,12/02/12,Wolves,West Brom,AS,26.0,-2.5,25.5
+2011-2012,15/08/11,Man City,Swansea,HST,19.0,0.0,16.0
+2011-2012,22/08/11,Man United,Tottenham,HST,21.0,0.0,16.0
+2011-2012,06/11/11,Fulham,Tottenham,HST,20.0,0.0,16.0
+2011-2012,10/12/11,Man United,Wolves,HST,18.0,0.0,16.0
+2011-2012,27/12/11,Arsenal,Wolves,HST,17.0,0.0,16.0
+2011-2012,04/03/12,Fulham,Wolves,HST,19.0,0.0,16.0
+2011-2012,21/03/12,Tottenham,Stoke,HST,18.0,0.0,16.0
+2011-2012,29/04/12,Chelsea,QPR,HST,18.0,0.0,16.0
+2011-2012,06/05/12,Man United,Swansea,HST,18.0,0.0,16.0
+2011-2012,13/05/12,Man City,QPR,HST,24.0,0.0,16.0
+2011-2012,18/03/12,Wolves,Man United,AST,18.0,-3.5,16.5
+2011-2012,14/04/12,Norwich,Man City,AST,17.0,-3.5,16.5
+2011-2012,21/08/11,Bolton,Man City,HF,19.0,2.0,18.0
+2011-2012,28/08/11,Newcastle,Fulham,HF,19.0,2.0,18.0
+2011-2012,23/10/11,Blackburn,Tottenham,HF,19.0,2.0,18.0
+2011-2012,11/02/12,Bolton,Wigan,HF,19.0,2.0,18.0
+2011-2012,21/04/12,Bolton,Swansea,HF,19.0,2.0,18.0
+2011-2012,22/10/11,Newcastle,Wigan,AF,22.0,0.5,20.5
+2011-2012,10/12/11,Liverpool,QPR,HC,17.0,-2.0,14.0
+2011-2012,31/12/11,Man United,Blackburn,HC,17.0,-2.0,14.0
+2011-2012,04/03/12,Newcastle,Sunderland,HC,19.0,-2.0,14.0
+2011-2012,24/03/12,Arsenal,Aston Villa,HC,15.0,-2.0,14.0
+2011-2012,31/03/12,Man City,Sunderland,HC,17.0,-2.0,14.0
+2011-2012,22/04/12,Liverpool,West Brom,HC,15.0,-2.0,14.0
+2011-2012,06/05/12,Man United,Swansea,HC,16.0,-2.0,14.0
+2011-2012,13/05/12,Man City,QPR,HC,19.0,-2.0,14.0
+2011-2012,10/09/11,Stoke,Liverpool,AC,12.0,-1.5,10.5
+2011-2012,17/09/11,Blackburn,Arsenal,AC,13.0,-1.5,10.5
+2011-2012,16/10/11,West Brom,Wolves,AC,11.0,-1.5,10.5
+2011-2012,22/10/11,Bolton,Sunderland,AC,11.0,-1.5,10.5
+2011-2012,22/10/11,Wolves,Swansea,AC,13.0,-1.5,10.5
+2011-2012,11/12/11,Stoke,Tottenham,AC,12.0,-1.5,10.5
+2011-2012,21/12/11,Aston Villa,Arsenal,AC,15.0,-1.5,10.5
+2011-2012,21/12/11,QPR,Sunderland,AC,11.0,-1.5,10.5
+2011-2012,21/12/11,Wigan,Liverpool,AC,14.0,-1.5,10.5
+2011-2012,27/12/11,Swansea,QPR,AC,11.0,-1.5,10.5
+2011-2012,21/01/12,Norwich,Chelsea,AC,11.0,-1.5,10.5
+2011-2012,31/01/12,Swansea,Chelsea,AC,11.0,-1.5,10.5
+2011-2012,21/03/12,QPR,Liverpool,AC,17.0,-1.5,10.5
+2011-2012,09/04/12,Fulham,Chelsea,AC,11.0,-1.5,10.5
+2011-2012,21/04/12,QPR,Tottenham,AC,13.0,-1.5,10.5
+2011-2012,06/05/12,Aston Villa,Tottenham,AC,19.0,-1.5,10.5
+2011-2012,13/08/11,Blackburn,Wolves,HY,4.0,-0.5,3.5
+2011-2012,13/08/11,Liverpool,Sunderland,HY,4.0,-0.5,3.5
+2011-2012,27/08/11,Blackburn,Everton,HY,5.0,-0.5,3.5
+2011-2012,15/10/11,Stoke,Fulham,HY,4.0,-0.5,3.5
+2011-2012,15/10/11,Wigan,Bolton,HY,4.0,-0.5,3.5
+2011-2012,23/10/11,Blackburn,Tottenham,HY,4.0,-0.5,3.5
+2011-2012,23/10/11,Man United,Man City,HY,4.0,-0.5,3.5
+2011-2012,05/11/11,Blackburn,Chelsea,HY,4.0,-0.5,3.5
+2011-2012,19/11/11,Stoke,QPR,HY,4.0,-0.5,3.5
+2011-2012,12/12/11,Chelsea,Man City,HY,4.0,-0.5,3.5
+2011-2012,22/01/12,Arsenal,Man United,HY,5.0,-0.5,3.5
+2011-2012,04/03/12,Newcastle,Sunderland,HY,5.0,-0.5,3.5
+2011-2012,11/03/12,Norwich,Wigan,HY,4.0,-0.5,3.5
+2011-2012,31/03/12,QPR,Arsenal,HY,5.0,-0.5,3.5
+2011-2012,10/04/12,Blackburn,Liverpool,HY,4.0,-0.5,3.5
+2011-2012,21/04/12,QPR,Tottenham,HY,4.0,-0.5,3.5
+2011-2012,28/04/12,Norwich,Liverpool,HY,4.0,-0.5,3.5
+2011-2012,06/05/12,Newcastle,Man City,HY,4.0,-0.5,3.5
+2011-2012,13/08/11,Fulham,Aston Villa,AY,4.0,-0.5,3.5
+2011-2012,13/08/11,Liverpool,Sunderland,AY,4.0,-0.5,3.5
+2011-2012,13/08/11,Newcastle,Arsenal,AY,5.0,-0.5,3.5
+2011-2012,20/08/11,Chelsea,West Brom,AY,4.0,-0.5,3.5
+2011-2012,28/08/11,Tottenham,Man City,AY,4.0,-0.5,3.5
+2011-2012,18/09/11,Tottenham,Liverpool,AY,4.0,-0.5,3.5
+2011-2012,24/09/11,Liverpool,Wolves,AY,4.0,-0.5,3.5
+2011-2012,24/09/11,Man City,Everton,AY,5.0,-0.5,3.5
+2011-2012,24/09/11,Newcastle,Blackburn,AY,4.0,-0.5,3.5
+2011-2012,25/09/11,QPR,Aston Villa,AY,6.0,-0.5,3.5
+2011-2012,02/10/11,Swansea,Stoke,AY,5.0,-0.5,3.5
+2011-2012,15/10/11,Stoke,Fulham,AY,4.0,-0.5,3.5
+2011-2012,15/10/11,Wigan,Bolton,AY,4.0,-0.5,3.5
+2011-2012,23/10/11,Man United,Man City,AY,4.0,-0.5,3.5
+2011-2012,23/10/11,QPR,Chelsea,AY,7.0,-0.5,3.5
+2011-2012,29/10/11,Swansea,Bolton,AY,4.0,-0.5,3.5
+2011-2012,29/10/11,Wigan,Fulham,AY,5.0,-0.5,3.5
+2011-2012,05/11/11,Aston Villa,Norwich,AY,5.0,-0.5,3.5
+2011-2012,26/11/11,Man United,Newcastle,AY,4.0,-0.5,3.5
+2011-2012,27/11/11,Liverpool,Man City,AY,4.0,-0.5,3.5
+2011-2012,27/11/11,Swansea,Aston Villa,AY,4.0,-0.5,3.5
+2011-2012,17/12/11,Wolves,Stoke,AY,4.0,-0.5,3.5
+2011-2012,02/01/12,Aston Villa,Swansea,AY,4.0,-0.5,3.5
+2011-2012,03/01/12,Tottenham,West Brom,AY,5.0,-0.5,3.5
+2011-2012,15/01/12,Newcastle,QPR,AY,4.0,-0.5,3.5
+2011-2012,21/01/12,Fulham,Newcastle,AY,4.0,-0.5,3.5
+2011-2012,25/02/12,QPR,Fulham,AY,4.0,-0.5,3.5
+2011-2012,25/02/12,Wigan,Aston Villa,AY,4.0,-0.5,3.5
+2011-2012,11/03/12,Norwich,Wigan,AY,4.0,-0.5,3.5
+2011-2012,13/03/12,Liverpool,Everton,AY,4.0,-0.5,3.5
+2011-2012,17/03/12,Wigan,West Brom,AY,4.0,-0.5,3.5
+2011-2012,24/03/12,Arsenal,Aston Villa,AY,5.0,-0.5,3.5
+2011-2012,31/03/12,Wigan,Stoke,AY,4.0,-0.5,3.5
+2011-2012,08/04/12,Arsenal,Man City,AY,4.0,-0.5,3.5
+2011-2012,10/04/12,Blackburn,Liverpool,AY,5.0,-0.5,3.5
+2011-2012,21/04/12,Arsenal,Chelsea,AY,4.0,-0.5,3.5
+2011-2012,28/04/12,West Brom,Aston Villa,AY,4.0,-0.5,3.5
+2011-2012,06/05/12,Bolton,West Brom,AY,4.0,-0.5,3.5
+2011-2012,08/05/12,Liverpool,Chelsea,AY,4.0,-0.5,3.5
+2012-2013,18/08/12,Fulham,Norwich,FTHG,5.0,-0.5,3.5
+2012-2013,22/08/12,Chelsea,Reading,FTHG,4.0,-0.5,3.5
+2012-2013,15/09/12,Arsenal,Southampton,FTHG,6.0,-0.5,3.5
+2012-2013,15/09/12,Man United,Wigan,FTHG,4.0,-0.5,3.5
+2012-2013,22/09/12,Southampton,Aston Villa,FTHG,4.0,-0.5,3.5
+2012-2013,06/10/12,Chelsea,Norwich,FTHG,4.0,-0.5,3.5
+2012-2013,20/10/12,Man United,Stoke,FTHG,4.0,-0.5,3.5
+2012-2013,20/10/12,West Ham,Southampton,FTHG,4.0,-0.5,3.5
+2012-2013,17/11/12,Arsenal,Tottenham,FTHG,5.0,-0.5,3.5
+2012-2013,17/11/12,Man City,Aston Villa,FTHG,5.0,-0.5,3.5
+2012-2013,22/12/12,Liverpool,Fulham,FTHG,4.0,-0.5,3.5
+2012-2013,23/12/12,Chelsea,Aston Villa,FTHG,8.0,-0.5,3.5
+2012-2013,26/12/12,Man United,Newcastle,FTHG,4.0,-0.5,3.5
+2012-2013,29/12/12,Arsenal,Newcastle,FTHG,7.0,-0.5,3.5
+2012-2013,19/01/13,Liverpool,Norwich,FTHG,5.0,-0.5,3.5
+2012-2013,23/01/13,Arsenal,West Ham,FTHG,5.0,-0.5,3.5
+2012-2013,09/02/13,Chelsea,Wigan,FTHG,4.0,-0.5,3.5
+2012-2013,09/02/13,Swansea,QPR,FTHG,4.0,-0.5,3.5
+2012-2013,17/02/13,Liverpool,Swansea,FTHG,5.0,-0.5,3.5
+2012-2013,24/02/13,Newcastle,Southampton,FTHG,4.0,-0.5,3.5
+2012-2013,02/03/13,Man United,Norwich,FTHG,4.0,-0.5,3.5
+2012-2013,30/03/13,Arsenal,Reading,FTHG,4.0,-0.5,3.5
+2012-2013,30/03/13,Man City,Newcastle,FTHG,4.0,-0.5,3.5
+2012-2013,29/04/13,Aston Villa,Sunderland,FTHG,6.0,-0.5,3.5
+2012-2013,12/05/13,Norwich,West Brom,FTHG,4.0,-0.5,3.5
+2012-2013,14/05/13,Arsenal,Wigan,FTHG,4.0,-0.5,3.5
+2012-2013,19/05/13,West Brom,Man United,FTHG,5.0,-0.5,3.5
+2012-2013,19/05/13,West Ham,Reading,FTHG,4.0,-0.5,3.5
+2012-2013,27/04/13,Newcastle,Liverpool,FTAG,6.0,-3.0,5.0
+2012-2013,29/12/12,Arsenal,Newcastle,TotalGoals,10.0,-3.5,8.5
+2012-2013,19/05/13,West Brom,Man United,TotalGoals,10.0,-3.5,8.5
+2012-2013,01/01/13,Tottenham,Reading,HS,30.0,-0.5,27.5
+2012-2013,17/02/13,Liverpool,Swansea,HS,33.0,-0.5,27.5
+2012-2013,16/09/12,Reading,Tottenham,AS,22.0,0.12,21.12
+2012-2013,22/09/12,Swansea,Everton,AS,30.0,0.12,21.12
+2012-2013,03/11/12,Fulham,Everton,AS,26.0,0.12,21.12
+2012-2013,17/12/12,Reading,Arsenal,AS,25.0,0.12,21.12
+2012-2013,25/02/13,West Ham,Tottenham,AS,25.0,0.12,21.12
+2012-2013,13/04/13,Reading,Liverpool,AS,26.0,0.12,21.12
+2012-2013,12/05/13,Stoke,Tottenham,AS,23.0,0.12,21.12
+2012-2013,14/05/13,Reading,Man City,AS,27.0,0.12,21.12
+2012-2013,23/12/12,Chelsea,Aston Villa,HST,18.0,-2.5,17.5
+2012-2013,01/01/13,Tottenham,Reading,HST,20.0,-2.5,17.5
+2012-2013,20/01/13,Tottenham,Man United,HST,18.0,-2.5,17.5
+2012-2013,17/02/13,Liverpool,Swansea,HST,18.0,-2.5,17.5
+2012-2013,02/03/13,Chelsea,West Brom,HST,19.0,-2.5,17.5
+2012-2013,19/05/13,Liverpool,QPR,HST,20.0,-2.5,17.5
+2012-2013,19/05/13,Tottenham,Sunderland,HST,19.0,-2.5,17.5
+2012-2013,22/09/12,Swansea,Everton,AST,19.0,-2.0,14.0
+2012-2013,03/11/12,Fulham,Everton,AST,15.0,-2.0,14.0
+2012-2013,17/11/12,QPR,Southampton,AST,15.0,-2.0,14.0
+2012-2013,17/12/12,Reading,Arsenal,AST,17.0,-2.0,14.0
+2012-2013,23/12/12,Swansea,Man United,AST,16.0,-2.0,14.0
+2012-2013,26/12/12,Aston Villa,Tottenham,AST,16.0,-2.0,14.0
+2012-2013,25/02/13,West Ham,Tottenham,AST,16.0,-2.0,14.0
+2012-2013,13/04/13,Reading,Liverpool,AST,15.0,-2.0,14.0
+2012-2013,12/05/13,Stoke,Tottenham,AST,15.0,-2.0,14.0
+2012-2013,14/05/13,Reading,Man City,AST,20.0,-2.0,14.0
+2012-2013,22/09/12,Swansea,Everton,HF,23.0,2.0,18.0
+2012-2013,29/09/12,Sunderland,Wigan,HF,20.0,2.0,18.0
+2012-2013,02/01/13,Newcastle,Everton,HF,21.0,2.0,18.0
+2012-2013,24/02/13,Man City,Chelsea,HF,19.0,2.0,18.0
+2012-2013,01/10/12,QPR,West Ham,AF,21.0,0.5,20.5
+2012-2013,02/02/13,Everton,Aston Villa,AF,23.0,0.5,20.5
+2012-2013,06/10/12,Man City,Sunderland,HC,15.0,-2.0,14.0
+2012-2013,02/02/13,Everton,Aston Villa,HC,15.0,-2.0,14.0
+2012-2013,20/04/13,West Brom,Newcastle,HC,15.0,-2.0,14.0
+2012-2013,26/08/12,Stoke,Arsenal,AC,11.0,-1.5,10.5
+2012-2013,01/10/12,QPR,West Ham,AC,13.0,-1.5,10.5
+2012-2013,06/10/12,West Ham,Arsenal,AC,16.0,-1.5,10.5
+2012-2013,17/11/12,Norwich,Man United,AC,12.0,-1.5,10.5
+2012-2013,17/11/12,QPR,Southampton,AC,13.0,-1.5,10.5
+2012-2013,17/11/12,Reading,Everton,AC,13.0,-1.5,10.5
+2012-2013,17/11/12,West Brom,Chelsea,AC,12.0,-1.5,10.5
+2012-2013,25/11/12,Chelsea,Man City,AC,11.0,-1.5,10.5
+2012-2013,28/11/12,Tottenham,Liverpool,AC,12.0,-1.5,10.5
+2012-2013,26/12/12,Aston Villa,Tottenham,AC,16.0,-1.5,10.5
+2012-2013,03/02/13,West Brom,Tottenham,AC,17.0,-1.5,10.5
+2012-2013,25/02/13,West Ham,Tottenham,AC,12.0,-1.5,10.5
+2012-2013,12/05/13,Stoke,Tottenham,AC,11.0,-1.5,10.5
+2012-2013,22/09/12,Swansea,Everton,HY,4.0,-0.5,3.5
+2012-2013,07/10/12,Newcastle,Man United,HY,4.0,-0.5,3.5
+2012-2013,07/10/12,Southampton,Fulham,HY,4.0,-0.5,3.5
+2012-2013,20/10/12,Norwich,Arsenal,HY,4.0,-0.5,3.5
+2012-2013,20/10/12,West Brom,Man City,HY,4.0,-0.5,3.5
+2012-2013,28/10/12,Everton,Liverpool,HY,4.0,-0.5,3.5
+2012-2013,03/11/12,Man United,Arsenal,HY,5.0,-0.5,3.5
+2012-2013,03/11/12,Swansea,Chelsea,HY,4.0,-0.5,3.5
+2012-2013,09/12/12,Man City,Man United,HY,4.0,-0.5,3.5
+2012-2013,29/01/13,Aston Villa,Newcastle,HY,5.0,-0.5,3.5
+2012-2013,30/01/13,Norwich,Tottenham,HY,4.0,-0.5,3.5
+2012-2013,25/02/13,West Ham,Tottenham,HY,4.0,-0.5,3.5
+2012-2013,16/03/13,Everton,Man City,HY,4.0,-0.5,3.5
+2012-2013,06/04/13,Norwich,Swansea,HY,5.0,-0.5,3.5
+2012-2013,21/04/13,Liverpool,Chelsea,HY,5.0,-0.5,3.5
+2012-2013,27/04/13,Stoke,Norwich,HY,4.0,-0.5,3.5
+2012-2013,04/05/13,West Brom,Wigan,HY,4.0,-0.5,3.5
+2012-2013,12/05/13,Stoke,Tottenham,HY,4.0,-0.5,3.5
+2012-2013,01/10/12,QPR,West Ham,AY,8.0,-2.0,6.0
+2013-2014,19/08/13,Man City,Newcastle,FTHG,4.0,-1.12,3.88
+2013-2014,22/09/13,Man City,Man United,FTHG,4.0,-1.12,3.88
+2013-2014,19/10/13,Arsenal,Norwich,FTHG,4.0,-1.12,3.88
+2013-2014,19/10/13,Chelsea,Cardiff,FTHG,4.0,-1.12,3.88
+2013-2014,19/10/13,Swansea,Sunderland,FTHG,4.0,-1.12,3.88
+2013-2014,26/10/13,Liverpool,West Brom,FTHG,4.0,-1.12,3.88
+2013-2014,02/11/13,Man City,Norwich,FTHG,7.0,-1.12,3.88
+2013-2014,09/11/13,Liverpool,Fulham,FTHG,4.0,-1.12,3.88
+2013-2014,09/11/13,Southampton,Hull,FTHG,4.0,-1.12,3.88
+2013-2014,24/11/13,Man City,Tottenham,FTHG,6.0,-1.12,3.88
+2013-2014,30/11/13,Everton,Stoke,FTHG,4.0,-1.12,3.88
+2013-2014,04/12/13,Liverpool,Norwich,FTHG,5.0,-1.12,3.88
+2013-2014,07/12/13,Liverpool,West Ham,FTHG,4.0,-1.12,3.88
+2013-2014,14/12/13,Everton,Fulham,FTHG,4.0,-1.12,3.88
+2013-2014,14/12/13,Man City,Arsenal,FTHG,6.0,-1.12,3.88
+2013-2014,26/12/13,Newcastle,Stoke,FTHG,5.0,-1.12,3.88
+2013-2014,28/12/13,Hull,Fulham,FTHG,6.0,-1.12,3.88
+2013-2014,18/01/14,Man City,Cardiff,FTHG,4.0,-1.12,3.88
+2013-2014,28/01/14,Liverpool,Everton,FTHG,4.0,-1.12,3.88
+2013-2014,29/01/14,Aston Villa,West Brom,FTHG,4.0,-1.12,3.88
+2013-2014,08/02/14,Liverpool,Arsenal,FTHG,5.0,-1.12,3.88
+2013-2014,22/02/14,Arsenal,Sunderland,FTHG,4.0,-1.12,3.88
+2013-2014,23/02/14,Liverpool,Swansea,FTHG,4.0,-1.12,3.88
+2013-2014,02/03/14,Aston Villa,Norwich,FTHG,4.0,-1.12,3.88
+2013-2014,08/03/14,Chelsea,Tottenham,FTHG,4.0,-1.12,3.88
+2013-2014,15/03/14,Southampton,Norwich,FTHG,4.0,-1.12,3.88
+2013-2014,22/03/14,Chelsea,Arsenal,FTHG,6.0,-1.12,3.88
+2013-2014,22/03/14,Man City,Fulham,FTHG,5.0,-1.12,3.88
+2013-2014,29/03/14,Man United,Aston Villa,FTHG,4.0,-1.12,3.88
+2013-2014,29/03/14,Southampton,Newcastle,FTHG,4.0,-1.12,3.88
+2013-2014,30/03/14,Liverpool,Tottenham,FTHG,4.0,-1.12,3.88
+2013-2014,05/04/14,Man City,Southampton,FTHG,4.0,-1.12,3.88
+2013-2014,07/04/14,Tottenham,Sunderland,FTHG,5.0,-1.12,3.88
+2013-2014,26/04/14,Man United,Norwich,FTHG,4.0,-1.12,3.88
+2013-2014,26/04/14,Swansea,Aston Villa,FTHG,4.0,-1.12,3.88
+2013-2014,27/04/14,Sunderland,Cardiff,FTHG,4.0,-1.12,3.88
+2013-2014,03/05/14,Stoke,Fulham,FTHG,4.0,-1.12,3.88
+2013-2014,07/05/14,Man City,Aston Villa,FTHG,4.0,-1.12,3.88
+2013-2014,22/03/14,Cardiff,Liverpool,FTAG,6.0,-3.0,5.0
+2013-2014,14/12/13,Man City,Arsenal,TotalGoals,9.0,-3.5,8.5
+2013-2014,22/03/14,Cardiff,Liverpool,TotalGoals,9.0,-3.5,8.5
+2013-2014,26/10/13,Norwich,Cardiff,HS,31.0,0.5,28.5
+2013-2014,09/11/13,Liverpool,Fulham,HS,32.0,0.5,28.5
+2013-2014,10/11/13,Tottenham,Newcastle,HS,31.0,0.5,28.5
+2013-2014,07/12/13,Liverpool,West Ham,HS,32.0,0.5,28.5
+2013-2014,01/01/14,Fulham,West Ham,HS,30.0,0.5,28.5
+2013-2014,29/01/14,Chelsea,West Ham,HS,39.0,0.5,28.5
+2013-2014,09/02/14,Man United,Fulham,HS,31.0,0.5,28.5
+2013-2014,07/04/14,Tottenham,Sunderland,HS,29.0,0.5,28.5
+2013-2014,19/04/14,Chelsea,Sunderland,HS,31.0,0.5,28.5
+2013-2014,22/09/13,Cardiff,Tottenham,AS,29.0,-2.5,25.5
+2013-2014,26/12/13,West Ham,Arsenal,AS,29.0,-2.5,25.5
+2013-2014,01/02/14,Cardiff,Norwich,AS,27.0,-2.5,25.5
+2013-2014,13/04/14,Swansea,Chelsea,AS,26.0,-2.5,25.5
+2013-2014,05/05/14,Crystal Palace,Liverpool,AS,26.0,-2.5,25.5
+2013-2014,11/05/14,Cardiff,Chelsea,AS,28.0,-2.5,25.5
+2013-2014,17/08/13,Liverpool,Stoke,HST,11.0,-1.5,10.5
+2013-2014,19/08/13,Man City,Newcastle,HST,11.0,-1.5,10.5
+2013-2014,19/10/13,Arsenal,Norwich,HST,11.0,-1.5,10.5
+2013-2014,10/11/13,Tottenham,Newcastle,HST,14.0,-1.5,10.5
+2013-2014,23/11/13,Everton,Liverpool,HST,12.0,-1.5,10.5
+2013-2014,30/11/13,Everton,Stoke,HST,12.0,-1.5,10.5
+2013-2014,30/11/13,West Ham,Fulham,HST,12.0,-1.5,10.5
+2013-2014,04/12/13,Liverpool,Norwich,HST,12.0,-1.5,10.5
+2013-2014,07/12/13,West Brom,Norwich,HST,12.0,-1.5,10.5
+2013-2014,28/12/13,Hull,Fulham,HST,13.0,-1.5,10.5
+2013-2014,01/01/14,Fulham,West Ham,HST,11.0,-1.5,10.5
+2013-2014,08/02/14,Liverpool,Arsenal,HST,12.0,-1.5,10.5
+2013-2014,22/03/14,Chelsea,Arsenal,HST,11.0,-1.5,10.5
+2013-2014,22/03/14,Man City,Fulham,HST,12.0,-1.5,10.5
+2013-2014,29/03/14,Southampton,Newcastle,HST,11.0,-1.5,10.5
+2013-2014,07/04/14,Tottenham,Sunderland,HST,11.0,-1.5,10.5
+2013-2014,19/04/14,Chelsea,Sunderland,HST,15.0,-1.5,10.5
+2013-2014,26/04/14,Man United,Norwich,HST,11.0,-1.5,10.5
+2013-2014,22/09/13,Cardiff,Tottenham,AST,12.0,-2.5,9.5
+2013-2014,05/10/13,Cardiff,Newcastle,AST,10.0,-2.5,9.5
+2013-2014,15/12/13,Tottenham,Liverpool,AST,10.0,-2.5,9.5
+2013-2014,21/12/13,Fulham,Man City,AST,10.0,-2.5,9.5
+2013-2014,29/01/14,Tottenham,Man City,AST,10.0,-2.5,9.5
+2013-2014,17/08/13,West Brom,Southampton,AF,24.0,3.0,19.0
+2013-2014,19/01/14,Chelsea,Man United,AF,21.0,3.0,19.0
+2013-2014,22/03/14,Norwich,Sunderland,AF,20.0,3.0,19.0
+2013-2014,22/09/13,Cardiff,Tottenham,AC,12.0,-1.5,10.5
+2013-2014,28/09/13,Aston Villa,Man City,AC,13.0,-1.5,10.5
+2013-2014,19/10/13,Newcastle,Liverpool,AC,13.0,-1.5,10.5
+2013-2014,10/11/13,Sunderland,Man City,AC,14.0,-1.5,10.5
+2013-2014,11/01/14,Tottenham,Crystal Palace,AC,11.0,-1.5,10.5
+2013-2014,01/02/14,Cardiff,Norwich,AC,14.0,-1.5,10.5
+2013-2014,01/02/14,West Ham,Swansea,AC,11.0,-1.5,10.5
+2013-2014,08/02/14,Norwich,Man City,AC,14.0,-1.5,10.5
+2013-2014,22/02/14,West Ham,Southampton,AC,11.0,-1.5,10.5
+2013-2014,22/03/14,Everton,Swansea,AC,12.0,-1.5,10.5
+2013-2014,29/03/14,Crystal Palace,Chelsea,AC,13.0,-1.5,10.5
+2013-2014,13/04/14,Swansea,Chelsea,AC,12.0,-1.5,10.5
+2013-2014,19/04/14,West Ham,Crystal Palace,AC,11.0,-1.5,10.5
+2013-2014,17/08/13,Arsenal,Aston Villa,HY,4.0,-0.5,3.5
+2013-2014,17/08/13,West Brom,Southampton,HY,4.0,-0.5,3.5
+2013-2014,01/09/13,West Brom,Swansea,HY,4.0,-0.5,3.5
+2013-2014,28/09/13,Tottenham,Chelsea,HY,5.0,-0.5,3.5
+2013-2014,05/10/13,Man City,Everton,HY,5.0,-0.5,3.5
+2013-2014,03/11/13,Everton,Tottenham,HY,4.0,-0.5,3.5
+2013-2014,10/11/13,Swansea,Stoke,HY,5.0,-0.5,3.5
+2013-2014,23/11/13,Everton,Liverpool,HY,4.0,-0.5,3.5
+2013-2014,24/11/13,Cardiff,Man United,HY,4.0,-0.5,3.5
+2013-2014,04/12/13,Sunderland,Chelsea,HY,4.0,-0.5,3.5
+2013-2014,07/12/13,Stoke,Chelsea,HY,4.0,-0.5,3.5
+2013-2014,15/12/13,Aston Villa,Man United,HY,4.0,-0.5,3.5
+2013-2014,28/12/13,Norwich,Man United,HY,4.0,-0.5,3.5
+2013-2014,29/12/13,Chelsea,Liverpool,HY,4.0,-0.5,3.5
+2013-2014,01/01/14,Southampton,Chelsea,HY,4.0,-0.5,3.5
+2013-2014,01/01/14,Stoke,Everton,HY,4.0,-0.5,3.5
+2013-2014,01/01/14,Sunderland,Aston Villa,HY,4.0,-0.5,3.5
+2013-2014,12/01/14,Newcastle,Man City,HY,4.0,-0.5,3.5
+2013-2014,28/01/14,Crystal Palace,Hull,HY,4.0,-0.5,3.5
+2013-2014,02/02/14,West Brom,Liverpool,HY,4.0,-0.5,3.5
+2013-2014,12/02/14,Fulham,Liverpool,HY,4.0,-0.5,3.5
+2013-2014,15/03/14,Aston Villa,Chelsea,HY,4.0,-0.5,3.5
+2013-2014,15/03/14,Sunderland,Crystal Palace,HY,4.0,-0.5,3.5
+2013-2014,16/03/14,Tottenham,Arsenal,HY,5.0,-0.5,3.5
+2013-2014,23/03/14,Aston Villa,Stoke,HY,5.0,-0.5,3.5
+2013-2014,29/03/14,Crystal Palace,Chelsea,HY,4.0,-0.5,3.5
+2013-2014,06/04/14,West Ham,Liverpool,HY,4.0,-0.5,3.5
+2013-2014,12/04/14,West Brom,Tottenham,HY,4.0,-0.5,3.5
+2013-2014,27/04/14,Sunderland,Cardiff,HY,5.0,-0.5,3.5
+2013-2014,09/11/13,Chelsea,West Brom,AY,7.0,-2.0,6.0
+2014-2015,24/08/14,Tottenham,QPR,FTHG,4.0,-0.5,3.5
+2014-2015,13/09/14,Chelsea,Swansea,FTHG,4.0,-0.5,3.5
+2014-2015,13/09/14,Southampton,Newcastle,FTHG,4.0,-0.5,3.5
+2014-2015,14/09/14,Man United,QPR,FTHG,4.0,-0.5,3.5
+2014-2015,21/09/14,Leicester,Man United,FTHG,5.0,-0.5,3.5
+2014-2015,28/09/14,West Brom,Burnley,FTHG,4.0,-0.5,3.5
+2014-2015,18/10/14,Man City,Tottenham,FTHG,4.0,-0.5,3.5
+2014-2015,18/10/14,Southampton,Sunderland,FTHG,8.0,-0.5,3.5
+2014-2015,13/12/14,Arsenal,Newcastle,FTHG,4.0,-0.5,3.5
+2014-2015,29/12/14,Liverpool,Swansea,FTHG,4.0,-0.5,3.5
+2014-2015,01/01/15,Tottenham,Chelsea,FTHG,5.0,-0.5,3.5
+2014-2015,01/02/15,Arsenal,Aston Villa,FTHG,5.0,-0.5,3.5
+2014-2015,21/02/15,Man City,Newcastle,FTHG,5.0,-0.5,3.5
+2014-2015,21/03/15,Tottenham,Leicester,FTHG,4.0,-0.5,3.5
+2014-2015,04/04/15,Arsenal,Liverpool,FTHG,4.0,-0.5,3.5
+2014-2015,12/04/15,Man United,Man City,FTHG,4.0,-0.5,3.5
+2014-2015,10/05/15,Man City,QPR,FTHG,6.0,-0.5,3.5
+2014-2015,16/05/15,Southampton,Aston Villa,FTHG,6.0,-0.5,3.5
+2014-2015,24/05/15,Arsenal,West Brom,FTHG,4.0,-0.5,3.5
+2014-2015,24/05/15,Leicester,QPR,FTHG,5.0,-0.5,3.5
+2014-2015,24/05/15,Stoke,Liverpool,FTHG,6.0,-0.5,3.5
+2014-2015,30/08/14,Everton,Chelsea,FTAG,6.0,-3.0,5.0
+2014-2015,30/08/14,Everton,Chelsea,TotalGoals,9.0,-3.5,8.5
+2014-2015,13/09/14,Chelsea,Swansea,HS,29.0,0.5,28.5
+2014-2015,01/11/14,Arsenal,Burnley,HS,32.0,0.5,28.5
+2014-2015,29/11/14,QPR,Leicester,HS,32.0,0.5,28.5
+2014-2015,01/01/15,Man City,Sunderland,HS,32.0,0.5,28.5
+2014-2015,28/02/15,Man United,Sunderland,HS,30.0,0.5,28.5
+2014-2015,21/03/15,Man City,West Brom,HS,43.0,0.5,28.5
+2014-2015,02/05/15,West Ham,Burnley,HS,29.0,0.5,28.5
+2014-2015,31/08/14,Leicester,Arsenal,AS,24.0,-1.0,23.0
+2014-2015,04/10/14,Aston Villa,Man City,AS,27.0,-1.0,23.0
+2014-2015,29/11/14,Sunderland,Chelsea,AS,24.0,-1.0,23.0
+2014-2015,06/12/14,Newcastle,Chelsea,AS,26.0,-1.0,23.0
+2014-2015,01/01/15,QPR,Swansea,AS,25.0,-1.0,23.0
+2014-2015,18/10/14,Man City,Tottenham,HST,12.0,-1.5,10.5
+2014-2015,18/10/14,Southampton,Sunderland,HST,11.0,-1.5,10.5
+2014-2015,01/11/14,Arsenal,Burnley,HST,13.0,-1.5,10.5
+2014-2015,29/12/14,Liverpool,Swansea,HST,11.0,-1.5,10.5
+2014-2015,01/01/15,Man City,Sunderland,HST,12.0,-1.5,10.5
+2014-2015,21/03/15,Man City,West Brom,HST,16.0,-1.5,10.5
+2014-2015,10/05/15,Man City,QPR,HST,11.0,-1.5,10.5
+2014-2015,16/05/15,Southampton,Aston Villa,HST,11.0,-1.5,10.5
+2014-2015,24/05/15,Arsenal,West Brom,HST,13.0,-1.5,10.5
+2014-2015,17/01/15,Swansea,Chelsea,AST,11.0,-2.5,9.5
+2014-2015,17/05/15,Swansea,Man City,AST,11.0,-2.5,9.5
+2014-2015,29/09/14,Stoke,Newcastle,HF,20.0,3.0,19.0
+2014-2015,09/11/14,Tottenham,Stoke,HF,20.0,3.0,19.0
+2014-2015,23/11/14,Crystal Palace,Liverpool,HF,21.0,3.0,19.0
+2014-2015,28/12/14,Southampton,Chelsea,HF,23.0,3.0,19.0
+2014-2015,01/01/15,QPR,Swansea,HF,22.0,3.0,19.0
+2014-2015,24/05/15,Crystal Palace,Swansea,HF,22.0,3.0,19.0
+2014-2015,04/04/15,Chelsea,Stoke,AF,22.0,1.5,21.5
+2014-2015,29/04/15,Leicester,Chelsea,AF,1.0,1.5,21.5
+2014-2015,27/09/14,Arsenal,Tottenham,HC,15.0,-2.0,14.0
+2014-2015,01/11/14,Arsenal,Burnley,HC,18.0,-2.0,14.0
+2014-2015,22/11/14,Chelsea,West Brom,HC,15.0,-2.0,14.0
+2014-2015,22/11/14,Newcastle,QPR,HC,16.0,-2.0,14.0
+2014-2015,18/01/15,Man City,Arsenal,HC,16.0,-2.0,14.0
+2014-2015,09/05/15,Everton,Sunderland,HC,15.0,-2.0,14.0
+2014-2015,20/10/14,West Brom,Man United,AC,11.0,-1.5,10.5
+2014-2015,06/12/14,QPR,Burnley,AC,11.0,-1.5,10.5
+2014-2015,06/12/14,Tottenham,Crystal Palace,AC,12.0,-1.5,10.5
+2014-2015,20/12/14,QPR,West Brom,AC,11.0,-1.5,10.5
+2014-2015,06/04/15,Crystal Palace,Man City,AC,13.0,-1.5,10.5
+2014-2015,16/05/15,QPR,Newcastle,AC,12.0,-1.5,10.5
+2014-2015,23/08/14,Aston Villa,Newcastle,HY,4.0,-0.5,3.5
+2014-2015,13/09/14,Sunderland,Tottenham,HY,5.0,-0.5,3.5
+2014-2015,20/09/14,Newcastle,Hull,HY,4.0,-0.5,3.5
+2014-2015,20/09/14,West Ham,Liverpool,HY,4.0,-0.5,3.5
+2014-2015,05/10/14,Chelsea,Arsenal,HY,4.0,-0.5,3.5
+2014-2015,05/10/14,Man United,Everton,HY,4.0,-0.5,3.5
+2014-2015,19/10/14,Stoke,Swansea,HY,4.0,-0.5,3.5
+2014-2015,26/10/14,Burnley,Everton,HY,4.0,-0.5,3.5
+2014-2015,01/11/14,Newcastle,Liverpool,HY,4.0,-0.5,3.5
+2014-2015,08/11/14,Burnley,Hull,HY,6.0,-0.5,3.5
+2014-2015,08/11/14,QPR,Man City,HY,4.0,-0.5,3.5
+2014-2015,09/11/14,Swansea,Arsenal,HY,5.0,-0.5,3.5
+2014-2015,30/11/14,Tottenham,Everton,HY,5.0,-0.5,3.5
+2014-2015,07/12/14,Aston Villa,Leicester,HY,4.0,-0.5,3.5
+2014-2015,13/12/14,West Brom,Aston Villa,HY,4.0,-0.5,3.5
+2014-2015,14/12/14,Man United,Liverpool,HY,4.0,-0.5,3.5
+2014-2015,21/12/14,Newcastle,Sunderland,HY,4.0,-0.5,3.5
+2014-2015,26/12/14,Sunderland,Hull,HY,4.0,-0.5,3.5
+2014-2015,28/12/14,Man City,Burnley,HY,4.0,-0.5,3.5
+2014-2015,01/01/15,QPR,Swansea,HY,4.0,-0.5,3.5
+2014-2015,10/01/15,Crystal Palace,Tottenham,HY,5.0,-0.5,3.5
+2014-2015,31/01/15,Hull,Newcastle,HY,4.0,-0.5,3.5
+2014-2015,07/02/15,Everton,Liverpool,HY,4.0,-0.5,3.5
+2014-2015,07/02/15,Leicester,Crystal Palace,HY,4.0,-0.5,3.5
+2014-2015,11/02/15,Man United,Burnley,HY,4.0,-0.5,3.5
+2014-2015,05/04/15,Sunderland,Newcastle,HY,5.0,-0.5,3.5
+2014-2015,18/04/15,Chelsea,Man United,HY,7.0,-0.5,3.5
+2014-2015,26/04/15,Arsenal,Chelsea,HY,4.0,-0.5,3.5
+2014-2015,10/05/15,Chelsea,Liverpool,HY,4.0,-0.5,3.5
+2014-2015,16/05/15,Sunderland,Leicester,HY,4.0,-0.5,3.5
+2014-2015,24/05/15,Stoke,Liverpool,HY,4.0,-0.5,3.5
+2015-2016,08/08/2015,Leicester,Sunderland,FTHG,4.0,-0.5,3.5
+2015-2016,26/09/2015,Tottenham,Man City,FTHG,4.0,-0.5,3.5
+2015-2016,03/10/2015,Man City,Newcastle,FTHG,6.0,-0.5,3.5
+2015-2016,17/10/2015,Man City,Bournemouth,FTHG,5.0,-0.5,3.5
+2015-2016,18/10/2015,Newcastle,Norwich,FTHG,6.0,-0.5,3.5
+2015-2016,01/11/2015,Everton,Sunderland,FTHG,6.0,-0.5,3.5
+2015-2016,21/11/2015,Everton,Aston Villa,FTHG,4.0,-0.5,3.5
+2015-2016,22/11/2015,Tottenham,West Ham,FTHG,4.0,-0.5,3.5
+2015-2016,28/11/2015,Crystal Palace,Newcastle,FTHG,5.0,-0.5,3.5
+2015-2016,26/12/2015,Man City,Sunderland,FTHG,4.0,-0.5,3.5
+2015-2016,26/12/2015,Southampton,Arsenal,FTHG,4.0,-0.5,3.5
+2015-2016,16/01/2016,Man City,Crystal Palace,FTHG,4.0,-0.5,3.5
+2015-2016,16/01/2016,Tottenham,Sunderland,FTHG,4.0,-0.5,3.5
+2015-2016,23/01/2016,Norwich,Liverpool,FTHG,4.0,-0.5,3.5
+2015-2016,13/02/2016,Chelsea,Newcastle,FTHG,5.0,-0.5,3.5
+2015-2016,05/03/2016,Man City,Aston Villa,FTHG,4.0,-0.5,3.5
+2015-2016,02/04/2016,Arsenal,Watford,FTHG,4.0,-0.5,3.5
+2015-2016,10/04/2016,Liverpool,Stoke,FTHG,4.0,-0.5,3.5
+2015-2016,20/04/2016,Liverpool,Everton,FTHG,4.0,-0.5,3.5
+2015-2016,23/04/2016,Man City,Stoke,FTHG,4.0,-0.5,3.5
+2015-2016,24/04/2016,Leicester,Swansea,FTHG,4.0,-0.5,3.5
+2015-2016,01/05/2016,Southampton,Man City,FTHG,4.0,-0.5,3.5
+2015-2016,11/05/2016,Norwich,Watford,FTHG,4.0,-0.5,3.5
+2015-2016,15/05/2016,Arsenal,Aston Villa,FTHG,4.0,-0.5,3.5
+2015-2016,15/05/2016,Newcastle,Tottenham,FTHG,5.0,-0.5,3.5
+2015-2016,15/05/2016,Southampton,Crystal Palace,FTHG,4.0,-0.5,3.5
+2015-2016,14/02/2016,Aston Villa,Liverpool,FTAG,6.0,-3.0,5.0
+2015-2016,23/01/2016,Norwich,Liverpool,TotalGoals,9.0,-3.5,8.5
+2015-2016,13/02/2016,Everton,West Brom,HS,34.0,-2.0,30.0
+2015-2016,28/02/2016,Tottenham,Swansea,HS,34.0,-2.0,30.0
+2015-2016,20/04/2016,Liverpool,Everton,HS,37.0,-2.0,30.0
+2015-2016,07/05/2016,Leicester,Everton,HS,32.0,-2.0,30.0
+2015-2016,26/09/2015,Leicester,Arsenal,AS,26.0,-1.0,23.0
+2015-2016,17/10/2015,Crystal Palace,West Ham,AS,24.0,-1.0,23.0
+2015-2016,17/10/2015,Southampton,Leicester,AS,26.0,-1.0,23.0
+2015-2016,23/01/2016,Crystal Palace,Tottenham,AS,24.0,-1.0,23.0
+2015-2016,12/09/2015,Arsenal,Stoke,HST,12.0,-1.5,10.5
+2015-2016,26/09/2015,Liverpool,Aston Villa,HST,12.0,-1.5,10.5
+2015-2016,03/10/2015,Man City,Newcastle,HST,11.0,-1.5,10.5
+2015-2016,17/10/2015,Man City,Bournemouth,HST,11.0,-1.5,10.5
+2015-2016,22/11/2015,Tottenham,West Ham,HST,12.0,-1.5,10.5
+2015-2016,16/01/2016,Tottenham,Sunderland,HST,11.0,-1.5,10.5
+2015-2016,02/02/2016,Arsenal,Southampton,HST,11.0,-1.5,10.5
+2015-2016,28/02/2016,Tottenham,Swansea,HST,14.0,-1.5,10.5
+2015-2016,05/03/2016,Tottenham,Arsenal,HST,11.0,-1.5,10.5
+2015-2016,02/04/2016,Arsenal,Watford,HST,12.0,-1.5,10.5
+2015-2016,20/04/2016,Liverpool,Everton,HST,13.0,-1.5,10.5
+2015-2016,08/08/2015,Chelsea,Swansea,AST,10.0,-2.5,9.5
+2015-2016,26/09/2015,Leicester,Arsenal,AST,12.0,-2.5,9.5
+2015-2016,04/10/2015,Swansea,Tottenham,AST,11.0,-2.5,9.5
+2015-2016,23/01/2016,Crystal Palace,Tottenham,AST,11.0,-2.5,9.5
+2015-2016,16/08/2015,Man City,Chelsea,HF,19.0,2.0,18.0
+2015-2016,29/08/2015,Tottenham,Everton,HF,20.0,2.0,18.0
+2015-2016,17/10/2015,Chelsea,Aston Villa,HF,22.0,2.0,18.0
+2015-2016,28/02/2016,Man United,Arsenal,HF,21.0,2.0,18.0
+2015-2016,08/08/2015,Norwich,Crystal Palace,AF,20.0,3.0,19.0
+2015-2016,27/09/2015,Watford,Crystal Palace,AF,22.0,3.0,19.0
+2015-2016,31/10/2015,Chelsea,Liverpool,AF,21.0,3.0,19.0
+2015-2016,28/12/2015,Norwich,Aston Villa,AF,21.0,3.0,19.0
+2015-2016,02/05/2016,Chelsea,Tottenham,AF,20.0,3.0,19.0
+2015-2016,19/09/2015,Man City,West Ham,HC,16.0,-2.0,14.0
+2015-2016,03/10/2015,Norwich,Leicester,HC,16.0,-2.0,14.0
+2015-2016,07/11/2015,Bournemouth,Newcastle,HC,16.0,-2.0,14.0
+2015-2016,28/12/2015,West Brom,Newcastle,HC,18.0,-2.0,14.0
+2015-2016,13/01/2016,Tottenham,Leicester,HC,16.0,-2.0,14.0
+2015-2016,06/02/2016,Tottenham,Watford,HC,15.0,-2.0,14.0
+2015-2016,12/09/2015,Everton,Chelsea,AC,14.0,-3.0,13.0
+2015-2016,10/08/2015,West Brom,Man City,HY,4.0,-0.5,3.5
+2015-2016,15/08/2015,Southampton,Everton,HY,4.0,-0.5,3.5
+2015-2016,16/08/2015,Man City,Chelsea,HY,4.0,-0.5,3.5
+2015-2016,22/08/2015,Norwich,Stoke,HY,4.0,-0.5,3.5
+2015-2016,22/08/2015,Sunderland,Swansea,HY,4.0,-0.5,3.5
+2015-2016,29/08/2015,Newcastle,Arsenal,HY,6.0,-0.5,3.5
+2015-2016,29/08/2015,Tottenham,Everton,HY,4.0,-0.5,3.5
+2015-2016,26/09/2015,Tottenham,Man City,HY,5.0,-0.5,3.5
+2015-2016,27/09/2015,Watford,Crystal Palace,HY,4.0,-0.5,3.5
+2015-2016,21/11/2015,Newcastle,Leicester,HY,4.0,-0.5,3.5
+2015-2016,29/11/2015,Tottenham,Chelsea,HY,4.0,-0.5,3.5
+2015-2016,28/12/2015,Man United,Chelsea,HY,4.0,-0.5,3.5
+2015-2016,28/12/2015,Watford,Tottenham,HY,4.0,-0.5,3.5
+2015-2016,13/02/2016,Bournemouth,Stoke,HY,4.0,-0.5,3.5
+2015-2016,14/02/2016,Arsenal,Leicester,HY,4.0,-0.5,3.5
+2015-2016,28/02/2016,Man United,Arsenal,HY,4.0,-0.5,3.5
+2015-2016,20/03/2016,Newcastle,Sunderland,HY,4.0,-0.5,3.5
+2015-2016,02/04/2016,Aston Villa,Chelsea,HY,4.0,-0.5,3.5
+2015-2016,09/04/2016,Swansea,Chelsea,HY,5.0,-0.5,3.5
+2015-2016,07/05/2016,Sunderland,Chelsea,HY,4.0,-0.5,3.5
+2015-2016,08/08/2015,Bournemouth,Aston Villa,AY,4.0,-0.5,3.5
+2015-2016,08/08/2015,Leicester,Sunderland,AY,4.0,-0.5,3.5
+2015-2016,09/08/2015,Newcastle,Southampton,AY,4.0,-0.5,3.5
+2015-2016,09/08/2015,Stoke,Liverpool,AY,4.0,-0.5,3.5
+2015-2016,17/08/2015,Liverpool,Bournemouth,AY,4.0,-0.5,3.5
+2015-2016,22/08/2015,Leicester,Tottenham,AY,4.0,-0.5,3.5
+2015-2016,24/08/2015,Arsenal,Liverpool,AY,4.0,-0.5,3.5
+2015-2016,29/08/2015,Bournemouth,Leicester,AY,4.0,-0.5,3.5
+2015-2016,29/08/2015,Stoke,West Brom,AY,4.0,-0.5,3.5
+2015-2016,19/09/2015,Bournemouth,Sunderland,AY,4.0,-0.5,3.5
+2015-2016,19/09/2015,Stoke,Leicester,AY,4.0,-0.5,3.5
+2015-2016,27/09/2015,Watford,Crystal Palace,AY,4.0,-0.5,3.5
+2015-2016,03/10/2015,Chelsea,Southampton,AY,5.0,-0.5,3.5
+2015-2016,03/10/2015,Sunderland,West Ham,AY,4.0,-0.5,3.5
+2015-2016,04/10/2015,Swansea,Tottenham,AY,4.0,-0.5,3.5
+2015-2016,24/10/2015,West Ham,Chelsea,AY,5.0,-0.5,3.5
+2015-2016,31/10/2015,Chelsea,Liverpool,AY,4.0,-0.5,3.5
+2015-2016,21/11/2015,Chelsea,Norwich,AY,4.0,-0.5,3.5
+2015-2016,26/12/2015,Chelsea,Watford,AY,4.0,-0.5,3.5
+2015-2016,28/12/2015,Norwich,Aston Villa,AY,5.0,-0.5,3.5
+2015-2016,02/01/2016,Sunderland,Aston Villa,AY,4.0,-0.5,3.5
+2015-2016,02/02/2016,Crystal Palace,Bournemouth,AY,4.0,-0.5,3.5
+2015-2016,02/02/2016,Sunderland,Man City,AY,4.0,-0.5,3.5
+2015-2016,05/03/2016,Swansea,Norwich,AY,5.0,-0.5,3.5
+2015-2016,19/03/2016,Chelsea,West Ham,AY,5.0,-0.5,3.5
+2015-2016,09/04/2016,Swansea,Chelsea,AY,4.0,-0.5,3.5
+2015-2016,24/04/2016,Sunderland,Arsenal,AY,4.0,-0.5,3.5
+2015-2016,02/05/2016,Chelsea,Tottenham,AY,9.0,-0.5,3.5
+2016-2017,10/09/16,Liverpool,Leicester,FTHG,4.0,-0.5,3.5
+2016-2017,17/09/16,Man City,Bournemouth,FTHG,4.0,-0.5,3.5
+2016-2017,17/09/16,West Brom,West Ham,FTHG,4.0,-0.5,3.5
+2016-2017,18/09/16,Crystal Palace,Stoke,FTHG,4.0,-0.5,3.5
+2016-2017,24/09/16,Liverpool,Hull,FTHG,5.0,-0.5,3.5
+2016-2017,24/09/16,Man United,Leicester,FTHG,4.0,-0.5,3.5
+2016-2017,15/10/16,Bournemouth,Hull,FTHG,6.0,-0.5,3.5
+2016-2017,23/10/16,Chelsea,Man United,FTHG,4.0,-0.5,3.5
+2016-2017,05/11/16,Chelsea,Everton,FTHG,5.0,-0.5,3.5
+2016-2017,06/11/16,Liverpool,Watford,FTHG,6.0,-0.5,3.5
+2016-2017,21/11/16,West Brom,Burnley,FTHG,4.0,-0.5,3.5
+2016-2017,26/11/16,Swansea,Crystal Palace,FTHG,5.0,-0.5,3.5
+2016-2017,03/12/16,Tottenham,Swansea,FTHG,5.0,-0.5,3.5
+2016-2017,04/12/16,Bournemouth,Liverpool,FTHG,4.0,-0.5,3.5
+2016-2017,10/12/16,Leicester,Man City,FTHG,4.0,-0.5,3.5
+2016-2017,27/12/16,Liverpool,Stoke,FTHG,4.0,-0.5,3.5
+2016-2017,31/12/16,Burnley,Sunderland,FTHG,4.0,-0.5,3.5
+2016-2017,31/12/16,Chelsea,Stoke,FTHG,4.0,-0.5,3.5
+2016-2017,14/01/17,Tottenham,West Brom,FTHG,4.0,-0.5,3.5
+2016-2017,15/01/17,Everton,Man City,FTHG,4.0,-0.5,3.5
+2016-2017,04/02/17,Everton,Bournemouth,FTHG,6.0,-0.5,3.5
+2016-2017,26/02/17,Tottenham,Stoke,FTHG,4.0,-0.5,3.5
+2016-2017,18/03/17,Everton,Hull,FTHG,4.0,-0.5,3.5
+2016-2017,05/04/17,Hull,Middlesbrough,FTHG,4.0,-0.5,3.5
+2016-2017,08/04/17,Tottenham,Watford,FTHG,4.0,-0.5,3.5
+2016-2017,09/04/17,Everton,Leicester,FTHG,4.0,-0.5,3.5
+2016-2017,15/04/17,Tottenham,Bournemouth,FTHG,4.0,-0.5,3.5
+2016-2017,22/04/17,Bournemouth,Middlesbrough,FTHG,4.0,-0.5,3.5
+2016-2017,25/04/17,Chelsea,Southampton,FTHG,4.0,-0.5,3.5
+2016-2017,06/05/17,Man City,Crystal Palace,FTHG,5.0,-0.5,3.5
+2016-2017,14/05/17,Crystal Palace,Hull,FTHG,4.0,-0.5,3.5
+2016-2017,15/05/17,Chelsea,Watford,FTHG,4.0,-0.5,3.5
+2016-2017,21/05/17,Chelsea,Sunderland,FTHG,5.0,-0.5,3.5
+2016-2017,18/05/17,Leicester,Tottenham,FTAG,6.0,-3.0,5.0
+2016-2017,21/05/17,Hull,Tottenham,FTAG,7.0,-3.0,5.0
+2016-2017,26/11/16,Swansea,Crystal Palace,TotalGoals,9.0,-1.0,7.0
+2016-2017,04/02/17,Everton,Bournemouth,TotalGoals,9.0,-1.0,7.0
+2016-2017,21/05/17,Hull,Tottenham,TotalGoals,8.0,-1.0,7.0
+2016-2017,18/09/16,Tottenham,Sunderland,HS,31.0,-0.5,27.5
+2016-2017,24/09/16,Liverpool,Hull,HS,32.0,-0.5,27.5
+2016-2017,16/10/16,Southampton,Burnley,HS,34.0,-0.5,27.5
+2016-2017,29/10/16,Man United,Burnley,HS,37.0,-0.5,27.5
+2016-2017,06/11/16,Liverpool,Watford,HS,28.0,-0.5,27.5
+2016-2017,03/12/16,Tottenham,Swansea,HS,28.0,-0.5,27.5
+2016-2017,18/12/16,Tottenham,Burnley,HS,30.0,-0.5,27.5
+2016-2017,31/12/16,Man United,Middlesbrough,HS,32.0,-0.5,27.5
+2016-2017,15/04/17,Everton,Burnley,HS,29.0,-0.5,27.5
+2016-2017,16/05/17,Arsenal,Sunderland,HS,36.0,-0.5,27.5
+2016-2017,21/05/17,Chelsea,Sunderland,HS,28.0,-0.5,27.5
+2016-2017,20/08/16,Burnley,Liverpool,AS,26.0,-1.0,23.0
+2016-2017,27/08/16,Hull,Man United,AS,29.0,-1.0,23.0
+2016-2017,11/09/16,Swansea,Chelsea,AS,28.0,-1.0,23.0
+2016-2017,17/09/16,Hull,Arsenal,AS,24.0,-1.0,23.0
+2016-2017,31/12/16,Leicester,West Ham,AS,25.0,-1.0,23.0
+2016-2017,21/01/17,Stoke,Man United,AS,25.0,-1.0,23.0
+2016-2017,12/05/17,West Brom,Chelsea,AS,24.0,-1.0,23.0
+2016-2017,14/05/17,West Ham,Liverpool,AS,26.0,-1.0,23.0
+2016-2017,18/05/17,Leicester,Tottenham,AS,26.0,-1.0,23.0
+2016-2017,10/09/16,Liverpool,Leicester,HST,11.0,-1.5,10.5
+2016-2017,17/09/16,Man City,Bournemouth,HST,12.0,-1.5,10.5
+2016-2017,24/09/16,Liverpool,Hull,HST,12.0,-1.5,10.5
+2016-2017,16/10/16,Southampton,Burnley,HST,14.0,-1.5,10.5
+2016-2017,29/10/16,Man United,Burnley,HST,11.0,-1.5,10.5
+2016-2017,06/11/16,Liverpool,Watford,HST,17.0,-1.5,10.5
+2016-2017,03/12/16,Tottenham,Swansea,HST,15.0,-1.5,10.5
+2016-2017,26/12/16,Arsenal,West Brom,HST,11.0,-1.5,10.5
+2016-2017,31/12/16,Man United,Middlesbrough,HST,12.0,-1.5,10.5
+2016-2017,14/01/17,Tottenham,West Brom,HST,11.0,-1.5,10.5
+2016-2017,11/02/17,Man United,Watford,HST,11.0,-1.5,10.5
+2016-2017,01/04/17,Chelsea,Crystal Palace,HST,11.0,-1.5,10.5
+2016-2017,15/04/17,Tottenham,Bournemouth,HST,14.0,-1.5,10.5
+2016-2017,30/04/17,Tottenham,Arsenal,HST,11.0,-1.5,10.5
+2016-2017,06/05/17,Man City,Crystal Palace,HST,12.0,-1.5,10.5
+2016-2017,16/05/17,Arsenal,Sunderland,HST,13.0,-1.5,10.5
+2016-2017,29/10/16,Crystal Palace,Liverpool,AST,10.0,-2.5,9.5
+2016-2017,03/12/16,West Ham,Arsenal,AST,10.0,-2.5,9.5
+2016-2017,02/01/17,Sunderland,Liverpool,AST,15.0,-2.5,9.5
+2016-2017,04/03/17,Watford,Southampton,AST,11.0,-2.5,9.5
+2016-2017,14/05/17,West Ham,Liverpool,AST,11.0,-2.5,9.5
+2016-2017,18/05/17,Leicester,Tottenham,AST,12.0,-2.5,9.5
+2016-2017,21/05/17,Hull,Tottenham,AST,14.0,-2.5,9.5
+2016-2017,20/08/16,Watford,Chelsea,HF,20.0,3.0,19.0
+2016-2017,02/10/16,Burnley,Arsenal,HF,2.0,3.0,19.0
+2016-2017,02/10/16,Tottenham,Man City,HF,20.0,3.0,19.0
+2016-2017,27/11/16,Watford,Stoke,HF,24.0,3.0,19.0
+2016-2017,01/02/17,Man United,Hull,HF,20.0,3.0,19.0
+2016-2017,01/02/17,Stoke,Everton,HF,21.0,3.0,19.0
+2016-2017,11/03/17,Bournemouth,West Ham,HF,20.0,3.0,19.0
+2016-2017,26/11/16,Swansea,Crystal Palace,AF,24.0,1.5,21.5
+2016-2017,31/01/17,Bournemouth,Crystal Palace,AF,23.0,1.5,21.5
+2016-2017,29/10/16,Man United,Burnley,HC,19.0,-4.5,15.5
+2016-2017,16/05/17,Arsenal,Sunderland,HC,17.0,-4.5,15.5
+2016-2017,20/08/16,Burnley,Liverpool,AC,12.0,-1.5,10.5
+2016-2017,11/09/16,Swansea,Chelsea,AC,11.0,-1.5,10.5
+2016-2017,10/12/16,Burnley,Bournemouth,AC,11.0,-1.5,10.5
+2016-2017,10/12/16,Leicester,Man City,AC,11.0,-1.5,10.5
+2016-2017,13/12/16,Bournemouth,Leicester,AC,11.0,-1.5,10.5
+2016-2017,14/12/16,Stoke,Southampton,AC,11.0,-1.5,10.5
+2016-2017,14/12/16,West Brom,Swansea,AC,11.0,-1.5,10.5
+2016-2017,17/12/16,Sunderland,Watford,AC,11.0,-1.5,10.5
+2016-2017,31/01/17,Sunderland,Tottenham,AC,12.0,-1.5,10.5
+2016-2017,04/02/17,Chelsea,Arsenal,AC,13.0,-1.5,10.5
+2016-2017,04/02/17,Hull,Liverpool,AC,15.0,-1.5,10.5
+2016-2017,27/02/17,Leicester,Liverpool,AC,12.0,-1.5,10.5
+2016-2017,18/03/17,Stoke,Chelsea,AC,11.0,-1.5,10.5
+2016-2017,05/04/17,Southampton,Crystal Palace,AC,11.0,-1.5,10.5
+2016-2017,26/04/17,Crystal Palace,Tottenham,AC,11.0,-1.5,10.5
+2016-2017,30/04/17,Middlesbrough,Man City,AC,11.0,-1.5,10.5
+2017-2018,11/08/2017,Arsenal,Leicester,FTHG,4.0,-0.5,3.5
+2017-2018,13/08/2017,Man United,West Ham,FTHG,4.0,-0.5,3.5
+2017-2018,27/08/2017,Liverpool,Arsenal,FTHG,4.0,-0.5,3.5
+2017-2018,09/09/2017,Man City,Liverpool,FTHG,5.0,-0.5,3.5
+2017-2018,17/09/2017,Man United,Everton,FTHG,4.0,-0.5,3.5
+2017-2018,23/09/2017,Man City,Crystal Palace,FTHG,5.0,-0.5,3.5
+2017-2018,30/09/2017,Man United,Crystal Palace,FTHG,4.0,-0.5,3.5
+2017-2018,14/10/2017,Man City,Stoke,FTHG,7.0,-0.5,3.5
+2017-2018,21/10/2017,Chelsea,Watford,FTHG,4.0,-0.5,3.5
+2017-2018,22/10/2017,Tottenham,Liverpool,FTHG,4.0,-0.5,3.5
+2017-2018,18/11/2017,Bournemouth,Huddersfield,FTHG,4.0,-0.5,3.5
+2017-2018,18/11/2017,Man United,Newcastle,FTHG,4.0,-0.5,3.5
+2017-2018,26/11/2017,Southampton,Everton,FTHG,4.0,-0.5,3.5
+2017-2018,29/11/2017,Arsenal,Huddersfield,FTHG,5.0,-0.5,3.5
+2017-2018,29/11/2017,Everton,West Ham,FTHG,4.0,-0.5,3.5
+2017-2018,09/12/2017,Tottenham,Stoke,FTHG,5.0,-0.5,3.5
+2017-2018,16/12/2017,Man City,Tottenham,FTHG,4.0,-0.5,3.5
+2017-2018,23/12/2017,Man City,Bournemouth,FTHG,4.0,-0.5,3.5
+2017-2018,26/12/2017,Liverpool,Swansea,FTHG,5.0,-0.5,3.5
+2017-2018,26/12/2017,Tottenham,Southampton,FTHG,5.0,-0.5,3.5
+2017-2018,30/12/2017,Chelsea,Stoke,FTHG,5.0,-0.5,3.5
+2017-2018,13/01/2018,Tottenham,Everton,FTHG,4.0,-0.5,3.5
+2017-2018,14/01/2018,Liverpool,Man City,FTHG,4.0,-0.5,3.5
+2017-2018,20/01/2018,Arsenal,Crystal Palace,FTHG,4.0,-0.5,3.5
+2017-2018,03/02/2018,Arsenal,Everton,FTHG,5.0,-0.5,3.5
+2017-2018,05/02/2018,Watford,Chelsea,FTHG,4.0,-0.5,3.5
+2017-2018,10/02/2018,Man City,Leicester,FTHG,5.0,-0.5,3.5
+2017-2018,11/02/2018,Huddersfield,Bournemouth,FTHG,4.0,-0.5,3.5
+2017-2018,24/02/2018,Brighton,Swansea,FTHG,4.0,-0.5,3.5
+2017-2018,24/02/2018,Liverpool,West Ham,FTHG,4.0,-0.5,3.5
+2017-2018,03/03/2018,Swansea,West Ham,FTHG,4.0,-0.5,3.5
+2017-2018,17/03/2018,Liverpool,Watford,FTHG,5.0,-0.5,3.5
+2017-2018,22/04/2018,Arsenal,West Ham,FTHG,4.0,-0.5,3.5
+2017-2018,22/04/2018,Man City,Swansea,FTHG,5.0,-0.5,3.5
+2017-2018,28/04/2018,Crystal Palace,Leicester,FTHG,5.0,-0.5,3.5
+2017-2018,06/05/2018,Arsenal,Burnley,FTHG,5.0,-0.5,3.5
+2017-2018,13/05/2018,Liverpool,Brighton,FTHG,4.0,-0.5,3.5
+2017-2018,13/05/2018,Tottenham,Leicester,FTHG,5.0,-0.5,3.5
+2017-2018,16/09/2017,Watford,Man City,FTAG,6.0,-3.0,5.0
+2017-2018,14/10/2017,Man City,Stoke,TotalGoals,9.0,-3.5,8.5
+2017-2018,13/05/2018,Tottenham,Leicester,TotalGoals,9.0,-3.5,8.5
+2017-2018,16/09/2017,Liverpool,Burnley,HS,35.0,-3.0,29.0
+2017-2018,02/12/2017,Arsenal,Man United,HS,33.0,-3.0,29.0
+2017-2018,04/01/2018,Tottenham,West Ham,HS,31.0,-3.0,29.0
+2017-2018,10/03/2018,Huddersfield,Swansea,HS,30.0,-3.0,29.0
+2017-2018,16/09/2017,Watford,Man City,AS,28.0,-3.5,24.5
+2017-2018,22/10/2017,Everton,Arsenal,AS,30.0,-3.5,24.5
+2017-2018,23/12/2017,Everton,Chelsea,AS,25.0,-3.5,24.5
+2017-2018,01/01/2018,Brighton,Bournemouth,AS,26.0,-3.5,24.5
+2017-2018,19/08/2017,Liverpool,Crystal Palace,HST,13.0,-1.5,10.5
+2017-2018,01/10/2017,Arsenal,Brighton,HST,12.0,-1.5,10.5
+2017-2018,14/10/2017,Man City,Stoke,HST,11.0,-1.5,10.5
+2017-2018,29/11/2017,Man City,Southampton,HST,12.0,-1.5,10.5
+2017-2018,02/12/2017,Arsenal,Man United,HST,15.0,-1.5,10.5
+2017-2018,09/12/2017,Tottenham,Stoke,HST,11.0,-1.5,10.5
+2017-2018,16/12/2017,Man City,Tottenham,HST,11.0,-1.5,10.5
+2017-2018,30/12/2017,Chelsea,Stoke,HST,12.0,-1.5,10.5
+2017-2018,10/02/2018,Man City,Leicester,HST,11.0,-1.5,10.5
+2017-2018,24/02/2018,Liverpool,West Ham,HST,12.0,-1.5,10.5
+2017-2018,10/03/2018,Chelsea,Crystal Palace,HST,11.0,-1.5,10.5
+2017-2018,01/04/2018,Arsenal,Stoke,HST,11.0,-1.5,10.5
+2017-2018,22/04/2018,Man City,Swansea,HST,12.0,-1.5,10.5
+2017-2018,13/05/2018,Liverpool,Brighton,HST,11.0,-1.5,10.5
+2017-2018,13/05/2018,Swansea,Stoke,HST,11.0,-1.5,10.5
+2017-2018,16/09/2017,Watford,Man City,AST,10.0,-2.5,9.5
+2017-2018,22/10/2017,Everton,Arsenal,AST,14.0,-2.5,9.5
+2017-2018,13/12/2017,Southampton,Leicester,AST,11.0,-2.5,9.5
+2017-2018,13/12/2017,Swansea,Man City,AST,10.0,-2.5,9.5
+2017-2018,20/01/2018,Brighton,Chelsea,AST,10.0,-2.5,9.5
+2017-2018,13/08/2017,Man United,West Ham,HF,19.0,2.0,18.0
+2017-2018,23/12/2017,Leicester,Man United,HF,19.0,2.0,18.0
+2017-2018,07/04/2018,Stoke,Tottenham,HF,19.0,2.0,18.0
+2017-2018,20/08/2017,Tottenham,Chelsea,AF,21.0,0.5,20.5
+2017-2018,18/11/2017,Crystal Palace,Everton,AF,26.0,0.5,20.5
+2017-2018,16/04/2018,West Ham,Stoke,AF,21.0,0.5,20.5
+2017-2018,29/11/2017,Chelsea,Swansea,HC,15.0,-2.0,14.0
+2017-2018,20/01/2018,Man City,Newcastle,HC,18.0,-2.0,14.0
+2017-2018,03/03/2018,Southampton,Stoke,HC,15.0,-2.0,14.0
+2017-2018,26/08/2017,Watford,Brighton,AC,11.0,-2.12,10.88
+2017-2018,09/09/2017,Stoke,Man United,AC,11.0,-2.12,10.88
+2017-2018,10/09/2017,Burnley,Crystal Palace,AC,13.0,-2.12,10.88
+2017-2018,16/09/2017,Watford,Man City,AC,11.0,-2.12,10.88
+2017-2018,18/11/2017,Bournemouth,Huddersfield,AC,11.0,-2.12,10.88
+2017-2018,23/12/2017,Stoke,West Brom,AC,11.0,-2.12,10.88
+2017-2018,01/01/2018,Brighton,Bournemouth,AC,12.0,-2.12,10.88
+2017-2018,03/02/2018,Burnley,Man City,AC,13.0,-2.12,10.88
+2017-2018,25/02/2018,Crystal Palace,Tottenham,AC,13.0,-2.12,10.88
+2017-2018,04/03/2018,Brighton,Arsenal,AC,11.0,-2.12,10.88
+2017-2018,10/03/2018,Man United,Liverpool,AC,13.0,-2.12,10.88
+2017-2018,31/03/2018,Everton,Man City,AC,11.0,-2.12,10.88
+2017-2018,13/05/2018,Southampton,Man City,AC,12.0,-2.12,10.88
+2017-2018,26/08/2017,Bournemouth,Man City,HY,5.0,-0.5,3.5
+2017-2018,26/08/2017,Crystal Palace,Swansea,HY,4.0,-0.5,3.5
+2017-2018,16/09/2017,Crystal Palace,Southampton,HY,5.0,-0.5,3.5
+2017-2018,23/09/2017,West Ham,Tottenham,HY,4.0,-0.5,3.5
+2017-2018,15/10/2017,Brighton,Everton,HY,4.0,-0.5,3.5
+2017-2018,21/10/2017,Huddersfield,Man United,HY,4.0,-0.5,3.5
+2017-2018,21/10/2017,Newcastle,Crystal Palace,HY,4.0,-0.5,3.5
+2017-2018,28/10/2017,Watford,Stoke,HY,4.0,-0.5,3.5
+2017-2018,18/11/2017,Arsenal,Tottenham,HY,4.0,-0.5,3.5
+2017-2018,25/11/2017,Swansea,Bournemouth,HY,4.0,-0.5,3.5
+2017-2018,02/12/2017,Watford,Tottenham,HY,4.0,-0.5,3.5
+2017-2018,09/12/2017,Crystal Palace,Bournemouth,HY,5.0,-0.5,3.5
+2017-2018,09/12/2017,West Ham,Chelsea,HY,6.0,-0.5,3.5
+2017-2018,10/12/2017,Man United,Man City,HY,4.0,-0.5,3.5
+2017-2018,16/12/2017,Brighton,Burnley,HY,4.0,-0.5,3.5
+2017-2018,30/12/2017,Watford,Swansea,HY,4.0,-0.5,3.5
+2017-2018,31/12/2017,Crystal Palace,Man City,HY,5.0,-0.5,3.5
+2017-2018,31/01/2018,Stoke,Watford,HY,4.0,-0.5,3.5
+2017-2018,03/02/2018,Burnley,Man City,HY,4.0,-0.5,3.5
+2017-2018,31/03/2018,Watford,Bournemouth,HY,4.0,-0.5,3.5
+2017-2018,07/04/2018,Man City,Man United,HY,6.0,-0.5,3.5
+2017-2018,07/04/2018,Stoke,Tottenham,HY,4.0,-0.5,3.5
+2017-2018,14/04/2018,Southampton,Chelsea,HY,5.0,-0.5,3.5
+2017-2018,28/04/2018,Southampton,Bournemouth,HY,5.0,-0.5,3.5
+2017-2018,05/05/2018,Stoke,Crystal Palace,HY,5.0,-0.5,3.5
+2017-2018,05/05/2018,West Brom,Tottenham,HY,4.0,-0.5,3.5
+2017-2018,13/05/2018,Man United,Watford,HY,4.0,-0.5,3.5
+2017-2018,20/08/2017,Huddersfield,Newcastle,AY,4.0,-0.5,3.5
+2017-2018,26/08/2017,Bournemouth,Man City,AY,4.0,-0.5,3.5
+2017-2018,27/08/2017,Liverpool,Arsenal,AY,4.0,-0.5,3.5
+2017-2018,23/09/2017,Southampton,Man United,AY,4.0,-0.5,3.5
+2017-2018,25/09/2017,Arsenal,West Brom,AY,4.0,-0.5,3.5
+2017-2018,14/10/2017,Swansea,Huddersfield,AY,5.0,-0.5,3.5
+2017-2018,28/10/2017,Watford,Stoke,AY,4.0,-0.5,3.5
+2017-2018,04/11/2017,Huddersfield,West Brom,AY,4.0,-0.5,3.5
+2017-2018,05/11/2017,Man City,Arsenal,AY,6.0,-0.5,3.5
+2017-2018,19/11/2017,Watford,West Ham,AY,4.0,-0.5,3.5
+2017-2018,25/11/2017,Tottenham,West Brom,AY,4.0,-0.5,3.5
+2017-2018,29/11/2017,Stoke,Liverpool,AY,5.0,-0.5,3.5
+2017-2018,09/12/2017,Swansea,West Brom,AY,5.0,-0.5,3.5
+2017-2018,16/12/2017,Man City,Tottenham,AY,4.0,-0.5,3.5
+2017-2018,26/12/2017,Bournemouth,West Ham,AY,4.0,-0.5,3.5
+2017-2018,26/12/2017,Huddersfield,Stoke,AY,4.0,-0.5,3.5
+2017-2018,26/12/2017,Man United,Burnley,AY,7.0,-0.5,3.5
+2017-2018,30/12/2017,Man United,Southampton,AY,4.0,-0.5,3.5
+2017-2018,31/12/2017,Crystal Palace,Man City,AY,4.0,-0.5,3.5
+2017-2018,13/01/2018,Watford,Southampton,AY,5.0,-0.5,3.5
+2017-2018,03/02/2018,Man United,Huddersfield,AY,4.0,-0.5,3.5
+2017-2018,24/02/2018,Bournemouth,Newcastle,AY,4.0,-0.5,3.5
+2017-2018,31/03/2018,Brighton,Leicester,AY,4.0,-0.5,3.5
+2017-2018,31/03/2018,Newcastle,Huddersfield,AY,4.0,-0.5,3.5
+2017-2018,14/04/2018,Tottenham,Man City,AY,4.0,-0.5,3.5
+2017-2018,21/04/2018,Watford,Crystal Palace,AY,5.0,-0.5,3.5
+2017-2018,05/05/2018,Bournemouth,Swansea,AY,4.0,-0.5,3.5
+2017-2018,05/05/2018,Everton,Southampton,AY,4.0,-0.5,3.5
+2018-2019,12/08/2018,Liverpool,West Ham,FTHG,4.0,-0.5,3.5
+2018-2019,19/08/2018,Man City,Huddersfield,FTHG,6.0,-0.5,3.5
+2018-2019,26/08/2018,Fulham,Burnley,FTHG,4.0,-0.5,3.5
+2018-2019,15/09/2018,Bournemouth,Leicester,FTHG,4.0,-0.5,3.5
+2018-2019,15/09/2018,Chelsea,Cardiff,FTHG,4.0,-0.5,3.5
+2018-2019,22/09/2018,Burnley,Bournemouth,FTHG,4.0,-0.5,3.5
+2018-2019,20/10/2018,Cardiff,Fulham,FTHG,4.0,-0.5,3.5
+2018-2019,20/10/2018,Man City,Burnley,FTHG,5.0,-0.5,3.5
+2018-2019,27/10/2018,Liverpool,Cardiff,FTHG,4.0,-0.5,3.5
+2018-2019,03/11/2018,West Ham,Burnley,FTHG,4.0,-0.5,3.5
+2018-2019,04/11/2018,Man City,Southampton,FTHG,6.0,-0.5,3.5
+2018-2019,02/12/2018,Arsenal,Tottenham,FTHG,4.0,-0.5,3.5
+2018-2019,08/12/2018,Man United,Fulham,FTHG,4.0,-0.5,3.5
+2018-2019,26/12/2018,Liverpool,Newcastle,FTHG,4.0,-0.5,3.5
+2018-2019,26/12/2018,Tottenham,Bournemouth,FTHG,5.0,-0.5,3.5
+2018-2019,29/12/2018,Liverpool,Arsenal,FTHG,5.0,-0.5,3.5
+2018-2019,30/12/2018,Man United,Bournemouth,FTHG,4.0,-0.5,3.5
+2018-2019,01/01/2019,Arsenal,Fulham,FTHG,4.0,-0.5,3.5
+2018-2019,19/01/2019,Liverpool,Crystal Palace,FTHG,4.0,-0.5,3.5
+2018-2019,19/01/2019,Wolves,Leicester,FTHG,4.0,-0.5,3.5
+2018-2019,29/01/2019,Fulham,Brighton,FTHG,4.0,-0.5,3.5
+2018-2019,30/01/2019,Bournemouth,Chelsea,FTHG,4.0,-0.5,3.5
+2018-2019,02/02/2019,Chelsea,Huddersfield,FTHG,5.0,-0.5,3.5
+2018-2019,10/02/2019,Man City,Chelsea,FTHG,6.0,-0.5,3.5
+2018-2019,27/02/2019,Arsenal,Bournemouth,FTHG,5.0,-0.5,3.5
+2018-2019,27/02/2019,Liverpool,Watford,FTHG,5.0,-0.5,3.5
+2018-2019,10/03/2019,Liverpool,Burnley,FTHG,4.0,-0.5,3.5
+2018-2019,16/03/2019,West Ham,Huddersfield,FTHG,4.0,-0.5,3.5
+2018-2019,02/04/2019,Watford,Fulham,FTHG,4.0,-0.5,3.5
+2018-2019,13/04/2019,Tottenham,Huddersfield,FTHG,4.0,-0.5,3.5
+2018-2019,21/04/2019,Everton,Man United,FTHG,4.0,-0.5,3.5
+2018-2019,26/04/2019,Liverpool,Huddersfield,FTHG,5.0,-0.5,3.5
+2018-2019,12/05/2019,Crystal Palace,Bournemouth,FTHG,5.0,-0.5,3.5
+2018-2019,23/12/2018,Everton,Tottenham,FTAG,6.0,-3.0,5.0
+2018-2019,23/12/2018,Everton,Tottenham,TotalGoals,8.0,-1.0,7.0
+2018-2019,12/05/2019,Crystal Palace,Bournemouth,TotalGoals,8.0,-1.0,7.0
+2018-2019,19/08/2018,Man City,Huddersfield,HS,32.0,-2.0,30.0
+2018-2019,16/12/2018,Liverpool,Man United,HS,36.0,-2.0,30.0
+2018-2019,26/12/2018,Crystal Palace,Cardiff,HS,31.0,-2.0,30.0
+2018-2019,27/10/2018,Brighton,Wolves,AS,25.0,-1.0,23.0
+2018-2019,28/10/2018,Burnley,Chelsea,AS,24.0,-1.0,23.0
+2018-2019,30/03/2019,Fulham,Man City,AS,24.0,-1.0,23.0
+2018-2019,28/04/2019,Burnley,Man City,AS,25.0,-1.0,23.0
+2018-2019,18/08/2018,Chelsea,Arsenal,HST,11.0,-1.5,10.5
+2018-2019,18/08/2018,Tottenham,Fulham,HST,11.0,-1.5,10.5
+2018-2019,19/08/2018,Man City,Huddersfield,HST,14.0,-1.5,10.5
+2018-2019,26/08/2018,Fulham,Burnley,HST,12.0,-1.5,10.5
+2018-2019,04/12/2018,West Ham,Cardiff,HST,11.0,-1.5,10.5
+2018-2019,08/12/2018,Man United,Fulham,HST,11.0,-1.5,10.5
+2018-2019,16/12/2018,Liverpool,Man United,HST,11.0,-1.5,10.5
+2018-2019,02/01/2019,Bournemouth,Watford,HST,12.0,-1.5,10.5
+2018-2019,13/01/2019,Tottenham,Man United,HST,11.0,-1.5,10.5
+2018-2019,03/02/2019,Man City,Arsenal,HST,12.0,-1.5,10.5
+2018-2019,23/02/2019,Newcastle,Huddersfield,HST,12.0,-1.5,10.5
+2018-2019,03/04/2019,Man City,Cardiff,HST,11.0,-1.5,10.5
+2018-2019,28/04/2019,Leicester,Arsenal,HST,12.0,-1.5,10.5
+2018-2019,02/09/2018,Cardiff,Arsenal,AST,11.0,-2.88,10.12
+2018-2019,05/12/2018,Burnley,Liverpool,AST,12.0,-2.88,10.12
+2018-2019,20/10/2018,Wolves,Watford,HF,23.0,2.0,18.0
+2018-2019,24/11/2018,Tottenham,Chelsea,HF,19.0,2.0,18.0
+2018-2019,09/02/2019,Watford,Everton,HF,21.0,2.0,18.0
+2018-2019,20/04/2019,Wolves,Brighton,HF,0.0,2.0,18.0
+2018-2019,10/11/2018,Cardiff,Brighton,AF,21.0,0.5,20.5
+2018-2019,05/05/2019,Arsenal,Brighton,HC,16.0,-2.0,14.0
+2018-2019,07/10/2018,Southampton,Chelsea,AC,12.0,-2.12,10.88
+2018-2019,03/11/2018,Cardiff,Leicester,AC,12.0,-2.12,10.88
+2018-2019,04/12/2018,Watford,Man City,AC,11.0,-2.12,10.88
+2018-2019,08/12/2018,Chelsea,Man City,AC,13.0,-2.12,10.88
+2018-2019,02/03/2019,Bournemouth,Man City,AC,14.0,-2.12,10.88
+2018-2019,30/03/2019,Fulham,Man City,AC,11.0,-2.12,10.88
+2018-2019,13/04/2019,Man United,West Ham,AC,11.0,-2.12,10.88
+2018-2019,20/04/2019,Newcastle,Southampton,AC,11.0,-2.12,10.88
+2018-2019,18/08/2018,West Ham,Bournemouth,HY,6.0,-0.5,3.5
+2018-2019,26/08/2018,Watford,Crystal Palace,HY,4.0,-0.5,3.5
+2018-2019,07/10/2018,Southampton,Chelsea,HY,6.0,-0.5,3.5
+2018-2019,28/10/2018,Burnley,Chelsea,HY,4.0,-0.5,3.5
+2018-2019,03/11/2018,Bournemouth,Man United,HY,4.0,-0.5,3.5
+2018-2019,11/11/2018,Chelsea,Everton,HY,4.0,-0.5,3.5
+2018-2019,01/12/2018,Southampton,Man United,HY,4.0,-0.5,3.5
+2018-2019,04/12/2018,Bournemouth,Huddersfield,HY,4.0,-0.5,3.5
+2018-2019,05/12/2018,Wolves,Chelsea,HY,4.0,-0.5,3.5
+2018-2019,08/12/2018,Arsenal,Huddersfield,HY,5.0,-0.5,3.5
+2018-2019,02/01/2019,Wolves,Crystal Palace,HY,4.0,-0.5,3.5
+2018-2019,03/01/2019,Man City,Liverpool,HY,4.0,-0.5,3.5
+2018-2019,13/01/2019,Everton,Bournemouth,HY,5.0,-0.5,3.5
+2018-2019,29/01/2019,Wolves,West Ham,HY,4.0,-0.5,3.5
+2018-2019,03/02/2019,Leicester,Man United,HY,4.0,-0.5,3.5
+2018-2019,23/02/2019,Bournemouth,Wolves,HY,4.0,-0.5,3.5
+2018-2019,03/03/2019,Watford,Leicester,HY,5.0,-0.5,3.5
+2018-2019,09/03/2019,Southampton,Tottenham,HY,4.0,-0.5,3.5
+2018-2019,21/04/2019,Arsenal,Crystal Palace,HY,4.0,-0.5,3.5
+2018-2019,23/04/2019,Watford,Southampton,HY,5.0,-0.5,3.5
+2018-2019,05/05/2019,Arsenal,Brighton,HY,5.0,-0.5,3.5
+2018-2019,12/05/2019,Burnley,Arsenal,HY,5.0,-0.5,3.5
+2018-2019,18/08/2018,Everton,Southampton,AY,5.0,-0.5,3.5
+2018-2019,27/08/2018,Man United,Tottenham,AY,4.0,-0.5,3.5
+2018-2019,02/09/2018,Cardiff,Arsenal,AY,4.0,-0.5,3.5
+2018-2019,16/09/2018,Everton,West Ham,AY,5.0,-0.5,3.5
+2018-2019,16/09/2018,Wolves,Burnley,AY,4.0,-0.5,3.5
+2018-2019,01/10/2018,Bournemouth,Crystal Palace,AY,4.0,-0.5,3.5
+2018-2019,06/10/2018,Crystal Palace,Wolves,AY,4.0,-0.5,3.5
+2018-2019,20/10/2018,Chelsea,Man United,AY,5.0,-0.5,3.5
+2018-2019,03/11/2018,Newcastle,Watford,AY,5.0,-0.5,3.5
+2018-2019,03/11/2018,West Ham,Burnley,AY,4.0,-0.5,3.5
+2018-2019,01/12/2018,Southampton,Man United,AY,4.0,-0.5,3.5
+2018-2019,05/12/2018,Everton,Newcastle,AY,5.0,-0.5,3.5
+2018-2019,05/12/2018,Wolves,Chelsea,AY,4.0,-0.5,3.5
+2018-2019,08/12/2018,Arsenal,Huddersfield,AY,4.0,-0.5,3.5
+2018-2019,09/12/2018,Newcastle,Wolves,AY,5.0,-0.5,3.5
+2018-2019,22/12/2018,Arsenal,Burnley,AY,5.0,-0.5,3.5
+2018-2019,22/12/2018,Man City,Crystal Palace,AY,4.0,-0.5,3.5
+2018-2019,26/12/2018,Burnley,Everton,AY,4.0,-0.5,3.5
+2018-2019,30/12/2018,Burnley,West Ham,AY,4.0,-0.5,3.5
+2018-2019,02/01/2019,Bournemouth,Watford,AY,4.0,-0.5,3.5
+2018-2019,02/01/2019,Huddersfield,Burnley,AY,4.0,-0.5,3.5
+2018-2019,12/01/2019,Crystal Palace,Watford,AY,4.0,-0.5,3.5
+2018-2019,29/01/2019,Huddersfield,Everton,AY,4.0,-0.5,3.5
+2018-2019,30/01/2019,Tottenham,Watford,AY,4.0,-0.5,3.5
+2018-2019,03/02/2019,Leicester,Man United,AY,4.0,-0.5,3.5
+2018-2019,23/02/2019,Bournemouth,Wolves,AY,5.0,-0.5,3.5
+2018-2019,02/03/2019,West Ham,Newcastle,AY,4.0,-0.5,3.5
+2018-2019,09/03/2019,Crystal Palace,Brighton,AY,5.0,-0.5,3.5
+2018-2019,10/03/2019,Chelsea,Wolves,AY,4.0,-0.5,3.5
+2018-2019,05/04/2019,Southampton,Liverpool,AY,4.0,-0.5,3.5
+2018-2019,07/04/2019,Everton,Arsenal,AY,4.0,-0.5,3.5
+2018-2019,13/04/2019,Brighton,Bournemouth,AY,4.0,-0.5,3.5
+2018-2019,04/05/2019,Bournemouth,Tottenham,AY,5.0,-0.5,3.5
+2019-2020,09/08/2019,Liverpool,Norwich,FTHG,4.0,-0.5,3.5
+2019-2020,11/08/2019,Man United,Chelsea,FTHG,4.0,-0.5,3.5
+2019-2020,31/08/2019,Man City,Brighton,FTHG,4.0,-0.5,3.5
+2019-2020,14/09/2019,Tottenham,Crystal Palace,FTHG,4.0,-0.5,3.5
+2019-2020,21/09/2019,Man City,Watford,FTHG,8.0,-0.5,3.5
+2019-2020,29/09/2019,Leicester,Newcastle,FTHG,5.0,-0.5,3.5
+2019-2020,04/12/2019,Liverpool,Everton,FTHG,5.0,-0.5,3.5
+2019-2020,07/12/2019,Tottenham,Burnley,FTHG,5.0,-0.5,3.5
+2019-2020,26/12/2019,Man United,Newcastle,FTHG,4.0,-0.5,3.5
+2019-2020,01/01/2020,West Ham,Bournemouth,FTHG,4.0,-0.5,3.5
+2019-2020,11/01/2020,Man United,Norwich,FTHG,4.0,-0.5,3.5
+2019-2020,22/01/2020,Leicester,West Ham,FTHG,4.0,-0.5,3.5
+2019-2020,01/02/2020,Liverpool,Southampton,FTHG,4.0,-0.5,3.5
+2019-2020,16/02/2020,Arsenal,Newcastle,FTHG,4.0,-0.5,3.5
+2019-2020,08/03/2020,Chelsea,Everton,FTHG,4.0,-0.5,3.5
+2019-2020,09/03/2020,Leicester,Aston Villa,FTHG,4.0,-0.5,3.5
+2019-2020,22/06/2020,Man City,Burnley,FTHG,5.0,-0.5,3.5
+2019-2020,24/06/2020,Liverpool,Crystal Palace,FTHG,4.0,-0.5,3.5
+2019-2020,01/07/2020,Arsenal,Norwich,FTHG,4.0,-0.5,3.5
+2019-2020,02/07/2020,Man City,Liverpool,FTHG,4.0,-0.5,3.5
+2019-2020,04/07/2020,Man United,Bournemouth,FTHG,5.0,-0.5,3.5
+2019-2020,08/07/2020,Man City,Newcastle,FTHG,5.0,-0.5,3.5
+2019-2020,12/07/2020,Bournemouth,Leicester,FTHG,4.0,-0.5,3.5
+2019-2020,22/07/2020,Liverpool,Chelsea,FTHG,5.0,-0.5,3.5
+2019-2020,26/07/2020,Man City,Norwich,FTHG,5.0,-0.5,3.5
+2019-2020,25/10/2019,Southampton,Leicester,FTAG,9.0,-3.0,5.0
+2019-2020,12/01/2020,Aston Villa,Man City,FTAG,6.0,-3.0,5.0
+2019-2020,21/09/2019,Man City,Watford,TotalGoals,8.0,-1.0,7.0
+2019-2020,25/10/2019,Southampton,Leicester,TotalGoals,9.0,-1.0,7.0
+2019-2020,22/07/2020,Liverpool,Chelsea,TotalGoals,8.0,-1.0,7.0
+2019-2020,10/08/2019,Tottenham,Aston Villa,HS,31.0,1.0,25.0
+2019-2020,17/08/2019,Man City,Tottenham,HS,30.0,1.0,25.0
+2019-2020,01/09/2019,Arsenal,Tottenham,HS,26.0,1.0,25.0
+2019-2020,15/09/2019,Watford,Arsenal,HS,31.0,1.0,25.0
+2019-2020,21/09/2019,Man City,Watford,HS,28.0,1.0,25.0
+2019-2020,02/11/2019,Man City,Southampton,HS,26.0,1.0,25.0
+2019-2020,22/02/2020,Southampton,Aston Villa,HS,28.0,1.0,25.0
+2019-2020,26/07/2020,Man City,Norwich,HS,31.0,1.0,25.0
+2019-2020,14/09/2019,Norwich,Man City,AS,25.0,-1.0,23.0
+2019-2020,25/10/2019,Southampton,Leicester,AS,25.0,-1.0,23.0
+2019-2020,02/11/2019,Arsenal,Wolves,AS,25.0,-1.0,23.0
+2019-2020,02/11/2019,Aston Villa,Liverpool,AS,25.0,-1.0,23.0
+2019-2020,09/11/2019,Southampton,Everton,AS,24.0,-1.0,23.0
+2019-2020,30/11/2019,Newcastle,Man City,AS,24.0,-1.0,23.0
+2019-2020,05/07/2020,Southampton,Man City,AS,26.0,-1.0,23.0
+2019-2020,11/07/2020,Brighton,Man City,AS,26.0,-1.0,23.0
+2019-2020,15/07/2020,Arsenal,Liverpool,AS,24.0,-1.0,23.0
+2019-2020,19/07/2020,Tottenham,Leicester,AS,24.0,-1.0,23.0
+2019-2020,21/07/2020,Watford,Man City,AS,26.0,-1.0,23.0
+2019-2020,21/09/2019,Man City,Watford,HST,11.0,-1.5,10.5
+2019-2020,27/10/2019,Liverpool,Tottenham,HST,13.0,-1.5,10.5
+2019-2020,09/11/2019,Burnley,West Ham,HST,12.0,-1.5,10.5
+2019-2020,10/11/2019,Man United,Brighton,HST,11.0,-1.5,10.5
+2019-2020,21/12/2019,Man City,Leicester,HST,12.0,-1.5,10.5
+2019-2020,08/03/2020,Chelsea,Everton,HST,11.0,-1.5,10.5
+2019-2020,17/06/2020,Man City,Arsenal,HST,12.0,-1.5,10.5
+2019-2020,24/08/2019,Watford,West Ham,AST,10.0,-2.5,9.5
+2019-2020,05/10/2019,Norwich,Aston Villa,AST,12.0,-2.5,9.5
+2019-2020,19/10/2019,Crystal Palace,Man City,AST,10.0,-2.5,9.5
+2019-2020,25/10/2019,Southampton,Leicester,AST,15.0,-2.5,9.5
+2019-2020,27/10/2019,Norwich,Man United,AST,11.0,-2.5,9.5
+2019-2020,02/11/2019,Watford,Chelsea,AST,10.0,-2.5,9.5
+2019-2020,16/12/2019,Crystal Palace,Brighton,AST,10.0,-2.5,9.5
+2019-2020,01/01/2020,Newcastle,Leicester,AST,10.0,-2.5,9.5
+2019-2020,11/01/2020,Leicester,Southampton,AST,10.0,-2.5,9.5
+2019-2020,12/01/2020,Aston Villa,Man City,AST,12.0,-2.5,9.5
+2019-2020,16/02/2020,Aston Villa,Tottenham,AST,10.0,-2.5,9.5
+2019-2020,21/07/2020,Watford,Man City,AST,10.0,-2.5,9.5
+2019-2020,30/11/2019,Chelsea,West Ham,HF,0.0,0.5,20.5
+2019-2020,08/12/2019,Aston Villa,Leicester,HF,21.0,0.5,20.5
+2019-2020,01/01/2020,Southampton,Tottenham,HF,21.0,0.5,20.5
+2019-2020,11/07/2020,Watford,Newcastle,HF,23.0,0.5,20.5
+2019-2020,12/07/2020,Aston Villa,Crystal Palace,HF,21.0,0.5,20.5
+2019-2020,15/12/2019,Arsenal,Man City,AF,24.0,0.5,20.5
+2019-2020,21/12/2019,Bournemouth,Burnley,AF,21.0,0.5,20.5
+2019-2020,11/01/2020,Crystal Palace,Arsenal,AF,22.0,0.5,20.5
+2019-2020,12/07/2020,Aston Villa,Crystal Palace,AF,21.0,0.5,20.5
+2019-2020,02/11/2019,Man City,Southampton,HC,17.0,-4.5,15.5
+2019-2020,07/12/2019,Man City,Man United,HC,16.0,-4.5,15.5
+2019-2020,21/01/2020,Chelsea,Arsenal,HC,17.0,-4.5,15.5
+2019-2020,24/02/2020,Liverpool,West Ham,HC,16.0,-4.5,15.5
+2019-2020,14/09/2019,Norwich,Man City,AC,16.0,-3.0,13.0
+2019-2020,29/02/2020,Bournemouth,Chelsea,AC,14.0,-3.0,13.0
+2019-2020,14/09/2019,Tottenham,Crystal Palace,HY,4.0,-0.5,3.5
+2019-2020,22/09/2019,Arsenal,Aston Villa,HY,5.0,-0.5,3.5
+2019-2020,30/09/2019,Man United,Arsenal,HY,4.0,-0.5,3.5
+2019-2020,06/10/2019,Man City,Wolves,HY,5.0,-0.5,3.5
+2019-2020,19/10/2019,Tottenham,Watford,HY,4.0,-0.5,3.5
+2019-2020,21/10/2019,Sheffield United,Arsenal,HY,4.0,-0.5,3.5
+2019-2020,26/10/2019,Watford,Bournemouth,HY,5.0,-0.5,3.5
+2019-2020,02/11/2019,Bournemouth,Man United,HY,4.0,-0.5,3.5
+2019-2020,02/11/2019,Watford,Chelsea,HY,4.0,-0.5,3.5
+2019-2020,10/11/2019,Wolves,Aston Villa,HY,4.0,-0.5,3.5
+2019-2020,23/11/2019,Arsenal,Southampton,HY,6.0,-0.5,3.5
+2019-2020,01/12/2019,Man United,Aston Villa,HY,4.0,-0.5,3.5
+2019-2020,07/12/2019,Watford,Crystal Palace,HY,4.0,-0.5,3.5
+2019-2020,08/12/2019,Aston Villa,Leicester,HY,6.0,-0.5,3.5
+2019-2020,15/12/2019,Wolves,Tottenham,HY,4.0,-0.5,3.5
+2019-2020,22/12/2019,Tottenham,Chelsea,HY,4.0,-0.5,3.5
+2019-2020,26/12/2019,Tottenham,Brighton,HY,4.0,-0.5,3.5
+2019-2020,26/12/2019,Bournemouth,Arsenal,HY,4.0,-0.5,3.5
+2019-2020,28/12/2019,West Ham,Leicester,HY,4.0,-0.5,3.5
+2019-2020,28/12/2019,Burnley,Man United,HY,4.0,-0.5,3.5
+2019-2020,29/12/2019,Arsenal,Chelsea,HY,5.0,-0.5,3.5
+2019-2020,01/01/2020,Norwich,Crystal Palace,HY,5.0,-0.5,3.5
+2019-2020,21/01/2020,Sheffield United,Man City,HY,4.0,-0.5,3.5
+2019-2020,17/02/2020,Chelsea,Man United,HY,4.0,-0.5,3.5
+2019-2020,22/02/2020,Burnley,Bournemouth,HY,4.0,-0.5,3.5
+2019-2020,29/02/2020,Newcastle,Burnley,HY,4.0,-0.5,3.5
+2019-2020,07/03/2020,Crystal Palace,Watford,HY,4.0,-0.5,3.5
+2019-2020,07/03/2020,Burnley,Tottenham,HY,5.0,-0.5,3.5
+2019-2020,12/07/2020,Tottenham,Arsenal,HY,5.0,-0.5,3.5
+2019-2020,20/07/2020,Brighton,Newcastle,HY,4.0,-0.5,3.5
+2020-2021,04/10/2020,Aston Villa,Liverpool,FTHG,7.0,-3.0,5.0
+2020-2021,20/12/2020,Man United,Leeds,FTHG,6.0,-3.0,5.0
+2020-2021,02/02/2021,Man United,Southampton,FTHG,9.0,-3.0,5.0
+2020-2021,04/10/2020,Man United,Tottenham,FTAG,6.0,-3.0,5.0
+2020-2021,19/12/2020,Crystal Palace,Liverpool,FTAG,7.0,-3.0,5.0
+2020-2021,04/10/2020,Aston Villa,Liverpool,TotalGoals,9.0,-3.5,8.5
+2020-2021,02/02/2021,Man United,Southampton,TotalGoals,9.0,-3.5,8.5
+2020-2021,17/12/2020,Aston Villa,Burnley,HS,27.0,-1.5,26.5
+2020-2021,20/01/2021,Man City,Aston Villa,HS,28.0,-1.5,26.5
+2020-2021,21/01/2021,Liverpool,Burnley,HS,27.0,-1.5,26.5
+2020-2021,10/04/2021,Man City,Leeds,HS,29.0,-1.5,26.5
+2020-2021,17/10/2020,Newcastle,Man United,AS,28.0,-1.38,23.62
+2020-2021,23/10/2020,Aston Villa,Leeds,AS,27.0,-1.38,23.62
+2020-2021,16/05/2021,West Brom,Liverpool,AS,26.0,-1.38,23.62
+2020-2021,27/09/2020,Tottenham,Newcastle,HST,12.0,-1.5,10.5
+2020-2021,04/10/2020,Aston Villa,Liverpool,HST,11.0,-1.5,10.5
+2020-2021,22/11/2020,Liverpool,Leicester,HST,13.0,-1.5,10.5
+2020-2021,05/12/2020,Chelsea,Leeds,HST,11.0,-1.5,10.5
+2020-2021,16/12/2020,Liverpool,Tottenham,HST,11.0,-1.5,10.5
+2020-2021,20/12/2020,Man United,Leeds,HST,14.0,-1.5,10.5
+2020-2021,02/02/2021,Man United,Southampton,HST,14.0,-1.5,10.5
+2020-2021,25/04/2021,Aston Villa,West Brom,HST,11.0,-1.5,10.5
+2020-2021,02/05/2021,Tottenham,Sheffield United,HST,11.0,-1.5,10.5
+2020-2021,16/05/2021,Tottenham,Wolves,HST,13.0,-1.5,10.5
+2020-2021,23/05/2021,Man City,Everton,HST,11.0,-1.5,10.5
+2020-2021,21/09/2020,Wolves,Man City,AST,9.0,-0.38,8.62
+2020-2021,26/09/2020,West Brom,Chelsea,AST,10.0,-0.38,8.62
+2020-2021,27/09/2020,Sheffield United,Leeds,AST,9.0,-0.38,8.62
+2020-2021,17/10/2020,Newcastle,Man United,AST,14.0,-0.38,8.62
+2020-2021,23/10/2020,Aston Villa,Leeds,AST,9.0,-0.38,8.62
+2020-2021,24/10/2020,Fulham,Crystal Palace,AST,10.0,-0.38,8.62
+2020-2021,31/10/2020,Burnley,Chelsea,AST,9.0,-0.38,8.62
+2020-2021,20/12/2020,West Brom,Aston Villa,AST,10.0,-0.38,8.62
+2020-2021,02/01/2021,West Brom,Arsenal,AST,12.0,-0.38,8.62
+2020-2021,27/01/2021,Burnley,Aston Villa,AST,10.0,-0.38,8.62
+2020-2021,03/02/2021,Aston Villa,West Ham,AST,10.0,-0.38,8.62
+2020-2021,10/04/2021,Crystal Palace,Chelsea,AST,10.0,-0.38,8.62
+2020-2021,30/04/2021,Southampton,Leicester,AST,9.0,-0.38,8.62
+2020-2021,03/05/2021,West Brom,Wolves,AST,10.0,-0.38,8.62
+2020-2021,19/05/2021,West Brom,West Ham,AST,9.0,-0.38,8.62
+2020-2021,29/11/2020,Chelsea,Tottenham,HF,20.0,3.0,19.0
+2020-2021,30/11/2020,West Ham,Aston Villa,HF,20.0,3.0,19.0
+2020-2021,12/12/2020,Wolves,Aston Villa,HF,23.0,3.0,19.0
+2020-2021,27/12/2020,Wolves,Tottenham,HF,20.0,3.0,19.0
+2020-2021,01/01/2021,Man United,Aston Villa,HF,22.0,3.0,19.0
+2020-2021,04/02/2021,Tottenham,Chelsea,HF,20.0,3.0,19.0
+2020-2021,25/04/2021,Leeds,Man United,HF,21.0,3.0,19.0
+2020-2021,11/05/2021,Southampton,Crystal Palace,HF,20.0,3.0,19.0
+2020-2021,16/05/2021,Crystal Palace,Aston Villa,HF,23.0,3.0,19.0
+2020-2021,30/11/2020,Leicester,Fulham,AF,21.0,0.5,20.5
+2020-2021,20/09/2020,Leicester,Burnley,HC,15.0,-3.0,13.0
+2020-2021,28/11/2020,West Brom,Sheffield United,HC,14.0,-3.0,13.0
+2020-2021,20/12/2020,Brighton,Sheffield United,HC,14.0,-3.0,13.0
+2020-2021,20/01/2021,Man City,Aston Villa,HC,16.0,-3.0,13.0
+2020-2021,23/05/2021,Liverpool,Crystal Palace,HC,14.0,-3.0,13.0
+2020-2021,20/09/2020,Chelsea,Liverpool,AC,11.0,-1.5,10.5
+2020-2021,20/12/2020,Man United,Leeds,AC,13.0,-1.5,10.5
+2020-2021,27/12/2020,Leeds,Burnley,AC,12.0,-1.5,10.5
+2020-2021,30/12/2020,Newcastle,Liverpool,AC,12.0,-1.5,10.5
+2020-2021,16/01/2021,Fulham,Chelsea,AC,12.0,-1.5,10.5
+2020-2021,27/01/2021,Everton,Leicester,AC,11.0,-1.5,10.5
+2020-2021,30/01/2021,Everton,Newcastle,AC,12.0,-1.5,10.5
+2020-2021,13/02/2021,Leicester,Liverpool,AC,12.0,-1.5,10.5
+2020-2021,21/04/2021,Aston Villa,Man City,AC,11.0,-1.5,10.5
+2020-2021,24/04/2021,Sheffield United,Brighton,AC,12.0,-1.5,10.5
+2020-2021,08/05/2021,Sheffield United,Crystal Palace,AC,11.0,-1.5,10.5
+2020-2021,16/05/2021,West Brom,Liverpool,AC,13.0,-1.5,10.5
+2020-2021,19/05/2021,Everton,Wolves,AC,12.0,-1.5,10.5
+2020-2021,20/09/2020,Southampton,Tottenham,HY,4.0,-0.5,3.5
+2020-2021,26/09/2020,Brighton,Man United,HY,4.0,-0.5,3.5
+2020-2021,28/09/2020,Fulham,Aston Villa,HY,6.0,-0.5,3.5
+2020-2021,17/10/2020,Man City,Arsenal,HY,4.0,-0.5,3.5
+2020-2021,18/10/2020,Leicester,Aston Villa,HY,4.0,-0.5,3.5
+2020-2021,07/11/2020,Everton,Man United,HY,4.0,-0.5,3.5
+2020-2021,29/11/2020,Chelsea,Tottenham,HY,4.0,-0.5,3.5
+2020-2021,27/12/2020,Wolves,Tottenham,HY,4.0,-0.5,3.5
+2020-2021,01/01/2021,Man United,Aston Villa,HY,4.0,-0.5,3.5
+2020-2021,17/01/2021,Sheffield United,Tottenham,HY,4.0,-0.5,3.5
+2020-2021,14/02/2021,West Brom,Man United,HY,5.0,-0.5,3.5
+2020-2021,21/02/2021,West Ham,Tottenham,HY,4.0,-0.5,3.5
+2020-2021,06/03/2021,Sheffield United,Southampton,HY,4.0,-0.5,3.5
+2020-2021,14/03/2021,Man United,West Ham,HY,4.0,-0.5,3.5
+2020-2021,25/04/2021,Leeds,Man United,HY,4.0,-0.5,3.5
+2020-2021,23/05/2021,Wolves,Man United,HY,4.0,-0.5,3.5
+2020-2021,27/09/2020,Tottenham,Newcastle,AY,4.0,-0.5,3.5
+2020-2021,18/10/2020,Tottenham,West Ham,AY,5.0,-0.5,3.5
+2020-2021,25/10/2020,Arsenal,Leicester,AY,5.0,-0.5,3.5
+2020-2021,01/11/2020,Newcastle,Everton,AY,4.0,-0.5,3.5
+2020-2021,29/11/2020,Arsenal,Wolves,AY,4.0,-0.5,3.5
+2020-2021,12/12/2020,Wolves,Aston Villa,AY,5.0,-0.5,3.5
+2020-2021,20/12/2020,Brighton,Sheffield United,AY,5.0,-0.5,3.5
+2020-2021,26/12/2020,Aston Villa,Crystal Palace,AY,4.0,-0.5,3.5
+2020-2021,26/12/2020,Sheffield United,Everton,AY,4.0,-0.5,3.5
+2020-2021,30/01/2021,Everton,Newcastle,AY,4.0,-0.5,3.5
+2020-2021,13/03/2021,Everton,Burnley,AY,4.0,-0.5,3.5
+2020-2021,05/04/2021,Wolves,West Ham,AY,4.0,-0.5,3.5
+2020-2021,10/04/2021,Liverpool,Aston Villa,AY,4.0,-0.5,3.5
+2020-2021,11/04/2021,Tottenham,Man United,AY,5.0,-0.5,3.5
+2020-2021,24/04/2021,West Ham,Chelsea,AY,4.0,-0.5,3.5
+2020-2021,18/05/2021,Chelsea,Leicester,AY,4.0,-0.5,3.5
+2021-2022,14/08/2021,Man United,Leeds,FTHG,5.0,-0.5,3.5
+2021-2022,21/08/2021,Man City,Norwich,FTHG,5.0,-0.5,3.5
+2021-2022,23/08/2021,West Ham,Leicester,FTHG,4.0,-0.5,3.5
+2021-2022,28/08/2021,Man City,Arsenal,FTHG,5.0,-0.5,3.5
+2021-2022,11/09/2021,Man United,Newcastle,FTHG,4.0,-0.5,3.5
+2021-2022,16/10/2021,Leicester,Man United,FTHG,4.0,-0.5,3.5
+2021-2022,23/10/2021,Chelsea,Norwich,FTHG,7.0,-0.5,3.5
+2021-2022,20/11/2021,Watford,Man United,FTHG,4.0,-0.5,3.5
+2021-2022,20/11/2021,Liverpool,Arsenal,FTHG,4.0,-0.5,3.5
+2021-2022,27/11/2021,Liverpool,Southampton,FTHG,4.0,-0.5,3.5
+2021-2022,28/11/2021,Leicester,Watford,FTHG,4.0,-0.5,3.5
+2021-2022,12/12/2021,Leicester,Newcastle,FTHG,4.0,-0.5,3.5
+2021-2022,14/12/2021,Man City,Leeds,FTHG,7.0,-0.5,3.5
+2021-2022,26/12/2021,Man City,Leicester,FTHG,6.0,-0.5,3.5
+2021-2022,11/01/2022,Southampton,Brentford,FTHG,4.0,-0.5,3.5
+2021-2022,23/02/2022,Liverpool,Leeds,FTHG,6.0,-0.5,3.5
+2021-2022,05/03/2022,Aston Villa,Southampton,FTHG,4.0,-0.5,3.5
+2021-2022,06/03/2022,Man City,Man United,FTHG,4.0,-0.5,3.5
+2021-2022,07/03/2022,Tottenham,Everton,FTHG,5.0,-0.5,3.5
+2021-2022,10/03/2022,Wolves,Watford,FTHG,4.0,-0.5,3.5
+2021-2022,03/04/2022,Tottenham,Newcastle,FTHG,5.0,-0.5,3.5
+2021-2022,19/04/2022,Liverpool,Man United,FTHG,4.0,-0.5,3.5
+2021-2022,23/04/2022,Man City,Watford,FTHG,5.0,-0.5,3.5
+2021-2022,07/05/2022,Brighton,Man United,FTHG,4.0,-0.5,3.5
+2021-2022,08/05/2022,Man City,Newcastle,FTHG,5.0,-0.5,3.5
+2021-2022,22/05/2022,Arsenal,Everton,FTHG,5.0,-0.5,3.5
+2021-2022,22/05/2022,Leicester,Southampton,FTHG,4.0,-0.5,3.5
+2021-2022,09/04/2022,Southampton,Chelsea,FTAG,6.0,-3.0,5.0
+2021-2022,26/12/2021,Man City,Leicester,TotalGoals,9.0,-1.0,7.0
+2021-2022,11/09/2021,Arsenal,Norwich,HS,30.0,-3.0,29.0
+2021-2022,14/12/2021,Man City,Leeds,HS,31.0,-3.0,29.0
+2021-2022,02/04/2022,Brighton,Norwich,HS,31.0,-3.0,29.0
+2021-2022,12/09/2021,Leeds,Liverpool,AS,30.0,-2.5,25.5
+2021-2022,04/12/2021,Watford,Man City,AS,26.0,-2.5,25.5
+2021-2022,19/01/2022,Leicester,Tottenham,AS,27.0,-2.5,25.5
+2021-2022,26/02/2022,Brentford,Newcastle,AS,26.0,-2.5,25.5
+2021-2022,15/05/2022,West Ham,Man City,AS,31.0,-2.5,25.5
+2021-2022,16/10/2021,Leicester,Man United,HST,11.0,-1.5,10.5
+2021-2022,23/10/2021,Chelsea,Norwich,HST,13.0,-1.5,10.5
+2021-2022,14/12/2021,Man City,Leeds,HST,15.0,-1.5,10.5
+2021-2022,16/01/2022,Liverpool,Brentford,HST,13.0,-1.5,10.5
+2021-2022,10/02/2022,Liverpool,Leicester,HST,11.0,-1.5,10.5
+2021-2022,19/02/2022,Southampton,Everton,HST,11.0,-1.5,10.5
+2021-2022,23/02/2022,Liverpool,Leeds,HST,15.0,-1.5,10.5
+2021-2022,23/10/2021,Brighton,Man City,AST,14.0,-4.0,12.0
+2021-2022,04/12/2021,Watford,Man City,AST,13.0,-4.0,12.0
+2021-2022,09/04/2022,Southampton,Chelsea,AST,14.0,-4.0,12.0
+2021-2022,22/05/2022,Norwich,Tottenham,AST,13.0,-4.0,12.0
+2021-2022,25/09/2021,Watford,Newcastle,HF,19.0,2.0,18.0
+2021-2022,08/02/2022,West Ham,Watford,HF,1.0,2.0,18.0
+2021-2022,13/02/2022,Newcastle,Aston Villa,HF,22.0,2.0,18.0
+2021-2022,31/10/2021,Norwich,Leeds,AF,23.0,-0.88,20.12
+2021-2022,05/12/2021,Aston Villa,Leicester,AF,25.0,-0.88,20.12
+2021-2022,22/05/2022,Crystal Palace,Man United,AF,22.0,-0.88,20.12
+2021-2022,28/08/2021,Man City,Arsenal,HC,14.0,-3.0,13.0
+2021-2022,06/11/2021,Chelsea,Burnley,HC,14.0,-3.0,13.0
+2021-2022,28/11/2021,Chelsea,Man United,HC,15.0,-3.0,13.0
+2021-2022,11/12/2021,Man City,Wolves,HC,14.0,-3.0,13.0
+2021-2022,26/12/2021,Man City,Leicester,HC,14.0,-3.0,13.0
+2021-2022,19/02/2022,Arsenal,Brentford,HC,14.0,-3.0,13.0
+2021-2022,21/08/2021,Brighton,Watford,HY,4.0,-0.5,3.5
+2021-2022,29/08/2021,Burnley,Leeds,HY,4.0,-0.5,3.5
+2021-2022,18/09/2021,Wolves,Brentford,HY,4.0,-0.5,3.5
+2021-2022,25/09/2021,Watford,Newcastle,HY,4.0,-0.5,3.5
+2021-2022,02/10/2021,Burnley,Norwich,HY,5.0,-0.5,3.5
+2021-2022,17/10/2021,Newcastle,Tottenham,HY,4.0,-0.5,3.5
+2021-2022,23/10/2021,Everton,Watford,HY,4.0,-0.5,3.5
+2021-2022,24/10/2021,Man United,Liverpool,HY,6.0,-0.5,3.5
+2021-2022,07/11/2021,Arsenal,Watford,HY,4.0,-0.5,3.5
+2021-2022,28/11/2021,Brentford,Everton,HY,4.0,-0.5,3.5
+2021-2022,30/11/2021,Leeds,Crystal Palace,HY,5.0,-0.5,3.5
+2021-2022,01/12/2021,Watford,Chelsea,HY,4.0,-0.5,3.5
+2021-2022,01/12/2021,Everton,Liverpool,HY,4.0,-0.5,3.5
+2021-2022,04/12/2021,Southampton,Brighton,HY,4.0,-0.5,3.5
+2021-2022,05/12/2021,Leeds,Brentford,HY,5.0,-0.5,3.5
+2021-2022,10/12/2021,Brentford,Watford,HY,4.0,-0.5,3.5
+2021-2022,19/12/2021,Tottenham,Liverpool,HY,4.0,-0.5,3.5
+2021-2022,29/12/2021,Chelsea,Brighton,HY,4.0,-0.5,3.5
+2021-2022,22/01/2022,Everton,Aston Villa,HY,5.0,-0.5,3.5
+2021-2022,22/01/2022,Leeds,Newcastle,HY,4.0,-0.5,3.5
+2021-2022,23/01/2022,Crystal Palace,Liverpool,HY,4.0,-0.5,3.5
+2021-2022,12/02/2022,Man United,Southampton,HY,4.0,-0.5,3.5
+2021-2022,20/02/2022,Leeds,Man United,HY,6.0,-0.5,3.5
+2021-2022,20/02/2022,Wolves,Leicester,HY,4.0,-0.5,3.5
+2021-2022,26/02/2022,Leeds,Tottenham,HY,4.0,-0.5,3.5
+2021-2022,26/02/2022,Brighton,Aston Villa,HY,4.0,-0.5,3.5
+2021-2022,10/03/2022,Leeds,Aston Villa,HY,5.0,-0.5,3.5
+2021-2022,13/03/2022,Chelsea,Newcastle,HY,4.0,-0.5,3.5
+2021-2022,02/04/2022,Wolves,Aston Villa,HY,4.0,-0.5,3.5
+2021-2022,30/04/2022,Aston Villa,Norwich,HY,4.0,-0.5,3.5
+2021-2022,19/05/2022,Chelsea,Leicester,HY,4.0,-0.5,3.5
+2022-2023,06/08/2022,Tottenham,Southampton,FTHG,4.0,-0.5,3.5
+2022-2023,13/08/2022,Arsenal,Leicester,FTHG,4.0,-0.5,3.5
+2022-2023,13/08/2022,Man City,Bournemouth,FTHG,4.0,-0.5,3.5
+2022-2023,13/08/2022,Brentford,Man United,FTHG,4.0,-0.5,3.5
+2022-2023,27/08/2022,Liverpool,Bournemouth,FTHG,9.0,-0.5,3.5
+2022-2023,27/08/2022,Man City,Crystal Palace,FTHG,4.0,-0.5,3.5
+2022-2023,31/08/2022,Man City,Nott'm Forest,FTHG,6.0,-0.5,3.5
+2022-2023,03/09/2022,Brentford,Leeds,FTHG,5.0,-0.5,3.5
+2022-2023,04/09/2022,Brighton,Leicester,FTHG,5.0,-0.5,3.5
+2022-2023,17/09/2022,Tottenham,Leicester,FTHG,6.0,-0.5,3.5
+2022-2023,02/10/2022,Man City,Man United,FTHG,6.0,-0.5,3.5
+2022-2023,03/10/2022,Leicester,Nott'm Forest,FTHG,4.0,-0.5,3.5
+2022-2023,08/10/2022,Man City,Southampton,FTHG,4.0,-0.5,3.5
+2022-2023,08/10/2022,Newcastle,Brentford,FTHG,5.0,-0.5,3.5
+2022-2023,23/10/2022,Aston Villa,Brentford,FTHG,4.0,-0.5,3.5
+2022-2023,29/10/2022,Brighton,Chelsea,FTHG,4.0,-0.5,3.5
+2022-2023,29/10/2022,Newcastle,Aston Villa,FTHG,4.0,-0.5,3.5
+2022-2023,30/10/2022,Arsenal,Nott'm Forest,FTHG,5.0,-0.5,3.5
+2022-2023,05/11/2022,Leeds,Bournemouth,FTHG,4.0,-0.5,3.5
+2022-2023,12/11/2022,Tottenham,Leeds,FTHG,4.0,-0.5,3.5
+2022-2023,19/01/2023,Man City,Tottenham,FTHG,4.0,-0.5,3.5
+2022-2023,11/02/2023,Leicester,Tottenham,FTHG,4.0,-0.5,3.5
+2022-2023,25/02/2023,West Ham,Nott'm Forest,FTHG,4.0,-0.5,3.5
+2022-2023,01/03/2023,Arsenal,Everton,FTHG,4.0,-0.5,3.5
+2022-2023,04/03/2023,Brighton,West Ham,FTHG,4.0,-0.5,3.5
+2022-2023,05/03/2023,Liverpool,Man United,FTHG,7.0,-0.5,3.5
+2022-2023,19/03/2023,Arsenal,Crystal Palace,FTHG,4.0,-0.5,3.5
+2022-2023,01/04/2023,Man City,Liverpool,FTHG,4.0,-0.5,3.5
+2022-2023,01/04/2023,Arsenal,Leeds,FTHG,4.0,-0.5,3.5
+2022-2023,23/04/2023,Newcastle,Tottenham,FTHG,6.0,-0.5,3.5
+2022-2023,26/04/2023,Man City,Arsenal,FTHG,4.0,-0.5,3.5
+2022-2023,29/04/2023,Crystal Palace,West Ham,FTHG,4.0,-0.5,3.5
+2022-2023,29/04/2023,Brighton,Wolves,FTHG,6.0,-0.5,3.5
+2022-2023,30/04/2023,Bournemouth,Leeds,FTHG,4.0,-0.5,3.5
+2022-2023,30/04/2023,Liverpool,Tottenham,FTHG,4.0,-0.5,3.5
+2022-2023,08/05/2023,Fulham,Leicester,FTHG,5.0,-0.5,3.5
+2022-2023,08/05/2023,Nott'm Forest,Southampton,FTHG,4.0,-0.5,3.5
+2022-2023,18/05/2023,Newcastle,Brighton,FTHG,4.0,-0.5,3.5
+2022-2023,25/05/2023,Man United,Chelsea,FTHG,4.0,-0.5,3.5
+2022-2023,28/05/2023,Arsenal,Wolves,FTHG,5.0,-0.5,3.5
+2022-2023,28/05/2023,Southampton,Liverpool,FTHG,4.0,-0.5,3.5
+2022-2023,17/04/2023,Leeds,Liverpool,FTAG,6.0,-3.0,5.0
+2022-2023,27/08/2022,Liverpool,Bournemouth,TotalGoals,9.0,-1.0,7.0
+2022-2023,17/09/2022,Tottenham,Leicester,TotalGoals,8.0,-1.0,7.0
+2022-2023,02/10/2022,Man City,Man United,TotalGoals,9.0,-1.0,7.0
+2022-2023,08/05/2023,Fulham,Leicester,TotalGoals,8.0,-1.0,7.0
+2022-2023,28/05/2023,Southampton,Liverpool,TotalGoals,8.0,-1.0,7.0
+2022-2023,19/10/2022,Man United,Tottenham,HS,28.0,-0.5,27.5
+2022-2023,12/11/2022,Man City,Brentford,HS,29.0,-0.5,27.5
+2022-2023,04/03/2023,Arsenal,Bournemouth,HS,31.0,-0.5,27.5
+2022-2023,01/04/2023,Brighton,Brentford,HS,33.0,-0.5,27.5
+2022-2023,01/04/2023,Crystal Palace,Leicester,HS,31.0,-0.5,27.5
+2022-2023,08/04/2023,Man United,Everton,HS,29.0,-0.5,27.5
+2022-2023,28/12/2022,Leeds,Man City,AS,26.0,-2.5,25.5
+2022-2023,18/02/2023,Nott'm Forest,Man City,AS,26.0,-2.5,25.5
+2022-2023,15/04/2023,Chelsea,Brighton,AS,26.0,-2.5,25.5
+2022-2023,28/05/2023,Southampton,Liverpool,AS,30.0,-2.5,25.5
+2022-2023,01/04/2023,Brighton,Brentford,HST,15.0,-3.0,13.0
+2022-2023,21/08/2022,Newcastle,Man City,AST,10.0,-2.5,9.5
+2022-2023,01/10/2022,Fulham,Newcastle,AST,10.0,-2.5,9.5
+2022-2023,26/12/2022,Crystal Palace,Fulham,AST,11.0,-2.5,9.5
+2022-2023,12/01/2023,Fulham,Chelsea,AST,10.0,-2.5,9.5
+2022-2023,15/04/2023,Chelsea,Brighton,AST,10.0,-2.5,9.5
+2022-2023,23/04/2023,Bournemouth,West Ham,AST,10.0,-2.5,9.5
+2022-2023,02/10/2022,Leeds,Aston Villa,HF,23.0,0.5,20.5
+2022-2023,09/10/2022,Crystal Palace,Leeds,AF,23.0,0.5,20.5
+2022-2023,26/12/2022,Everton,Wolves,AF,22.0,0.5,20.5
+2022-2023,18/02/2023,Chelsea,Southampton,AF,24.0,0.5,20.5
+2022-2023,04/03/2023,Arsenal,Bournemouth,HC,17.0,-4.5,15.5
+2022-2023,06/08/2022,Everton,Chelsea,AC,16.0,-4.0,12.0
+2022-2023,28/08/2022,Wolves,Newcastle,AC,13.0,-4.0,12.0
+2022-2023,18/09/2022,Everton,West Ham,AC,14.0,-4.0,12.0
+2022-2023,16/10/2022,Southampton,West Ham,AC,14.0,-4.0,12.0
+2022-2023,29/10/2022,Bournemouth,Tottenham,AC,19.0,-4.0,12.0
+2022-2023,21/01/2023,Crystal Palace,Newcastle,AC,15.0,-4.0,12.0
+2022-2023,27/04/2023,Everton,Newcastle,AC,14.0,-4.0,12.0
+2022-2023,13/11/2022,Brighton,Aston Villa,AY,7.0,-2.0,6.0
+2023-2024,19/08/2023,Wolves,Brighton,FTAG,4.0,-0.5,3.5
+2023-2024,02/09/2023,Burnley,Tottenham,FTAG,5.0,-0.5,3.5
+2023-2024,24/09/2023,Sheffield United,Newcastle,FTAG,8.0,-0.5,3.5
+2023-2024,30/09/2023,Bournemouth,Arsenal,FTAG,4.0,-0.5,3.5
+2023-2024,07/10/2023,Burnley,Chelsea,FTAG,4.0,-0.5,3.5
+2023-2024,06/11/2023,Tottenham,Chelsea,FTAG,4.0,-0.5,3.5
+2023-2024,12/11/2023,Chelsea,Man City,FTAG,4.0,-0.5,3.5
+2023-2024,05/12/2023,Luton,Arsenal,FTAG,4.0,-0.5,3.5
+2023-2024,27/12/2023,Brentford,Wolves,FTAG,4.0,-0.5,3.5
+2023-2024,21/01/2024,Bournemouth,Liverpool,FTAG,4.0,-0.5,3.5
+2023-2024,01/02/2024,Wolves,Man United,FTAG,4.0,-0.5,3.5
+2023-2024,03/02/2024,Newcastle,Luton,FTAG,4.0,-0.5,3.5
+2023-2024,03/02/2024,Sheffield United,Aston Villa,FTAG,5.0,-0.5,3.5
+2023-2024,04/02/2024,Chelsea,Wolves,FTAG,4.0,-0.5,3.5
+2023-2024,11/02/2024,West Ham,Arsenal,FTAG,6.0,-0.5,3.5
+2023-2024,17/02/2024,Brentford,Liverpool,FTAG,4.0,-0.5,3.5
+2023-2024,17/02/2024,Burnley,Arsenal,FTAG,5.0,-0.5,3.5
+2023-2024,18/02/2024,Sheffield United,Brighton,FTAG,5.0,-0.5,3.5
+2023-2024,04/03/2024,Sheffield United,Arsenal,FTAG,6.0,-0.5,3.5
+2023-2024,10/03/2024,Aston Villa,Tottenham,FTAG,4.0,-0.5,3.5
+2023-2024,06/04/2024,Crystal Palace,Man City,FTAG,4.0,-0.5,3.5
+2023-2024,20/04/2024,Luton,Brentford,FTAG,5.0,-0.5,3.5
+2023-2024,20/04/2024,Sheffield United,Burnley,FTAG,4.0,-0.5,3.5
+2023-2024,25/04/2024,Brighton,Man City,FTAG,4.0,-0.5,3.5
+2023-2024,04/05/2024,Burnley,Newcastle,FTAG,4.0,-0.5,3.5
+2023-2024,11/05/2024,Fulham,Man City,FTAG,4.0,-0.5,3.5
+2023-2024,19/05/2024,Brentford,Newcastle,FTAG,4.0,-0.5,3.5
+2023-2024,19/05/2024,Luton,Fulham,FTAG,4.0,-0.5,3.5
+2023-2024,24/09/2023,Sheffield United,Newcastle,TotalGoals,8.0,-1.0,7.0
+2023-2024,12/11/2023,Chelsea,Man City,TotalGoals,8.0,-1.0,7.0
+2023-2024,03/02/2024,Newcastle,Luton,TotalGoals,8.0,-1.0,7.0
+2023-2024,17/12/2023,Liverpool,Man United,HS,34.0,-1.0,31.0
+2023-2024,01/01/2024,Liverpool,Newcastle,HS,34.0,-1.0,31.0
+2023-2024,09/03/2024,Bournemouth,Sheffield United,HS,32.0,-1.0,31.0
+2023-2024,30/03/2024,Chelsea,Burnley,HS,33.0,-1.0,31.0
+2023-2024,13/04/2024,Man City,Luton,HS,33.0,-1.0,31.0
+2023-2024,19/05/2024,Liverpool,Wolves,HS,36.0,-1.0,31.0
+2023-2024,27/08/2023,Sheffield United,Man City,AS,30.0,-2.5,25.5
+2023-2024,16/09/2023,West Ham,Man City,AS,29.0,-2.5,25.5
+2023-2024,13/01/2024,Newcastle,Man City,AS,27.0,-2.5,25.5
+2023-2024,07/04/2024,Man United,Liverpool,AS,28.0,-2.5,25.5
+2023-2024,27/04/2024,West Ham,Liverpool,AS,28.0,-2.5,25.5
+2023-2024,01/01/2024,Liverpool,Newcastle,HST,15.0,-3.0,13.0
+2023-2024,05/05/2024,Chelsea,West Ham,HST,14.0,-3.0,13.0
+2023-2024,19/05/2024,Liverpool,Wolves,HST,14.0,-3.0,13.0
+2023-2024,16/09/2023,West Ham,Man City,AST,15.0,-1.5,10.5
+2023-2024,24/09/2023,Sheffield United,Newcastle,AST,15.0,-1.5,10.5
+2023-2024,25/11/2023,Sheffield United,Bournemouth,AST,11.0,-1.5,10.5
+2023-2024,13/01/2024,Newcastle,Man City,AST,11.0,-1.5,10.5
+2023-2024,05/02/2024,Brentford,Man City,AST,15.0,-1.5,10.5
+2023-2024,11/02/2024,West Ham,Arsenal,AST,12.0,-1.5,10.5
+2023-2024,04/05/2024,Burnley,Newcastle,AST,11.0,-1.5,10.5
+2023-2024,17/02/2024,Newcastle,Bournemouth,AF,22.0,1.5,21.5
+2023-2024,26/08/2023,Brighton,West Ham,HC,17.0,-2.0,14.0
+2023-2024,16/09/2023,Tottenham,Sheffield United,HC,15.0,-2.0,14.0
+2023-2024,30/01/2024,Fulham,Everton,HC,15.0,-2.0,14.0
+2023-2024,03/03/2024,Man City,Man United,HC,15.0,-2.0,14.0
+2023-2024,13/04/2024,Newcastle,Tottenham,HC,16.0,-2.0,14.0
+2023-2024,27/08/2023,Sheffield United,Man City,AC,12.0,-1.5,10.5
+2023-2024,16/09/2023,West Ham,Man City,AC,11.0,-1.5,10.5
+2023-2024,17/09/2023,Everton,Arsenal,AC,11.0,-1.5,10.5
+2023-2024,24/09/2023,Chelsea,Aston Villa,AC,11.0,-1.5,10.5
+2023-2024,01/10/2023,Nott'm Forest,Brentford,AC,11.0,-1.5,10.5
+2023-2024,21/10/2023,Bournemouth,Wolves,AC,12.0,-1.5,10.5
+2023-2024,29/10/2023,Man United,Man City,AC,12.0,-1.5,10.5
+2023-2024,04/11/2023,Newcastle,Arsenal,AC,11.0,-1.5,10.5
+2023-2024,06/12/2023,Sheffield United,Liverpool,AC,12.0,-1.5,10.5
+2023-2024,17/12/2023,Brentford,Aston Villa,AC,12.0,-1.5,10.5
+2023-2024,31/12/2023,Tottenham,Bournemouth,AC,13.0,-1.5,10.5
+2023-2024,13/01/2024,Newcastle,Man City,AC,13.0,-1.5,10.5
+2023-2024,14/01/2024,Man United,Tottenham,AC,13.0,-1.5,10.5
+2023-2024,30/01/2024,Nott'm Forest,Arsenal,AC,11.0,-1.5,10.5
+2023-2024,03/02/2024,Burnley,Fulham,AC,13.0,-1.5,10.5
+2023-2024,05/02/2024,Brentford,Man City,AC,13.0,-1.5,10.5
+2023-2024,10/02/2024,Fulham,Bournemouth,AC,14.0,-1.5,10.5
+2023-2024,02/03/2024,Nott'm Forest,Liverpool,AC,12.0,-1.5,10.5
+2023-2024,17/03/2024,West Ham,Aston Villa,AC,11.0,-1.5,10.5
+2023-2024,30/03/2024,Sheffield United,Fulham,AC,15.0,-1.5,10.5
+2023-2024,07/04/2024,Man United,Liverpool,AC,11.0,-1.5,10.5
+2023-2024,24/04/2024,Wolves,Bournemouth,AC,12.0,-1.5,10.5
+2023-2024,24/04/2024,Everton,Liverpool,AC,13.0,-1.5,10.5
+2023-2024,04/05/2024,Burnley,Newcastle,AC,11.0,-1.5,10.5
+2023-2024,23/09/2023,Man City,Nott'm Forest,AY,7.0,-2.0,6.0
+2024-2025,24/08/2024,Man City,Ipswich,FTHG,4.0,-0.5,3.5
+2024-2025,24/08/2024,Tottenham,Everton,FTHG,4.0,-0.5,3.5
+2024-2025,28/09/2024,Arsenal,Leicester,FTHG,4.0,-0.5,3.5
+2024-2025,28/09/2024,Chelsea,Brighton,FTHG,4.0,-0.5,3.5
+2024-2025,05/10/2024,Brentford,Wolves,FTHG,5.0,-0.5,3.5
+2024-2025,05/10/2024,West Ham,Ipswich,FTHG,4.0,-0.5,3.5
+2024-2025,19/10/2024,Tottenham,West Ham,FTHG,4.0,-0.5,3.5
+2024-2025,26/10/2024,Brentford,Ipswich,FTHG,4.0,-0.5,3.5
+2024-2025,03/11/2024,Tottenham,Aston Villa,FTHG,4.0,-0.5,3.5
+2024-2025,30/11/2024,Brentford,Leicester,FTHG,4.0,-0.5,3.5
+2024-2025,01/12/2024,Man United,Everton,FTHG,4.0,-0.5,3.5
+2024-2025,04/12/2024,Everton,Wolves,FTHG,4.0,-0.5,3.5
+2024-2025,07/12/2024,Brentford,Newcastle,FTHG,4.0,-0.5,3.5
+2024-2025,14/12/2024,Newcastle,Leicester,FTHG,4.0,-0.5,3.5
+2024-2025,04/01/2025,Man City,West Ham,FTHG,4.0,-0.5,3.5
+2024-2025,25/01/2025,Bournemouth,Nott'm Forest,FTHG,5.0,-0.5,3.5
+2024-2025,25/01/2025,Liverpool,Ipswich,FTHG,4.0,-0.5,3.5
+2024-2025,01/02/2025,Nott'm Forest,Brighton,FTHG,7.0,-0.5,3.5
+2024-2025,01/02/2025,Everton,Leicester,FTHG,4.0,-0.5,3.5
+2024-2025,02/02/2025,Arsenal,Man City,FTHG,5.0,-0.5,3.5
+2024-2025,15/02/2025,Man City,Newcastle,FTHG,4.0,-0.5,3.5
+2024-2025,23/02/2025,Newcastle,Nott'm Forest,FTHG,4.0,-0.5,3.5
+2024-2025,25/02/2025,Crystal Palace,Aston Villa,FTHG,4.0,-0.5,3.5
+2024-2025,25/02/2025,Chelsea,Southampton,FTHG,4.0,-0.5,3.5
+2024-2025,12/04/2025,Man City,Crystal Palace,FTHG,5.0,-0.5,3.5
+2024-2025,13/04/2025,Wolves,Tottenham,FTHG,4.0,-0.5,3.5
+2024-2025,13/04/2025,Newcastle,Man United,FTHG,4.0,-0.5,3.5
+2024-2025,16/04/2025,Newcastle,Crystal Palace,FTHG,5.0,-0.5,3.5
+2024-2025,19/04/2025,Brentford,Brighton,FTHG,4.0,-0.5,3.5
+2024-2025,19/04/2025,Aston Villa,Newcastle,FTHG,4.0,-0.5,3.5
+2024-2025,27/04/2025,Liverpool,Tottenham,FTHG,5.0,-0.5,3.5
+2024-2025,04/05/2025,Brentford,Man United,FTHG,4.0,-0.5,3.5
+2024-2025,20/05/2025,Crystal Palace,Wolves,FTHG,4.0,-0.5,3.5
+2024-2025,25/08/2024,Wolves,Chelsea,FTAG,6.0,-0.5,3.5
+2024-2025,23/11/2024,Fulham,Wolves,FTAG,4.0,-0.5,3.5
+2024-2025,23/11/2024,Man City,Tottenham,FTAG,4.0,-0.5,3.5
+2024-2025,30/11/2024,Wolves,Bournemouth,FTAG,4.0,-0.5,3.5
+2024-2025,30/11/2024,West Ham,Arsenal,FTAG,5.0,-0.5,3.5
+2024-2025,04/12/2024,Southampton,Chelsea,FTAG,5.0,-0.5,3.5
+2024-2025,08/12/2024,Tottenham,Chelsea,FTAG,4.0,-0.5,3.5
+2024-2025,15/12/2024,Southampton,Tottenham,FTAG,5.0,-0.5,3.5
+2024-2025,21/12/2024,Ipswich,Newcastle,FTAG,4.0,-0.5,3.5
+2024-2025,21/12/2024,Crystal Palace,Arsenal,FTAG,5.0,-0.5,3.5
+2024-2025,22/12/2024,Tottenham,Liverpool,FTAG,6.0,-0.5,3.5
+2024-2025,29/12/2024,West Ham,Liverpool,FTAG,5.0,-0.5,3.5
+2024-2025,04/01/2025,Southampton,Brentford,FTAG,5.0,-0.5,3.5
+2024-2025,18/01/2025,Newcastle,Bournemouth,FTAG,4.0,-0.5,3.5
+2024-2025,19/01/2025,Ipswich,Man City,FTAG,6.0,-0.5,3.5
+2024-2025,21/02/2025,Leicester,Brentford,FTAG,4.0,-0.5,3.5
+2024-2025,22/02/2025,Ipswich,Tottenham,FTAG,4.0,-0.5,3.5
+2024-2025,22/02/2025,Southampton,Brighton,FTAG,4.0,-0.5,3.5
+2024-2025,15/03/2025,Ipswich,Nott'm Forest,FTAG,4.0,-0.5,3.5
+2024-2025,20/04/2025,Ipswich,Arsenal,FTAG,4.0,-0.5,3.5
+2024-2025,25/05/2025,Tottenham,Brighton,FTAG,4.0,-0.5,3.5
+2024-2025,25/08/2024,Wolves,Chelsea,TotalGoals,8.0,-1.0,7.0
+2024-2025,05/10/2024,Brentford,Wolves,TotalGoals,8.0,-1.0,7.0
+2024-2025,22/12/2024,Tottenham,Liverpool,TotalGoals,9.0,-1.0,7.0
+2024-2025,22/09/2024,Man City,Arsenal,HS,33.0,-0.5,27.5
+2024-2025,28/09/2024,Arsenal,Leicester,HS,36.0,-0.5,27.5
+2024-2025,05/10/2024,Arsenal,Southampton,HS,29.0,-0.5,27.5
+2024-2025,16/12/2024,Bournemouth,West Ham,HS,29.0,-0.5,27.5
+2024-2025,08/03/2025,Liverpool,Southampton,HS,28.0,-0.5,27.5
+2024-2025,13/04/2025,Chelsea,Ipswich,HS,34.0,-0.5,27.5
+2024-2025,24/11/2024,Southampton,Liverpool,AS,27.0,0.0,24.0
+2024-2025,03/12/2024,Leicester,West Ham,AS,31.0,0.0,24.0
+2024-2025,04/12/2024,Southampton,Chelsea,AS,26.0,0.0,24.0
+2024-2025,18/01/2025,Brentford,Liverpool,AS,37.0,0.0,24.0
+2024-2025,12/04/2025,Southampton,Aston Villa,AS,25.0,0.0,24.0
+2024-2025,20/04/2025,Leicester,Liverpool,AS,28.0,0.0,24.0
+2024-2025,26/04/2025,Southampton,Fulham,AS,26.0,0.0,24.0
+2024-2025,27/04/2025,Bournemouth,Man United,AS,25.0,0.0,24.0
+2024-2025,10/05/2025,Southampton,Man City,AS,26.0,0.0,24.0
+2024-2025,21/09/2024,Fulham,Newcastle,HST,11.0,-1.5,10.5
+2024-2025,21/09/2024,Liverpool,Bournemouth,HST,13.0,-1.5,10.5
+2024-2025,22/09/2024,Man City,Arsenal,HST,11.0,-1.5,10.5
+2024-2025,28/09/2024,Arsenal,Leicester,HST,16.0,-1.5,10.5
+2024-2025,05/10/2024,Brentford,Wolves,HST,12.0,-1.5,10.5
+2024-2025,05/10/2024,West Ham,Ipswich,HST,13.0,-1.5,10.5
+2024-2025,19/10/2024,Man United,Brentford,HST,11.0,-1.5,10.5
+2024-2025,04/11/2024,Fulham,Brentford,HST,12.0,-1.5,10.5
+2024-2025,14/12/2024,Newcastle,Leicester,HST,11.0,-1.5,10.5
+2024-2025,19/05/2025,Brighton,Liverpool,HST,12.0,-1.5,10.5
+2024-2025,24/11/2024,Southampton,Liverpool,AST,11.0,-1.5,10.5
+2024-2025,04/12/2024,Southampton,Chelsea,AST,13.0,-1.5,10.5
+2024-2025,22/12/2024,Tottenham,Liverpool,AST,12.0,-1.5,10.5
+2024-2025,29/12/2024,West Ham,Liverpool,AST,13.0,-1.5,10.5
+2024-2025,04/01/2025,Southampton,Brentford,AST,11.0,-1.5,10.5
+2024-2025,22/02/2025,Southampton,Brighton,AST,12.0,-1.5,10.5
+2024-2025,01/12/2024,Chelsea,Aston Villa,HF,21.0,0.5,20.5
+2024-2025,31/08/2024,Everton,Bournemouth,AF,1.0,1.5,21.5
+2024-2025,23/11/2024,Arsenal,Nott'm Forest,AF,1.0,1.5,21.5
+2024-2025,28/09/2024,Arsenal,Leicester,HC,17.0,-3.0,13.0
+2024-2025,07/12/2024,Aston Villa,Southampton,HC,14.0,-3.0,13.0
+2024-2025,26/12/2024,Liverpool,Leicester,HC,14.0,-3.0,13.0
+2024-2025,15/02/2025,Aston Villa,Ipswich,HC,16.0,-3.0,13.0
+2024-2025,13/04/2025,Chelsea,Ipswich,HC,15.0,-3.0,13.0
+2024-2025,20/10/2024,Wolves,Man City,AC,18.0,-3.0,13.0
+2024-2025,18/01/2025,Brentford,Liverpool,AC,15.0,-3.0,13.0
+2024-2025,12/04/2025,Southampton,Aston Villa,AC,14.0,-3.0,13.0
+2024-2025,10/05/2025,Southampton,Man City,AC,15.0,-3.0,13.0
+2024-2025,26/10/2024,Aston Villa,Bournemouth,HY,7.0,-2.0,6.0
+2024-2025,14/09/2024,Bournemouth,Chelsea,AY,8.0,-2.0,6.0
+2024-2025,05/05/2025,Crystal Palace,Nott'm Forest,AY,8.0,-2.0,6.0
+2025-2026,15/08/2025,Liverpool,Bournemouth,FTHG,4.0,-0.5,3.5
+2025-2026,23/08/2025,Arsenal,Leeds,FTHG,5.0,-0.5,3.5
+2025-2026,27/09/2025,Man City,Burnley,FTHG,5.0,-0.5,3.5
+2025-2026,25/10/2025,Man United,Brighton,FTHG,4.0,-0.5,3.5
+2025-2026,09/11/2025,Aston Villa,Bournemouth,FTHG,4.0,-0.5,3.5
+2025-2026,23/11/2025,Arsenal,Tottenham,FTHG,4.0,-0.5,3.5
+2025-2026,02/12/2025,Fulham,Man City,FTHG,4.0,-0.5,3.5
+2025-2026,15/12/2025,Man United,Bournemouth,FTHG,4.0,-0.5,3.5
+2025-2026,20/12/2025,Leeds,Crystal Palace,FTHG,4.0,-0.5,3.5
+2025-2026,27/12/2025,Brentford,Bournemouth,FTHG,4.0,-0.5,3.5
+2025-2026,30/12/2025,Arsenal,Aston Villa,FTHG,4.0,-0.5,3.5
+2025-2026,07/01/2026,Newcastle,Leeds,FTHG,4.0,-0.5,3.5
+2025-2026,31/01/2026,Liverpool,Newcastle,FTHG,4.0,-0.5,3.5
+2025-2026,28/02/2026,Liverpool,West Ham,FTHG,5.0,-0.5,3.5
+2025-2026,10/04/2026,West Ham,Wolves,FTHG,4.0,-0.5,3.5
+2025-2026,19/04/2026,Aston Villa,Sunderland,FTHG,4.0,-0.5,3.5
+2025-2026,19/04/2026,Nott'm Forest,Burnley,FTHG,4.0,-0.5,3.5
+2025-2026,15/05/2026,Aston Villa,Liverpool,FTHG,4.0,-0.5,3.5
+2025-2026,02/12/2025,Fulham,Man City,TotalGoals,9.0,-1.0,7.0
+2025-2026,15/12/2025,Man United,Bournemouth,TotalGoals,8.0,-1.0,7.0
+2025-2026,16/08/2025,Aston Villa,Newcastle,HS,3.0,3.12,24.12
+2025-2026,30/08/2025,Man United,Burnley,HS,26.0,3.12,24.12
+2025-2026,14/09/2025,Burnley,Liverpool,HS,3.0,3.12,24.12
+2025-2026,01/11/2025,Burnley,Arsenal,HS,3.0,3.12,24.12
+2025-2026,01/11/2025,Tottenham,Chelsea,HS,3.0,3.12,24.12
+2025-2026,22/11/2025,Bournemouth,West Ham,HS,28.0,3.12,24.12
+2025-2026,24/11/2025,Man United,Everton,HS,25.0,3.12,24.12
+2025-2026,15/12/2025,Man United,Bournemouth,HS,25.0,3.12,24.12
+2025-2026,17/01/2026,Liverpool,Burnley,HS,32.0,3.12,24.12
+2025-2026,31/01/2026,Leeds,Arsenal,HS,3.0,3.12,24.12
+2025-2026,01/02/2026,Aston Villa,Brentford,HS,27.0,3.12,24.12
+2025-2026,11/02/2026,Nott'm Forest,Wolves,HS,35.0,3.12,24.12
+2025-2026,14/03/2026,Arsenal,Everton,HS,25.0,3.12,24.12
+2025-2026,14/03/2026,West Ham,Man City,HS,1.0,3.12,24.12
+2025-2026,09/05/2026,Man City,Brentford,HS,25.0,3.12,24.12
+2025-2026,17/05/2026,Man United,Nott'm Forest,HS,29.0,3.12,24.12
+2025-2026,14/09/2025,Burnley,Liverpool,AS,27.0,-1.0,23.0
+2025-2026,08/12/2025,Wolves,Man United,AS,27.0,-1.0,23.0
+2025-2026,07/01/2026,Burnley,Man United,AS,30.0,-1.0,23.0
+2025-2026,14/03/2026,West Ham,Man City,AS,24.0,-1.0,23.0
+2025-2026,22/04/2026,Burnley,Man City,AS,28.0,-1.0,23.0
+2025-2026,17/01/2026,Liverpool,Burnley,HST,11.0,-1.5,10.5
+2025-2026,01/03/2026,Man United,Crystal Palace,HST,11.0,-1.5,10.5
+2025-2026,03/12/2025,Brighton,Aston Villa,AST,10.0,-2.5,9.5
+2025-2026,08/12/2025,Wolves,Man United,AST,10.0,-2.5,9.5
+2025-2026,27/12/2025,Brentford,Bournemouth,AST,10.0,-2.5,9.5
+2025-2026,07/01/2026,Burnley,Man United,AST,10.0,-2.5,9.5
+2025-2026,24/01/2026,Burnley,Tottenham,AST,11.0,-2.5,9.5
+2025-2026,09/11/2025,Aston Villa,Bournemouth,AF,20.0,3.0,19.0
+2025-2026,30/11/2025,Aston Villa,Wolves,AF,21.0,3.0,19.0
+2025-2026,03/01/2026,Aston Villa,Nott'm Forest,AF,20.0,3.0,19.0
+2025-2026,09/05/2026,Fulham,Bournemouth,AF,21.0,3.0,19.0
+2025-2026,11/05/2026,Tottenham,Leeds,HC,14.0,-3.0,13.0
+2025-2026,24/05/2026,Liverpool,Brentford,HC,14.0,-3.0,13.0
+2025-2026,13/09/2025,West Ham,Tottenham,AC,13.0,-1.5,10.5
+2025-2026,14/09/2025,Burnley,Liverpool,AC,13.0,-1.5,10.5
+2025-2026,28/09/2025,Newcastle,Arsenal,AC,12.0,-1.5,10.5
+2025-2026,26/12/2025,Man United,Newcastle,AC,11.0,-1.5,10.5
+2025-2026,27/12/2025,Brentford,Bournemouth,AC,15.0,-1.5,10.5
+2025-2026,07/01/2026,Fulham,Chelsea,AC,11.0,-1.5,10.5
+2025-2026,24/01/2026,Bournemouth,Liverpool,AC,11.0,-1.5,10.5
+2025-2026,31/01/2026,Leeds,Arsenal,AC,12.0,-1.5,10.5
+2025-2026,31/01/2026,Liverpool,Newcastle,AC,11.0,-1.5,10.5
+2025-2026,10/02/2026,Tottenham,Newcastle,AC,12.0,-1.5,10.5
+2025-2026,11/02/2026,Sunderland,Liverpool,AC,11.0,-1.5,10.5
+2025-2026,03/03/2026,Wolves,Liverpool,AC,11.0,-1.5,10.5
+2025-2026,14/03/2026,West Ham,Man City,AC,15.0,-1.5,10.5
+2025-2026,12/04/2026,Chelsea,Man City,AC,12.0,-1.5,10.5
+2025-2026,22/04/2026,Burnley,Man City,AC,11.0,-1.5,10.5
+2025-2026,24/08/2025,Everton,Brighton,HY,4.0,-0.5,3.5
+2025-2026,13/09/2025,Bournemouth,Brighton,HY,4.0,-0.5,3.5
+2025-2026,20/09/2025,Fulham,Brentford,HY,4.0,-0.5,3.5
+2025-2026,27/09/2025,Nott'm Forest,Sunderland,HY,4.0,-0.5,3.5
+2025-2026,01/11/2025,Tottenham,Chelsea,HY,4.0,-0.5,3.5
+2025-2026,08/11/2025,Tottenham,Man United,HY,5.0,-0.5,3.5
+2025-2026,22/11/2025,Brighton,Brentford,HY,4.0,-0.5,3.5
+2025-2026,23/11/2025,Leeds,Aston Villa,HY,5.0,-0.5,3.5
+2025-2026,29/11/2025,Man City,Leeds,HY,4.0,-0.5,3.5
+2025-2026,29/11/2025,Sunderland,Bournemouth,HY,5.0,-0.5,3.5
+2025-2026,06/12/2025,Everton,Nott'm Forest,HY,4.0,-0.5,3.5
+2025-2026,14/12/2025,Sunderland,Newcastle,HY,5.0,-0.5,3.5
+2025-2026,22/12/2025,Fulham,Nott'm Forest,HY,5.0,-0.5,3.5
+2025-2026,27/12/2025,Chelsea,Aston Villa,HY,5.0,-0.5,3.5
+2025-2026,17/01/2026,Tottenham,West Ham,HY,5.0,-0.5,3.5
+2025-2026,10/02/2026,Chelsea,Leeds,HY,4.0,-0.5,3.5
+2025-2026,22/02/2026,Crystal Palace,Wolves,HY,5.0,-0.5,3.5
+2025-2026,28/02/2026,Bournemouth,Sunderland,HY,4.0,-0.5,3.5
+2025-2026,04/03/2026,Brighton,Arsenal,HY,4.0,-0.5,3.5
+2025-2026,21/03/2026,Brighton,Liverpool,HY,5.0,-0.5,3.5
+2025-2026,01/05/2026,Leeds,Burnley,HY,4.0,-0.5,3.5
+2025-2026,04/05/2026,Everton,Man City,HY,4.0,-0.5,3.5
+2025-2026,09/05/2026,Fulham,Bournemouth,HY,4.0,-0.5,3.5
+2025-2026,09/05/2026,Man City,Brentford,HY,4.0,-0.5,3.5
+2025-2026,19/05/2026,Bournemouth,Man City,HY,4.0,-0.5,3.5
+2025-2026,19/05/2026,Chelsea,Tottenham,HY,4.0,-0.5,3.5
+2025-2026,24/05/2026,Tottenham,Everton,HY,5.0,-0.5,3.5
+2026-2027,20/09/2026,Man City,Sunderland,TotalGoals,8.0,-1.62,7.38
+2026-2027,08/11/2026,Man United,Aston Villa,TotalGoals,8.0,-1.62,7.38
+2026-2027,30/08/2026,Man United,Ipswich,HS,33.0,2.0,26.0
+2026-2027,18/10/2026,Bournemouth,Sunderland,HS,29.0,2.0,26.0
+2026-2027,31/10/2026,Tottenham,Crystal Palace,HS,34.0,2.0,26.0
+2026-2027,23/08/2026,Newcastle,Liverpool,AS,27.0,2.5,22.5
+2026-2027,20/09/2026,Fulham,Man United,AS,29.0,2.5,22.5
+2026-2027,11/10/2026,Crystal Palace,Nott'm Forest,AS,24.0,2.5,22.5
+2026-2027,31/10/2026,Tottenham,Crystal Palace,AS,2.0,2.5,22.5
+2026-2027,30/08/2026,Man United,Ipswich,HST,11.0,-1.5,10.5
+2026-2027,28/08/2026,Crystal Palace,Man City,AST,9.0,-0.62,8.38
+2026-2027,20/09/2026,Man City,Sunderland,AST,9.0,-0.62,8.38
+2026-2027,05/09/2026,Nott'm Forest,Tottenham,HF,22.0,0.12,21.12
+2026-2027,10/10/2026,Aston Villa,Brentford,AF,24.0,3.0,21.0
+2026-2027,24/10/2026,Arsenal,Everton,HC,12.0,-1.88,11.12
+2026-2027,31/10/2026,Tottenham,Crystal Palace,HC,19.0,-1.88,11.12
+2026-2027,18/09/2026,Brentford,Chelsea,AC,12.0,-1.5,10.5
+2026-2027,20/09/2026,Fulham,Man United,AC,13.0,-1.5,10.5
