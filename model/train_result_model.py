@@ -1,10 +1,4 @@
-"""Train the model that predicts the RESULT of a match: H (home win), D (draw) or A (away win).
 
-Step 1  compare candidate models on the validation seasons (training seasons only are used to fit)
-Step 2  refit the chosen model on training + validation seasons and score it on the test seasons
-Step 3  refit the chosen model on ALL seasons and save it for predict_match.py
-Everything is saved in the data folder.
-"""
 import json
 from datetime import datetime
 

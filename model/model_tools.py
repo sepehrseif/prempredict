@@ -58,9 +58,14 @@ def simple_params(model):
 
 
 def probabilities(model, X):
-    """Table with the columns H, D, A (each row sums to 1)."""
-    proba = pd.DataFrame(model.predict_proba(X), columns=model.classes_, index=X.index)
-    return proba[ORDER]
+    """Return probabilities in a consistent H, D, A order."""
+    proba = pd.DataFrame(
+        model.predict_proba(X),
+        columns=model.classes_,
+        index=X.index
+    )
+
+    return proba.reindex(columns=ORDER, fill_value=0.0)
 
 
 def _onehot(y_true):
@@ -84,12 +89,27 @@ def ranked_probability_score(y_true, proba):
 
 
 def calibration_table(y_true, proba, outcome):
-    """When the model says 40%, how often does it really happen?"""
+    """Compare predicted and actual frequencies in probability groups."""
+
+    bins = [0, 0.2, 0.3, 0.4, 0.5, 0.6, 1.0]
+
     table = pd.DataFrame({
         "predicted": proba[outcome],
         "actual": (y_true == outcome).astype(float),
-        "bucket": pd.cut(proba[outcome], bins=[0, 0.2, 0.3, 0.4, 0.5, 0.6, 1.0]),
-    }).groupby("bucket", observed=True).agg(
-        matches=("actual", "size"), predicted=("predicted", "mean"), actual=("actual", "mean")
+    })
+
+    table["bucket"] = pd.cut(
+        table["predicted"],
+        bins=bins,
+        include_lowest=True
     )
-    return table.round(3)
+
+    result = table.groupby(
+        "bucket", observed=False
+    ).agg(
+        matches=("actual", "size"),
+        predicted=("predicted", "mean"),
+        actual=("actual", "mean")
+    )
+
+    return result.round(3)

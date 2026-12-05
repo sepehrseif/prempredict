@@ -1,0 +1,50 @@
+RESULT MODEL (H / D / A)
+Created: 2026-12-05 16:03
+Data file: C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\matches_with_ratings_all_seasons.csv
+Training:    4940 matches, seasons 2006-2007 to 2018-2019
+Validation:  1520 matches, seasons 2019-2020 to 2022-2023
+Test:        1240 matches, seasons 2023-2024 to 2026-2027
+
+STEP 1 - VALIDATION (fitted on the training seasons)
+Model                                          Accuracy  Macro F1
+Baseline (most common result)                     0.436     0.202
+GradientBoosting depth=2 lr=0.1 iter=100          0.491     0.469
+GradientBoosting depth=2 lr=0.03 iter=200         0.491     0.468
+GradientBoosting depth=2 lr=0.03 iter=100         0.486     0.466
+GradientBoosting depth=3 lr=0.03 iter=100         0.484     0.462
+LogisticRegression C=0.01                         0.519     0.462
+GradientBoosting depth=2 lr=0.1 iter=200          0.486     0.461
+GradientBoosting depth=3 lr=0.03 iter=200         0.483     0.459
+LogisticRegression C=10.0                         0.514     0.458
+LogisticRegression C=1.0                          0.513     0.457
+LogisticRegression C=0.1                          0.514     0.457
+GradientBoosting depth=3 lr=0.1 iter=100          0.480     0.456
+GradientBoosting depth=3 lr=0.1 iter=200          0.476     0.446
+
+Chosen model (best macro F1 on validation): GradientBoosting depth=2 lr=0.1 iter=100
+
+STEP 2 - TEST (fitted on training + validation seasons, test seasons never used before)
+Baseline                       accuracy 0.431   macro F1 0.201
+GradientBoosting depth=2 lr=0.1 iter=100 accuracy 0.461   macro F1 0.440
+
+Precision / recall per result:
+              precision    recall  f1-score   support
+
+           H      0.614     0.506     0.554       534
+           D      0.246     0.271     0.258       306
+           A      0.474     0.547     0.508       400
+
+    accuracy                          0.461      1240
+   macro avg      0.444     0.441     0.440      1240
+weighted avg      0.478     0.461     0.466      1240
+
+Confusion matrix (rows = real result, columns = predicted):
+     H    D    A
+H  270  145  119
+D   99   83  124
+A   71  110  219
+
+STEP 3 - FINAL MODEL
+Refitted on all 7700 matches (2006-2007 to 2026-2027) and saved to:
+  C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\result_model.joblib
+  C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\result_model_params.json

@@ -1,0 +1,147 @@
+{
+  "task": "probabilities (home win / draw / away win)",
+  "created": "2026-12-05 16:03",
+  "model_name": "LogisticRegression C=0.01",
+  "hyperparameters": {
+    "memory": null,
+    "transform_input": null,
+    "verbose": false,
+    "imputer__add_indicator": false,
+    "imputer__copy": true,
+    "imputer__fill_value": null,
+    "imputer__keep_empty_features": false,
+    "imputer__missing_values": NaN,
+    "imputer__strategy": "median",
+    "scaler__copy": true,
+    "scaler__with_mean": true,
+    "scaler__with_std": true,
+    "classifier__C": 0.01,
+    "classifier__class_weight": null,
+    "classifier__dual": false,
+    "classifier__fit_intercept": true,
+    "classifier__intercept_scaling": 1,
+    "classifier__l1_ratio": 0.0,
+    "classifier__max_iter": 2000,
+    "classifier__n_jobs": null,
+    "classifier__penalty": "deprecated",
+    "classifier__random_state": null,
+    "classifier__solver": "lbfgs",
+    "classifier__tol": 0.0001,
+    "classifier__verbose": 0,
+    "classifier__warm_start": false
+  },
+  "feature_columns": [
+    "Home_Overall",
+    "Away_Overall",
+    "Diff_Overall",
+    "Home_Attack",
+    "Away_Attack",
+    "Diff_Attack",
+    "Home_Midfield",
+    "Away_Midfield",
+    "Diff_Midfield",
+    "Home_Defence",
+    "Away_Defence",
+    "Diff_Defence",
+    "Home_Elo",
+    "Away_Elo",
+    "Diff_Elo",
+    "Home_Form_Points",
+    "Away_Form_Points",
+    "Diff_Form_Points",
+    "Home_Form_GF",
+    "Away_Form_GF",
+    "Diff_Form_GF",
+    "Home_Form_GA",
+    "Away_Form_GA",
+    "Diff_Form_GA",
+    "Home_Form_SOT",
+    "Away_Form_SOT",
+    "Diff_Form_SOT"
+  ],
+  "seasons": {
+    "training": "2006-2007 to 2018-2019",
+    "validation": "2019-2020 to 2022-2023",
+    "test": "2023-2024 to 2026-2027",
+    "final_model_trained_on": "2006-2007 to 2026-2027"
+  },
+  "train_end_season": "2018-2019",
+  "valid_end_season": "2022-2023",
+  "validation_scores_all_models": {
+    "LogisticRegression C=0.01": {
+      "log_loss": 0.9819453570833189,
+      "brier": 0.5821596518086005,
+      "rps": 0.20355001295158598
+    },
+    "LogisticRegression C=0.1": {
+      "log_loss": 0.9824242022134904,
+      "brier": 0.5822860040772618,
+      "rps": 0.20360992840767803
+    },
+    "LogisticRegression C=1.0": {
+      "log_loss": 0.9826818997415988,
+      "brier": 0.5824427262236335,
+      "rps": 0.20368702638926817
+    },
+    "LogisticRegression C=10.0": {
+      "log_loss": 0.9827266158957813,
+      "brier": 0.5824818257071833,
+      "rps": 0.20370721174022965
+    },
+    "GradientBoosting depth=2 lr=0.03 iter=100": {
+      "log_loss": 0.9857508561512986,
+      "brier": 0.5834088161200265,
+      "rps": 0.20377190748188054
+    },
+    "GradientBoosting depth=2 lr=0.03 iter=200": {
+      "log_loss": 0.9906945757679441,
+      "brier": 0.5853361537537121,
+      "rps": 0.2041480912172111
+    },
+    "GradientBoosting depth=2 lr=0.1 iter=100": {
+      "log_loss": 0.9992654865705947,
+      "brier": 0.5889020102362224,
+      "rps": 0.20529501443901352
+    },
+    "GradientBoosting depth=2 lr=0.1 iter=200": {
+      "log_loss": 1.019931288366219,
+      "brier": 0.598825663738867,
+      "rps": 0.20885273963103512
+    },
+    "GradientBoosting depth=3 lr=0.03 iter=100": {
+      "log_loss": 0.9876881081441644,
+      "brier": 0.5838107964051211,
+      "rps": 0.2035351569642952
+    },
+    "GradientBoosting depth=3 lr=0.03 iter=200": {
+      "log_loss": 0.9964159194225042,
+      "brier": 0.5873781982211976,
+      "rps": 0.20463585892724004
+    },
+    "GradientBoosting depth=3 lr=0.1 iter=100": {
+      "log_loss": 1.016069867180543,
+      "brier": 0.5967060786634613,
+      "rps": 0.20769292243782675
+    },
+    "GradientBoosting depth=3 lr=0.1 iter=200": {
+      "log_loss": 1.0435824832552871,
+      "brier": 0.6080335070182604,
+      "rps": 0.21140936826998866
+    }
+  },
+  "baseline_validation": {
+    "log_loss": 1.0715311461379635,
+    "brier": 0.6487937640348144,
+    "rps": 0.235581092543723
+  },
+  "test_scores": {
+    "log_loss": 0.9807011735594253,
+    "brier": 0.5853625530733205,
+    "rps": 0.2002799033540204
+  },
+  "baseline_test": {
+    "log_loss": 1.0748718278883667,
+    "brier": 0.6509039054183121,
+    "rps": 0.23251260165190824
+  }
+}

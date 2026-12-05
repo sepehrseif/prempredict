@@ -61,12 +61,41 @@ REQUIRED_COLUMNS = (
 
 
 def _parse_dates(column):
-    for date_format in ("%d/%m/%Y", "%Y-%m-%d", "%d/%m/%y"):
-        try:
-            return pd.to_datetime(column, format=date_format)
-        except ValueError:
-            continue
-    raise ValueError("The Date column must look like 19/08/2006 or 2006-08-19")
+    """Parse dates even when the CSV contains multiple date formats."""
+    values = column.astype("string").str.strip()
+
+    parsed = pd.Series(
+        pd.NaT,
+        index=column.index,
+        dtype="datetime64[ns]"
+    )
+
+    date_formats = [
+        (r"\d{2}/\d{2}/\d{2}", "%d/%m/%y"),
+        (r"\d{2}/\d{2}/\d{4}", "%d/%m/%Y"),
+        (r"\d{4}-\d{2}-\d{2}", "%Y-%m-%d"),
+    ]
+
+    for pattern, date_format in date_formats:
+        mask = values.str.fullmatch(pattern, na=False) & parsed.isna()
+
+        parsed.loc[mask] = pd.to_datetime(
+            values.loc[mask],
+            format=date_format,
+            errors="coerce"
+        )
+
+    # Check for invalid or unsupported dates
+    invalid = parsed.isna()
+
+    if invalid.any():
+        examples = values[invalid].drop_duplicates().head(10).tolist()
+        raise ValueError(
+            f"Could not parse {invalid.sum()} dates. "
+            f"Examples: {examples}"
+        )
+
+    return parsed
 
 
 def _expected_home(elo_home, elo_away):

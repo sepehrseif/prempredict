@@ -1,0 +1,66 @@
+PROBABILITY MODEL (home win / draw / away win)
+Created: 2026-12-05 16:03
+Data file: C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\matches_with_ratings_all_seasons.csv
+Training:    4940 matches, seasons 2006-2007 to 2018-2019
+Validation:  1520 matches, seasons 2019-2020 to 2022-2023
+Test:        1240 matches, seasons 2023-2024 to 2026-2027
+
+STEP 1 - VALIDATION (fitted on the training seasons)
+Model                                          Log loss    Brier      RPS
+Baseline (training frequencies)                  1.0715   0.6488   0.2356
+LogisticRegression C=0.01                        0.9819   0.5822   0.2036
+LogisticRegression C=0.1                         0.9824   0.5823   0.2036
+LogisticRegression C=1.0                         0.9827   0.5824   0.2037
+LogisticRegression C=10.0                        0.9827   0.5825   0.2037
+GradientBoosting depth=2 lr=0.03 iter=100        0.9858   0.5834   0.2038
+GradientBoosting depth=3 lr=0.03 iter=100        0.9877   0.5838   0.2035
+GradientBoosting depth=2 lr=0.03 iter=200        0.9907   0.5853   0.2041
+GradientBoosting depth=3 lr=0.03 iter=200        0.9964   0.5874   0.2046
+GradientBoosting depth=2 lr=0.1 iter=100         0.9993   0.5889   0.2053
+GradientBoosting depth=3 lr=0.1 iter=100         1.0161   0.5967   0.2077
+GradientBoosting depth=2 lr=0.1 iter=200         1.0199   0.5988   0.2089
+GradientBoosting depth=3 lr=0.1 iter=200         1.0436   0.6080   0.2114
+
+Chosen model (lowest log loss on validation): LogisticRegression C=0.01
+
+STEP 2 - TEST (fitted on training + validation seasons, test seasons never used before)
+Model                                          Log loss    Brier      RPS
+Baseline (training frequencies)                  1.0749   0.6509   0.2325
+LogisticRegression C=0.01                        0.9807   0.5854   0.2003
+
+Calibration on the test seasons (when the model says X%, how often does it happen?):
+
+Outcome H
+               matches  predicted  actual
+bucket                                   
+(-0.001, 0.2]      117      0.147   0.128
+(0.2, 0.3]         172      0.251   0.238
+(0.3, 0.4]         229      0.351   0.367
+(0.4, 0.5]         248      0.453   0.411
+(0.5, 0.6]         187      0.547   0.492
+(0.6, 1.0]         287      0.699   0.697
+
+Outcome D
+               matches  predicted  actual
+bucket                                   
+(-0.001, 0.2]      212      0.170   0.170
+(0.2, 0.3]         999      0.249   0.263
+(0.3, 0.4]          29      0.309   0.241
+(0.4, 0.5]           0        NaN     NaN
+(0.5, 0.6]           0        NaN     NaN
+(0.6, 1.0]           0        NaN     NaN
+
+Outcome A
+               matches  predicted  actual
+bucket                                   
+(-0.001, 0.2]      359      0.126   0.125
+(0.2, 0.3]         283      0.250   0.279
+(0.3, 0.4]         228      0.348   0.377
+(0.4, 0.5]         180      0.446   0.383
+(0.5, 0.6]         110      0.552   0.591
+(0.6, 1.0]          80      0.671   0.700
+
+STEP 3 - FINAL MODEL
+Refitted on all 7700 matches (2006-2007 to 2026-2027) and saved to:
+  C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\probability_model.joblib
+  C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\probability_model_params.json
