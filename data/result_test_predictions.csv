@@ -1,12 +1,12 @@
 Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-08-11,2023-2024,Burnley,Manchester City,A,A
 2023-08-12,2023-2024,Arsenal FC,Nottingham Forest,H,H
-2023-08-12,2023-2024,AFC Bournemouth,West Ham United,D,A
+2023-08-12,2023-2024,AFC Bournemouth,West Ham United,D,D
 2023-08-12,2023-2024,Brighton & Hove Albion,Luton Town,H,H
 2023-08-12,2023-2024,Everton FC,Fulham FC,A,D
-2023-08-12,2023-2024,Sheffield United,Crystal Palace,A,D
+2023-08-12,2023-2024,Sheffield United,Crystal Palace,A,A
 2023-08-12,2023-2024,Newcastle United,Aston Villa,H,D
-2023-08-13,2023-2024,Brentford,Tottenham Hotspur,D,A
+2023-08-13,2023-2024,Brentford,Tottenham Hotspur,D,D
 2023-08-13,2023-2024,Chelsea FC,Liverpool FC,D,A
 2023-08-14,2023-2024,Manchester United,Wolverhampton Wanderers,H,H
 2023-08-18,2023-2024,Nottingham Forest,Sheffield United,H,H
@@ -16,7 +16,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-08-19,2023-2024,Tottenham Hotspur,Manchester United,H,D
 2023-08-19,2023-2024,Manchester City,Newcastle United,H,H
 2023-08-20,2023-2024,Aston Villa,Everton FC,H,H
-2023-08-20,2023-2024,West Ham United,Chelsea FC,H,A
+2023-08-20,2023-2024,West Ham United,Chelsea FC,H,D
 2023-08-21,2023-2024,Crystal Palace,Arsenal FC,A,A
 2023-08-25,2023-2024,Chelsea FC,Luton Town,H,H
 2023-08-26,2023-2024,AFC Bournemouth,Tottenham Hotspur,A,A
@@ -29,19 +29,19 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-08-27,2023-2024,Sheffield United,Manchester City,A,A
 2023-08-27,2023-2024,Newcastle United,Liverpool FC,A,D
 2023-09-01,2023-2024,Luton Town,West Ham United,A,A
-2023-09-02,2023-2024,Sheffield United,Everton FC,D,D
+2023-09-02,2023-2024,Sheffield United,Everton FC,D,A
 2023-09-02,2023-2024,Brentford,AFC Bournemouth,D,H
 2023-09-02,2023-2024,Burnley,Tottenham Hotspur,A,A
 2023-09-02,2023-2024,Chelsea FC,Nottingham Forest,A,H
 2023-09-02,2023-2024,Manchester City,Fulham FC,H,H
 2023-09-02,2023-2024,Brighton & Hove Albion,Newcastle United,H,D
-2023-09-03,2023-2024,Crystal Palace,Wolverhampton Wanderers,H,H
+2023-09-03,2023-2024,Crystal Palace,Wolverhampton Wanderers,H,D
 2023-09-03,2023-2024,Liverpool FC,Aston Villa,H,D
 2023-09-03,2023-2024,Arsenal FC,Manchester United,H,D
 2023-09-16,2023-2024,Wolverhampton Wanderers,Liverpool FC,A,A
 2023-09-16,2023-2024,Aston Villa,Crystal Palace,H,H
 2023-09-16,2023-2024,Fulham FC,Luton Town,H,H
-2023-09-16,2023-2024,Manchester United,Brighton & Hove Albion,A,D
+2023-09-16,2023-2024,Manchester United,Brighton & Hove Albion,A,H
 2023-09-16,2023-2024,Tottenham Hotspur,Sheffield United,H,H
 2023-09-16,2023-2024,West Ham United,Manchester City,A,A
 2023-09-16,2023-2024,Newcastle United,Brentford,H,H
@@ -78,9 +78,9 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-10-08,2023-2024,Brighton & Hove Albion,Liverpool FC,D,D
 2023-10-08,2023-2024,West Ham United,Newcastle United,D,A
 2023-10-08,2023-2024,Wolverhampton Wanderers,Aston Villa,D,A
-2023-10-08,2023-2024,Arsenal FC,Manchester City,H,D
+2023-10-08,2023-2024,Arsenal FC,Manchester City,H,A
 2023-10-21,2023-2024,Liverpool FC,Everton FC,H,H
-2023-10-21,2023-2024,AFC Bournemouth,Wolverhampton Wanderers,A,A
+2023-10-21,2023-2024,AFC Bournemouth,Wolverhampton Wanderers,A,D
 2023-10-21,2023-2024,Brentford,Burnley,H,H
 2023-10-21,2023-2024,Manchester City,Brighton & Hove Albion,H,H
 2023-10-21,2023-2024,Newcastle United,Crystal Palace,H,H
@@ -90,7 +90,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-10-22,2023-2024,Aston Villa,West Ham United,H,H
 2023-10-23,2023-2024,Tottenham Hotspur,Fulham FC,H,H
 2023-10-27,2023-2024,Crystal Palace,Tottenham Hotspur,A,A
-2023-10-28,2023-2024,Chelsea FC,Brentford,A,D
+2023-10-28,2023-2024,Chelsea FC,Brentford,A,H
 2023-10-28,2023-2024,Arsenal FC,Sheffield United,H,H
 2023-10-28,2023-2024,AFC Bournemouth,Burnley,H,D
 2023-10-28,2023-2024,Wolverhampton Wanderers,Newcastle United,D,A
@@ -102,28 +102,28 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-11-04,2023-2024,Fulham FC,Manchester United,A,A
 2023-11-04,2023-2024,Brentford,West Ham United,H,D
 2023-11-04,2023-2024,Burnley,Crystal Palace,A,A
-2023-11-04,2023-2024,Everton FC,Brighton & Hove Albion,D,D
+2023-11-04,2023-2024,Everton FC,Brighton & Hove Albion,D,A
 2023-11-04,2023-2024,Manchester City,AFC Bournemouth,H,H
 2023-11-04,2023-2024,Sheffield United,Wolverhampton Wanderers,H,A
-2023-11-04,2023-2024,Newcastle United,Arsenal FC,H,H
+2023-11-04,2023-2024,Newcastle United,Arsenal FC,H,D
 2023-11-05,2023-2024,Nottingham Forest,Aston Villa,H,A
 2023-11-05,2023-2024,Luton Town,Liverpool FC,D,A
 2023-11-06,2023-2024,Tottenham Hotspur,Chelsea FC,A,H
 2023-11-11,2023-2024,Wolverhampton Wanderers,Tottenham Hotspur,H,A
 2023-11-11,2023-2024,Arsenal FC,Burnley,H,H
-2023-11-11,2023-2024,Crystal Palace,Everton FC,A,D
+2023-11-11,2023-2024,Crystal Palace,Everton FC,A,A
 2023-11-11,2023-2024,Manchester United,Luton Town,H,H
 2023-11-11,2023-2024,AFC Bournemouth,Newcastle United,H,A
 2023-11-12,2023-2024,Aston Villa,Fulham FC,H,H
 2023-11-12,2023-2024,Brighton & Hove Albion,Sheffield United,D,H
 2023-11-12,2023-2024,Liverpool FC,Brentford,H,H
-2023-11-12,2023-2024,West Ham United,Nottingham Forest,H,H
+2023-11-12,2023-2024,West Ham United,Nottingham Forest,H,D
 2023-11-12,2023-2024,Chelsea FC,Manchester City,D,A
 2023-11-25,2023-2024,Manchester City,Liverpool FC,D,H
 2023-11-25,2023-2024,Burnley,West Ham United,A,A
 2023-11-25,2023-2024,Luton Town,Crystal Palace,H,D
 2023-11-25,2023-2024,Newcastle United,Chelsea FC,H,D
-2023-11-25,2023-2024,Nottingham Forest,Brighton & Hove Albion,A,D
+2023-11-25,2023-2024,Nottingham Forest,Brighton & Hove Albion,A,A
 2023-11-25,2023-2024,Sheffield United,AFC Bournemouth,A,D
 2023-11-25,2023-2024,Brentford,Arsenal FC,A,A
 2023-11-26,2023-2024,Tottenham Hotspur,Aston Villa,A,D
@@ -147,7 +147,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-12-06,2023-2024,Sheffield United,Liverpool FC,A,A
 2023-12-06,2023-2024,Aston Villa,Manchester City,H,A
 2023-12-06,2023-2024,Manchester United,Chelsea FC,H,H
-2023-12-07,2023-2024,Everton FC,Newcastle United,H,D
+2023-12-07,2023-2024,Everton FC,Newcastle United,H,A
 2023-12-07,2023-2024,Tottenham Hotspur,West Ham United,A,H
 2023-12-09,2023-2024,Crystal Palace,Liverpool FC,A,A
 2023-12-09,2023-2024,Brighton & Hove Albion,Burnley,D,H
@@ -162,7 +162,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-12-15,2023-2024,Nottingham Forest,Tottenham Hotspur,A,A
 2023-12-16,2023-2024,Chelsea FC,Sheffield United,H,H
 2023-12-16,2023-2024,Manchester City,Crystal Palace,D,H
-2023-12-16,2023-2024,Newcastle United,Fulham FC,H,D
+2023-12-16,2023-2024,Newcastle United,Fulham FC,H,H
 2023-12-16,2023-2024,Burnley,Everton FC,A,A
 2023-12-17,2023-2024,Arsenal FC,Brighton & Hove Albion,H,H
 2023-12-17,2023-2024,Brentford,Aston Villa,A,A
@@ -179,7 +179,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2023-12-24,2023-2024,Wolverhampton Wanderers,Chelsea FC,H,A
 2023-12-26,2023-2024,Newcastle United,Nottingham Forest,A,H
 2023-12-26,2023-2024,AFC Bournemouth,Fulham FC,H,D
-2023-12-26,2023-2024,Sheffield United,Luton Town,A,A
+2023-12-26,2023-2024,Sheffield United,Luton Town,A,D
 2023-12-26,2023-2024,Burnley,Liverpool FC,A,A
 2023-12-26,2023-2024,Manchester United,Aston Villa,H,D
 2023-12-27,2023-2024,Brentford,Wolverhampton Wanderers,A,D
@@ -218,7 +218,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-02-01,2023-2024,West Ham United,AFC Bournemouth,D,H
 2024-02-01,2023-2024,Wolverhampton Wanderers,Manchester United,A,A
 2024-02-03,2023-2024,Everton FC,Tottenham Hotspur,D,A
-2024-02-03,2023-2024,Brighton & Hove Albion,Crystal Palace,H,H
+2024-02-03,2023-2024,Brighton & Hove Albion,Crystal Palace,H,D
 2024-02-03,2023-2024,Burnley,Fulham FC,D,A
 2024-02-03,2023-2024,Newcastle United,Luton Town,D,H
 2024-02-03,2023-2024,Sheffield United,Aston Villa,A,A
@@ -230,9 +230,9 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-02-10,2023-2024,Manchester City,Everton FC,H,H
 2024-02-10,2023-2024,Fulham FC,AFC Bournemouth,H,D
 2024-02-10,2023-2024,Liverpool FC,Burnley,H,H
-2024-02-10,2023-2024,Luton Town,Sheffield United,A,D
-2024-02-10,2023-2024,Tottenham Hotspur,Brighton & Hove Albion,H,H
-2024-02-10,2023-2024,Wolverhampton Wanderers,Brentford,A,H
+2024-02-10,2023-2024,Luton Town,Sheffield United,A,H
+2024-02-10,2023-2024,Tottenham Hotspur,Brighton & Hove Albion,H,D
+2024-02-10,2023-2024,Wolverhampton Wanderers,Brentford,A,D
 2024-02-10,2023-2024,Nottingham Forest,Newcastle United,A,A
 2024-02-11,2023-2024,West Ham United,Arsenal FC,A,A
 2024-02-11,2023-2024,Aston Villa,Manchester United,A,D
@@ -246,12 +246,12 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-02-17,2023-2024,Manchester City,Chelsea FC,D,H
 2024-02-18,2023-2024,Sheffield United,Brighton & Hove Albion,A,A
 2024-02-18,2023-2024,Luton Town,Manchester United,A,A
-2024-02-19,2023-2024,Everton FC,Crystal Palace,D,H
+2024-02-19,2023-2024,Everton FC,Crystal Palace,D,D
 2024-02-20,2023-2024,Manchester City,Brentford,H,H
 2024-02-21,2023-2024,Liverpool FC,Luton Town,H,H
 2024-02-24,2023-2024,Aston Villa,Nottingham Forest,H,H
-2024-02-24,2023-2024,Brighton & Hove Albion,Everton FC,D,D
-2024-02-24,2023-2024,Crystal Palace,Burnley,H,D
+2024-02-24,2023-2024,Brighton & Hove Albion,Everton FC,D,H
+2024-02-24,2023-2024,Crystal Palace,Burnley,H,H
 2024-02-24,2023-2024,Manchester United,Fulham FC,A,H
 2024-02-24,2023-2024,AFC Bournemouth,Manchester City,A,A
 2024-02-24,2023-2024,Arsenal FC,Newcastle United,H,H
@@ -297,14 +297,14 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-04-02,2023-2024,AFC Bournemouth,Crystal Palace,H,D
 2024-04-02,2023-2024,Burnley,Wolverhampton Wanderers,D,A
 2024-04-02,2023-2024,West Ham United,Tottenham Hotspur,D,A
-2024-04-03,2023-2024,Arsenal FC,Luton Town,H,D
+2024-04-03,2023-2024,Arsenal FC,Luton Town,H,H
 2024-04-03,2023-2024,Brentford,Brighton & Hove Albion,D,A
 2024-04-03,2023-2024,Manchester City,Aston Villa,H,H
 2024-04-04,2023-2024,Liverpool FC,Sheffield United,H,H
 2024-04-04,2023-2024,Chelsea FC,Manchester United,H,D
 2024-04-06,2023-2024,Crystal Palace,Manchester City,A,A
 2024-04-06,2023-2024,Aston Villa,Brentford,D,H
-2024-04-06,2023-2024,Everton FC,Burnley,H,D
+2024-04-06,2023-2024,Everton FC,Burnley,H,H
 2024-04-06,2023-2024,Fulham FC,Newcastle United,A,A
 2024-04-06,2023-2024,Luton Town,AFC Bournemouth,H,D
 2024-04-06,2023-2024,Wolverhampton Wanderers,West Ham United,A,D
@@ -327,7 +327,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-04-20,2023-2024,Wolverhampton Wanderers,Arsenal FC,A,A
 2024-04-21,2023-2024,Everton FC,Nottingham Forest,H,D
 2024-04-21,2023-2024,Aston Villa,AFC Bournemouth,H,H
-2024-04-21,2023-2024,Crystal Palace,West Ham United,H,A
+2024-04-21,2023-2024,Crystal Palace,West Ham United,H,D
 2024-04-21,2023-2024,Fulham FC,Liverpool FC,A,A
 2024-04-23,2023-2024,Arsenal FC,Chelsea FC,H,H
 2024-04-24,2023-2024,Wolverhampton Wanderers,AFC Bournemouth,A,D
@@ -350,7 +350,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-05-04,2023-2024,Arsenal FC,AFC Bournemouth,H,H
 2024-05-04,2023-2024,Brentford,Fulham FC,D,D
 2024-05-04,2023-2024,Burnley,Newcastle United,A,A
-2024-05-04,2023-2024,Sheffield United,Nottingham Forest,A,D
+2024-05-04,2023-2024,Sheffield United,Nottingham Forest,A,A
 2024-05-04,2023-2024,Manchester City,Wolverhampton Wanderers,H,H
 2024-05-05,2023-2024,Brighton & Hove Albion,Aston Villa,H,A
 2024-05-05,2023-2024,Chelsea FC,West Ham United,H,H
@@ -391,17 +391,17 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-08-19,2024-2025,Leicester City,Tottenham Hotspur,D,A
 2024-08-24,2024-2025,Brighton & Hove Albion,Manchester United,H,D
 2024-08-24,2024-2025,Crystal Palace,West Ham United,A,D
-2024-08-24,2024-2025,Fulham FC,Leicester City,H,H
+2024-08-24,2024-2025,Fulham FC,Leicester City,H,D
 2024-08-24,2024-2025,Manchester City,Ipswich Town,H,H
 2024-08-24,2024-2025,Southampton FC,Nottingham Forest,A,A
 2024-08-24,2024-2025,Tottenham Hotspur,Everton FC,H,H
-2024-08-24,2024-2025,Aston Villa,Arsenal FC,A,D
+2024-08-24,2024-2025,Aston Villa,Arsenal FC,A,A
 2024-08-25,2024-2025,AFC Bournemouth,Newcastle United,D,A
 2024-08-25,2024-2025,Wolverhampton Wanderers,Chelsea FC,A,A
 2024-08-25,2024-2025,Liverpool FC,Brentford,H,H
 2024-08-31,2024-2025,Arsenal FC,Brighton & Hove Albion,D,H
 2024-08-31,2024-2025,Brentford,Southampton FC,H,D
-2024-08-31,2024-2025,Everton FC,AFC Bournemouth,A,A
+2024-08-31,2024-2025,Everton FC,AFC Bournemouth,A,D
 2024-08-31,2024-2025,Ipswich Town,Fulham FC,D,D
 2024-08-31,2024-2025,Leicester City,Aston Villa,A,A
 2024-08-31,2024-2025,Nottingham Forest,Wolverhampton Wanderers,D,H
@@ -422,18 +422,18 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-09-21,2024-2025,West Ham United,Chelsea FC,A,A
 2024-09-21,2024-2025,Aston Villa,Wolverhampton Wanderers,H,H
 2024-09-21,2024-2025,Fulham FC,Newcastle United,H,A
-2024-09-21,2024-2025,Leicester City,Everton FC,D,H
+2024-09-21,2024-2025,Leicester City,Everton FC,D,D
 2024-09-21,2024-2025,Liverpool FC,AFC Bournemouth,H,H
-2024-09-21,2024-2025,Southampton FC,Ipswich Town,D,A
+2024-09-21,2024-2025,Southampton FC,Ipswich Town,D,D
 2024-09-21,2024-2025,Tottenham Hotspur,Brentford,H,H
 2024-09-21,2024-2025,Crystal Palace,Manchester United,D,A
-2024-09-22,2024-2025,Brighton & Hove Albion,Nottingham Forest,D,A
+2024-09-22,2024-2025,Brighton & Hove Albion,Nottingham Forest,D,D
 2024-09-22,2024-2025,Manchester City,Arsenal FC,D,H
 2024-09-28,2024-2025,Newcastle United,Manchester City,D,A
 2024-09-28,2024-2025,Arsenal FC,Leicester City,H,H
 2024-09-28,2024-2025,Brentford,West Ham United,D,D
 2024-09-28,2024-2025,Chelsea FC,Brighton & Hove Albion,H,H
-2024-09-28,2024-2025,Everton FC,Crystal Palace,H,A
+2024-09-28,2024-2025,Everton FC,Crystal Palace,H,D
 2024-09-28,2024-2025,Nottingham Forest,Fulham FC,A,D
 2024-09-28,2024-2025,Wolverhampton Wanderers,Liverpool FC,A,A
 2024-09-29,2024-2025,Ipswich Town,Aston Villa,D,A
@@ -442,7 +442,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-10-05,2024-2025,Crystal Palace,Liverpool FC,A,A
 2024-10-05,2024-2025,Arsenal FC,Southampton FC,H,H
 2024-10-05,2024-2025,Brentford,Wolverhampton Wanderers,H,D
-2024-10-05,2024-2025,Leicester City,AFC Bournemouth,H,A
+2024-10-05,2024-2025,Leicester City,AFC Bournemouth,H,D
 2024-10-05,2024-2025,Manchester City,Fulham FC,H,H
 2024-10-05,2024-2025,West Ham United,Ipswich Town,H,H
 2024-10-05,2024-2025,Everton FC,Newcastle United,D,A
@@ -457,7 +457,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-10-19,2024-2025,Southampton FC,Leicester City,A,D
 2024-10-19,2024-2025,AFC Bournemouth,Arsenal FC,H,A
 2024-10-20,2024-2025,Wolverhampton Wanderers,Manchester City,A,A
-2024-10-20,2024-2025,Liverpool FC,Chelsea FC,H,D
+2024-10-20,2024-2025,Liverpool FC,Chelsea FC,H,H
 2024-10-21,2024-2025,Nottingham Forest,Crystal Palace,H,D
 2024-10-25,2024-2025,Leicester City,Nottingham Forest,A,A
 2024-10-26,2024-2025,Aston Villa,AFC Bournemouth,D,H
@@ -473,32 +473,32 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-11-02,2024-2025,AFC Bournemouth,Manchester City,H,A
 2024-11-02,2024-2025,Ipswich Town,Leicester City,D,D
 2024-11-02,2024-2025,Liverpool FC,Brighton & Hove Albion,H,H
-2024-11-02,2024-2025,Nottingham Forest,West Ham United,H,A
+2024-11-02,2024-2025,Nottingham Forest,West Ham United,H,D
 2024-11-02,2024-2025,Southampton FC,Everton FC,H,A
-2024-11-02,2024-2025,Wolverhampton Wanderers,Crystal Palace,D,A
+2024-11-02,2024-2025,Wolverhampton Wanderers,Crystal Palace,D,D
 2024-11-03,2024-2025,Tottenham Hotspur,Aston Villa,H,D
 2024-11-03,2024-2025,Manchester United,Chelsea FC,D,D
 2024-11-04,2024-2025,Fulham FC,Brentford,H,D
 2024-11-09,2024-2025,Brentford,AFC Bournemouth,H,D
 2024-11-09,2024-2025,Crystal Palace,Fulham FC,A,D
-2024-11-09,2024-2025,West Ham United,Everton FC,D,H
-2024-11-09,2024-2025,Wolverhampton Wanderers,Southampton FC,H,D
+2024-11-09,2024-2025,West Ham United,Everton FC,D,D
+2024-11-09,2024-2025,Wolverhampton Wanderers,Southampton FC,H,H
 2024-11-09,2024-2025,Brighton & Hove Albion,Manchester City,H,A
 2024-11-09,2024-2025,Liverpool FC,Aston Villa,H,H
 2024-11-10,2024-2025,Manchester United,Leicester City,H,H
 2024-11-10,2024-2025,Nottingham Forest,Newcastle United,A,D
 2024-11-10,2024-2025,Tottenham Hotspur,Ipswich Town,A,H
-2024-11-10,2024-2025,Chelsea FC,Arsenal FC,D,A
+2024-11-10,2024-2025,Chelsea FC,Arsenal FC,D,D
 2024-11-23,2024-2025,Leicester City,Chelsea FC,A,A
 2024-11-23,2024-2025,Arsenal FC,Nottingham Forest,H,H
 2024-11-23,2024-2025,Aston Villa,Crystal Palace,D,H
-2024-11-23,2024-2025,AFC Bournemouth,Brighton & Hove Albion,A,A
+2024-11-23,2024-2025,AFC Bournemouth,Brighton & Hove Albion,A,D
 2024-11-23,2024-2025,Everton FC,Brentford,D,D
 2024-11-23,2024-2025,Fulham FC,Wolverhampton Wanderers,A,D
 2024-11-23,2024-2025,Manchester City,Tottenham Hotspur,A,H
 2024-11-24,2024-2025,Southampton FC,Liverpool FC,A,A
 2024-11-24,2024-2025,Ipswich Town,Manchester United,D,A
-2024-11-25,2024-2025,Newcastle United,West Ham United,A,H
+2024-11-25,2024-2025,Newcastle United,West Ham United,A,D
 2024-11-29,2024-2025,Brighton & Hove Albion,Southampton FC,D,H
 2024-11-30,2024-2025,Brentford,Leicester City,H,D
 2024-11-30,2024-2025,Crystal Palace,Newcastle United,D,A
@@ -527,7 +527,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-12-08,2024-2025,Ipswich Town,AFC Bournemouth,A,A
 2024-12-08,2024-2025,Leicester City,Brighton & Hove Albion,D,A
 2024-12-08,2024-2025,Tottenham Hotspur,Chelsea FC,A,D
-2024-12-09,2024-2025,West Ham United,Wolverhampton Wanderers,H,H
+2024-12-09,2024-2025,West Ham United,Wolverhampton Wanderers,H,D
 2024-12-14,2024-2025,Arsenal FC,Everton FC,D,H
 2024-12-14,2024-2025,Liverpool FC,Fulham FC,D,H
 2024-12-14,2024-2025,Newcastle United,Leicester City,H,H
@@ -537,8 +537,8 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-12-15,2024-2025,Manchester City,Manchester United,A,H
 2024-12-15,2024-2025,Chelsea FC,Brentford,H,H
 2024-12-15,2024-2025,Southampton FC,Tottenham Hotspur,A,A
-2024-12-16,2024-2025,AFC Bournemouth,West Ham United,D,A
-2024-12-21,2024-2025,Aston Villa,Manchester City,H,D
+2024-12-16,2024-2025,AFC Bournemouth,West Ham United,D,D
+2024-12-21,2024-2025,Aston Villa,Manchester City,H,A
 2024-12-21,2024-2025,Brentford,Nottingham Forest,A,D
 2024-12-21,2024-2025,Ipswich Town,Newcastle United,A,A
 2024-12-21,2024-2025,West Ham United,Brighton & Hove Albion,D,D
@@ -561,7 +561,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2024-12-29,2024-2025,Leicester City,Manchester City,A,A
 2024-12-29,2024-2025,Crystal Palace,Southampton FC,H,H
 2024-12-29,2024-2025,Everton FC,Nottingham Forest,A,D
-2024-12-29,2024-2025,Fulham FC,AFC Bournemouth,D,A
+2024-12-29,2024-2025,Fulham FC,AFC Bournemouth,D,D
 2024-12-29,2024-2025,Tottenham Hotspur,Wolverhampton Wanderers,D,H
 2024-12-29,2024-2025,West Ham United,Liverpool FC,A,A
 2024-12-30,2024-2025,Aston Villa,Brighton & Hove Albion,D,H
@@ -580,7 +580,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-01-06,2024-2025,Wolverhampton Wanderers,Nottingham Forest,A,A
 2025-01-14,2024-2025,Brentford,Manchester City,D,A
 2025-01-14,2024-2025,Chelsea FC,AFC Bournemouth,D,H
-2025-01-14,2024-2025,West Ham United,Fulham FC,H,A
+2025-01-14,2024-2025,West Ham United,Fulham FC,H,D
 2025-01-14,2024-2025,Nottingham Forest,Liverpool FC,D,A
 2025-01-15,2024-2025,Everton FC,Aston Villa,A,A
 2025-01-15,2024-2025,Leicester City,Crystal Palace,A,A
@@ -591,7 +591,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-01-18,2024-2025,Newcastle United,AFC Bournemouth,A,H
 2025-01-18,2024-2025,Brentford,Liverpool FC,A,A
 2025-01-18,2024-2025,Leicester City,Fulham FC,A,A
-2025-01-18,2024-2025,West Ham United,Crystal Palace,A,A
+2025-01-18,2024-2025,West Ham United,Crystal Palace,A,D
 2025-01-18,2024-2025,Arsenal FC,Aston Villa,D,H
 2025-01-19,2024-2025,Everton FC,Tottenham Hotspur,H,A
 2025-01-19,2024-2025,Manchester United,Brighton & Hove Albion,A,H
@@ -603,18 +603,18 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-01-25,2024-2025,Liverpool FC,Ipswich Town,H,H
 2025-01-25,2024-2025,Southampton FC,Newcastle United,A,A
 2025-01-25,2024-2025,Wolverhampton Wanderers,Arsenal FC,A,A
-2025-01-25,2024-2025,Manchester City,Chelsea FC,H,D
+2025-01-25,2024-2025,Manchester City,Chelsea FC,H,H
 2025-01-26,2024-2025,Crystal Palace,Brentford,A,H
 2025-01-26,2024-2025,Tottenham Hotspur,Leicester City,A,H
 2025-01-26,2024-2025,Aston Villa,West Ham United,D,H
-2025-01-26,2024-2025,Fulham FC,Manchester United,A,A
+2025-01-26,2024-2025,Fulham FC,Manchester United,A,D
 2025-02-01,2024-2025,Nottingham Forest,Brighton & Hove Albion,H,D
 2025-02-01,2024-2025,AFC Bournemouth,Liverpool FC,A,A
 2025-02-01,2024-2025,Everton FC,Leicester City,H,D
-2025-02-01,2024-2025,Ipswich Town,Southampton FC,A,D
+2025-02-01,2024-2025,Ipswich Town,Southampton FC,A,H
 2025-02-01,2024-2025,Newcastle United,Fulham FC,A,H
 2025-02-01,2024-2025,Wolverhampton Wanderers,Aston Villa,H,A
-2025-02-02,2024-2025,Brentford,Tottenham Hotspur,A,A
+2025-02-02,2024-2025,Brentford,Tottenham Hotspur,A,D
 2025-02-02,2024-2025,Manchester United,Crystal Palace,A,D
 2025-02-02,2024-2025,Arsenal FC,Manchester City,H,A
 2025-02-03,2024-2025,Chelsea FC,West Ham United,H,H
@@ -625,7 +625,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-02-15,2024-2025,Fulham FC,Nottingham Forest,H,D
 2025-02-15,2024-2025,Manchester City,Newcastle United,H,H
 2025-02-15,2024-2025,Southampton FC,AFC Bournemouth,A,A
-2025-02-15,2024-2025,West Ham United,Brentford,A,H
+2025-02-15,2024-2025,West Ham United,Brentford,A,D
 2025-02-15,2024-2025,Crystal Palace,Everton FC,A,D
 2025-02-16,2024-2025,Liverpool FC,Wolverhampton Wanderers,H,H
 2025-02-16,2024-2025,Tottenham Hotspur,Manchester United,H,D
@@ -637,12 +637,12 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-02-22,2024-2025,Fulham FC,Crystal Palace,A,D
 2025-02-22,2024-2025,Ipswich Town,Tottenham Hotspur,A,A
 2025-02-22,2024-2025,Southampton FC,Brighton & Hove Albion,A,A
-2025-02-22,2024-2025,Aston Villa,Chelsea FC,H,H
-2025-02-23,2024-2025,Newcastle United,Nottingham Forest,H,H
+2025-02-22,2024-2025,Aston Villa,Chelsea FC,H,D
+2025-02-23,2024-2025,Newcastle United,Nottingham Forest,H,D
 2025-02-23,2024-2025,Manchester City,Liverpool FC,A,D
 2025-02-25,2024-2025,Brighton & Hove Albion,AFC Bournemouth,H,D
 2025-02-25,2024-2025,Crystal Palace,Aston Villa,H,D
-2025-02-25,2024-2025,Wolverhampton Wanderers,Fulham FC,A,D
+2025-02-25,2024-2025,Wolverhampton Wanderers,Fulham FC,A,A
 2025-02-25,2024-2025,Chelsea FC,Southampton FC,H,H
 2025-02-26,2024-2025,Brentford,Everton FC,D,D
 2025-02-26,2024-2025,Manchester United,Ipswich Town,H,H
@@ -664,7 +664,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-03-15,2024-2025,Ipswich Town,Nottingham Forest,A,A
 2025-03-15,2024-2025,Manchester City,Brighton & Hove Albion,D,H
 2025-03-15,2024-2025,Southampton FC,Wolverhampton Wanderers,A,A
-2025-03-15,2024-2025,AFC Bournemouth,Brentford,A,H
+2025-03-15,2024-2025,AFC Bournemouth,Brentford,A,D
 2025-03-16,2024-2025,Arsenal FC,Chelsea FC,H,H
 2025-03-16,2024-2025,Fulham FC,Tottenham Hotspur,H,A
 2025-03-16,2024-2025,Leicester City,Manchester United,A,A
@@ -672,7 +672,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-04-01,2024-2025,Wolverhampton Wanderers,West Ham United,H,D
 2025-04-01,2024-2025,Nottingham Forest,Manchester United,H,D
 2025-04-02,2024-2025,AFC Bournemouth,Ipswich Town,A,H
-2025-04-02,2024-2025,Brighton & Hove Albion,Aston Villa,A,A
+2025-04-02,2024-2025,Brighton & Hove Albion,Aston Villa,A,D
 2025-04-02,2024-2025,Manchester City,Leicester City,H,H
 2025-04-02,2024-2025,Newcastle United,Brentford,H,H
 2025-04-02,2024-2025,Southampton FC,Crystal Palace,D,A
@@ -680,8 +680,8 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-04-03,2024-2025,Chelsea FC,Tottenham Hotspur,H,D
 2025-04-05,2024-2025,Everton FC,Arsenal FC,D,A
 2025-04-05,2024-2025,Crystal Palace,Brighton & Hove Albion,H,D
-2025-04-05,2024-2025,Ipswich Town,Wolverhampton Wanderers,A,A
-2025-04-05,2024-2025,West Ham United,AFC Bournemouth,D,H
+2025-04-05,2024-2025,Ipswich Town,Wolverhampton Wanderers,A,D
+2025-04-05,2024-2025,West Ham United,AFC Bournemouth,D,D
 2025-04-05,2024-2025,Aston Villa,Nottingham Forest,H,H
 2025-04-06,2024-2025,Brentford,Chelsea FC,D,A
 2025-04-06,2024-2025,Fulham FC,Liverpool FC,H,A
@@ -699,7 +699,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-04-13,2024-2025,Newcastle United,Manchester United,H,D
 2025-04-14,2024-2025,AFC Bournemouth,Fulham FC,H,D
 2025-04-16,2024-2025,Newcastle United,Crystal Palace,H,D
-2025-04-19,2024-2025,Brentford,Brighton & Hove Albion,H,A
+2025-04-19,2024-2025,Brentford,Brighton & Hove Albion,H,D
 2025-04-19,2024-2025,Crystal Palace,AFC Bournemouth,D,D
 2025-04-19,2024-2025,Everton FC,Manchester City,A,A
 2025-04-19,2024-2025,West Ham United,Southampton FC,D,H
@@ -728,13 +728,13 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-05-04,2024-2025,Brighton & Hove Albion,Newcastle United,D,A
 2025-05-04,2024-2025,West Ham United,Tottenham Hotspur,D,A
 2025-05-04,2024-2025,Chelsea FC,Liverpool FC,H,A
-2025-05-05,2024-2025,Crystal Palace,Nottingham Forest,D,A
+2025-05-05,2024-2025,Crystal Palace,Nottingham Forest,D,D
 2025-05-10,2024-2025,Fulham FC,Everton FC,A,D
 2025-05-10,2024-2025,Ipswich Town,Brentford,A,A
 2025-05-10,2024-2025,Southampton FC,Manchester City,D,A
-2025-05-10,2024-2025,Wolverhampton Wanderers,Brighton & Hove Albion,A,A
+2025-05-10,2024-2025,Wolverhampton Wanderers,Brighton & Hove Albion,A,D
 2025-05-10,2024-2025,AFC Bournemouth,Aston Villa,A,A
-2025-05-11,2024-2025,Newcastle United,Chelsea FC,H,A
+2025-05-11,2024-2025,Newcastle United,Chelsea FC,H,D
 2025-05-11,2024-2025,Manchester United,West Ham United,A,H
 2025-05-11,2024-2025,Nottingham Forest,Leicester City,D,H
 2025-05-11,2024-2025,Tottenham Hotspur,Crystal Palace,A,H
@@ -755,12 +755,12 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-05-25,2024-2025,Liverpool FC,Crystal Palace,D,H
 2025-05-25,2024-2025,Manchester United,Aston Villa,H,D
 2025-05-25,2024-2025,Newcastle United,Everton FC,A,H
-2025-05-25,2024-2025,Nottingham Forest,Chelsea FC,A,A
+2025-05-25,2024-2025,Nottingham Forest,Chelsea FC,A,D
 2025-05-25,2024-2025,Southampton FC,Arsenal FC,A,A
-2025-05-25,2024-2025,Tottenham Hotspur,Brighton & Hove Albion,A,A
+2025-05-25,2024-2025,Tottenham Hotspur,Brighton & Hove Albion,A,D
 2025-05-25,2024-2025,Wolverhampton Wanderers,Brentford,D,A
 2025-08-15,2025-2026,Liverpool FC,AFC Bournemouth,H,H
-2025-08-16,2025-2026,Aston Villa,Newcastle United,D,A
+2025-08-16,2025-2026,Aston Villa,Newcastle United,D,D
 2025-08-16,2025-2026,Brighton & Hove Albion,Fulham FC,D,D
 2025-08-16,2025-2026,Sunderland AFC,West Ham United,H,A
 2025-08-16,2025-2026,Tottenham Hotspur,Burnley,H,H
@@ -790,9 +790,9 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-08-31,2025-2026,Liverpool FC,Arsenal FC,H,D
 2025-08-31,2025-2026,Aston Villa,Crystal Palace,A,D
 2025-09-13,2025-2026,Arsenal FC,Nottingham Forest,H,H
-2025-09-13,2025-2026,AFC Bournemouth,Brighton & Hove Albion,H,A
+2025-09-13,2025-2026,AFC Bournemouth,Brighton & Hove Albion,H,D
 2025-09-13,2025-2026,Crystal Palace,Sunderland AFC,D,D
-2025-09-13,2025-2026,Everton FC,Aston Villa,D,A
+2025-09-13,2025-2026,Everton FC,Aston Villa,D,D
 2025-09-13,2025-2026,Fulham FC,Leeds United,H,H
 2025-09-13,2025-2026,Newcastle United,Wolverhampton Wanderers,H,H
 2025-09-13,2025-2026,West Ham United,Tottenham Hotspur,A,D
@@ -805,11 +805,11 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-09-20,2025-2026,West Ham United,Crystal Palace,A,A
 2025-09-20,2025-2026,Wolverhampton Wanderers,Leeds United,A,D
 2025-09-20,2025-2026,Manchester United,Chelsea FC,H,D
-2025-09-20,2025-2026,Fulham FC,Brentford,H,A
-2025-09-21,2025-2026,AFC Bournemouth,Newcastle United,D,A
+2025-09-20,2025-2026,Fulham FC,Brentford,H,D
+2025-09-21,2025-2026,AFC Bournemouth,Newcastle United,D,D
 2025-09-21,2025-2026,Sunderland AFC,Aston Villa,D,A
-2025-09-21,2025-2026,Arsenal FC,Manchester City,D,D
-2025-09-27,2025-2026,Brentford,Manchester United,H,A
+2025-09-21,2025-2026,Arsenal FC,Manchester City,D,H
+2025-09-27,2025-2026,Brentford,Manchester United,H,D
 2025-09-27,2025-2026,Chelsea FC,Brighton & Hove Albion,A,H
 2025-09-27,2025-2026,Crystal Palace,Liverpool FC,H,A
 2025-09-27,2025-2026,Leeds United,AFC Bournemouth,D,A
@@ -818,25 +818,25 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-09-27,2025-2026,Tottenham Hotspur,Wolverhampton Wanderers,D,H
 2025-09-28,2025-2026,Aston Villa,Fulham FC,H,H
 2025-09-28,2025-2026,Newcastle United,Arsenal FC,A,A
-2025-09-29,2025-2026,Everton FC,West Ham United,D,H
+2025-09-29,2025-2026,Everton FC,West Ham United,D,D
 2025-10-03,2025-2026,AFC Bournemouth,Fulham FC,H,D
 2025-10-04,2025-2026,Leeds United,Tottenham Hotspur,A,A
 2025-10-04,2025-2026,Arsenal FC,West Ham United,H,H
 2025-10-04,2025-2026,Manchester United,Sunderland AFC,H,H
 2025-10-04,2025-2026,Chelsea FC,Liverpool FC,H,A
 2025-10-05,2025-2026,Aston Villa,Burnley,H,H
-2025-10-05,2025-2026,Everton FC,Crystal Palace,H,A
+2025-10-05,2025-2026,Everton FC,Crystal Palace,H,D
 2025-10-05,2025-2026,Newcastle United,Nottingham Forest,H,D
 2025-10-05,2025-2026,Wolverhampton Wanderers,Brighton & Hove Albion,D,A
 2025-10-05,2025-2026,Brentford,Manchester City,A,A
 2025-10-18,2025-2026,Nottingham Forest,Chelsea FC,A,A
-2025-10-18,2025-2026,Brighton & Hove Albion,Newcastle United,H,A
-2025-10-18,2025-2026,Burnley,Leeds United,H,A
+2025-10-18,2025-2026,Brighton & Hove Albion,Newcastle United,H,D
+2025-10-18,2025-2026,Burnley,Leeds United,H,D
 2025-10-18,2025-2026,Crystal Palace,AFC Bournemouth,D,D
 2025-10-18,2025-2026,Manchester City,Everton FC,H,H
 2025-10-18,2025-2026,Sunderland AFC,Wolverhampton Wanderers,H,D
 2025-10-18,2025-2026,Fulham FC,Arsenal FC,A,A
-2025-10-19,2025-2026,Tottenham Hotspur,Aston Villa,A,A
+2025-10-19,2025-2026,Tottenham Hotspur,Aston Villa,A,D
 2025-10-19,2025-2026,Liverpool FC,Manchester United,A,H
 2025-10-20,2025-2026,West Ham United,Brentford,A,A
 2025-10-24,2025-2026,Leeds United,West Ham United,H,D
@@ -846,7 +846,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-10-25,2025-2026,Brentford,Liverpool FC,H,A
 2025-10-26,2025-2026,Arsenal FC,Crystal Palace,H,H
 2025-10-26,2025-2026,Aston Villa,Manchester City,H,A
-2025-10-26,2025-2026,AFC Bournemouth,Nottingham Forest,H,A
+2025-10-26,2025-2026,AFC Bournemouth,Nottingham Forest,H,D
 2025-10-26,2025-2026,Wolverhampton Wanderers,Burnley,A,D
 2025-10-26,2025-2026,Everton FC,Tottenham Hotspur,A,A
 2025-11-01,2025-2026,Brighton & Hove Albion,Leeds United,H,H
@@ -858,14 +858,14 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-11-01,2025-2026,Liverpool FC,Aston Villa,H,D
 2025-11-02,2025-2026,West Ham United,Newcastle United,H,A
 2025-11-02,2025-2026,Manchester City,AFC Bournemouth,H,H
-2025-11-03,2025-2026,Sunderland AFC,Everton FC,D,A
+2025-11-03,2025-2026,Sunderland AFC,Everton FC,D,D
 2025-11-08,2025-2026,Tottenham Hotspur,Manchester United,D,D
-2025-11-08,2025-2026,Everton FC,Fulham FC,H,A
+2025-11-08,2025-2026,Everton FC,Fulham FC,H,D
 2025-11-08,2025-2026,West Ham United,Burnley,H,H
 2025-11-08,2025-2026,Sunderland AFC,Arsenal FC,D,A
 2025-11-08,2025-2026,Chelsea FC,Wolverhampton Wanderers,H,H
 2025-11-09,2025-2026,Aston Villa,AFC Bournemouth,H,D
-2025-11-09,2025-2026,Brentford,Newcastle United,H,A
+2025-11-09,2025-2026,Brentford,Newcastle United,H,D
 2025-11-09,2025-2026,Crystal Palace,Brighton & Hove Albion,D,D
 2025-11-09,2025-2026,Nottingham Forest,Leeds United,H,H
 2025-11-09,2025-2026,Manchester City,Liverpool FC,H,H
@@ -906,7 +906,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-12-06,2025-2026,Newcastle United,Burnley,H,H
 2025-12-06,2025-2026,Tottenham Hotspur,Brentford,H,H
 2025-12-06,2025-2026,Leeds United,Liverpool FC,D,A
-2025-12-07,2025-2026,Brighton & Hove Albion,West Ham United,D,H
+2025-12-07,2025-2026,Brighton & Hove Albion,West Ham United,D,D
 2025-12-07,2025-2026,Fulham FC,Crystal Palace,A,D
 2025-12-08,2025-2026,Wolverhampton Wanderers,Manchester United,A,A
 2025-12-13,2025-2026,Chelsea FC,Everton FC,H,H
@@ -932,7 +932,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2025-12-26,2025-2026,Manchester United,Newcastle United,H,D
 2025-12-27,2025-2026,Nottingham Forest,Manchester City,A,A
 2025-12-27,2025-2026,Arsenal FC,Brighton & Hove Albion,H,H
-2025-12-27,2025-2026,Brentford,AFC Bournemouth,H,A
+2025-12-27,2025-2026,Brentford,AFC Bournemouth,H,D
 2025-12-27,2025-2026,Burnley,Everton FC,D,A
 2025-12-27,2025-2026,Liverpool FC,Wolverhampton Wanderers,H,H
 2025-12-27,2025-2026,West Ham United,Fulham FC,A,A
@@ -949,7 +949,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-01-01,2025-2026,Liverpool FC,Leeds United,D,H
 2026-01-01,2025-2026,Brentford,Tottenham Hotspur,D,A
 2026-01-01,2025-2026,Sunderland AFC,Manchester City,D,A
-2026-01-03,2025-2026,Aston Villa,Nottingham Forest,H,D
+2026-01-03,2025-2026,Aston Villa,Nottingham Forest,H,H
 2026-01-03,2025-2026,Brighton & Hove Albion,Burnley,H,H
 2026-01-03,2025-2026,Wolverhampton Wanderers,West Ham United,H,A
 2026-01-03,2025-2026,AFC Bournemouth,Arsenal FC,A,A
@@ -961,8 +961,8 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-01-04,2025-2026,Manchester City,Chelsea FC,D,H
 2026-01-06,2025-2026,West Ham United,Nottingham Forest,A,D
 2026-01-07,2025-2026,AFC Bournemouth,Tottenham Hotspur,H,D
-2026-01-07,2025-2026,Brentford,Sunderland AFC,H,A
-2026-01-07,2025-2026,Crystal Palace,Aston Villa,D,D
+2026-01-07,2025-2026,Brentford,Sunderland AFC,H,D
+2026-01-07,2025-2026,Crystal Palace,Aston Villa,D,A
 2026-01-07,2025-2026,Everton FC,Wolverhampton Wanderers,D,H
 2026-01-07,2025-2026,Fulham FC,Chelsea FC,H,A
 2026-01-07,2025-2026,Manchester City,Brighton & Hove Albion,D,H
@@ -981,7 +981,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-01-19,2025-2026,Brighton & Hove Albion,AFC Bournemouth,D,D
 2026-01-24,2025-2026,West Ham United,Sunderland AFC,H,A
 2026-01-24,2025-2026,Burnley,Tottenham Hotspur,D,A
-2026-01-24,2025-2026,Fulham FC,Brighton & Hove Albion,H,A
+2026-01-24,2025-2026,Fulham FC,Brighton & Hove Albion,H,D
 2026-01-24,2025-2026,Manchester City,Wolverhampton Wanderers,H,H
 2026-01-24,2025-2026,AFC Bournemouth,Liverpool FC,H,A
 2026-01-25,2025-2026,Brentford,Nottingham Forest,A,D
@@ -998,15 +998,15 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-02-01,2025-2026,Manchester United,Fulham FC,H,H
 2026-02-01,2025-2026,Nottingham Forest,Crystal Palace,D,D
 2026-02-01,2025-2026,Tottenham Hotspur,Manchester City,D,A
-2026-02-02,2025-2026,Sunderland AFC,Burnley,H,D
+2026-02-02,2025-2026,Sunderland AFC,Burnley,H,H
 2026-02-06,2025-2026,Leeds United,Nottingham Forest,H,D
-2026-02-07,2025-2026,Manchester United,Tottenham Hotspur,H,D
+2026-02-07,2025-2026,Manchester United,Tottenham Hotspur,H,H
 2026-02-07,2025-2026,Arsenal FC,Sunderland AFC,H,H
 2026-02-07,2025-2026,AFC Bournemouth,Aston Villa,D,A
 2026-02-07,2025-2026,Burnley,West Ham United,A,A
 2026-02-07,2025-2026,Fulham FC,Everton FC,A,D
 2026-02-07,2025-2026,Wolverhampton Wanderers,Chelsea FC,A,A
-2026-02-07,2025-2026,Newcastle United,Brentford,A,D
+2026-02-07,2025-2026,Newcastle United,Brentford,A,H
 2026-02-08,2025-2026,Brighton & Hove Albion,Crystal Palace,A,D
 2026-02-08,2025-2026,Liverpool FC,Manchester City,A,D
 2026-02-10,2025-2026,Chelsea FC,Leeds United,D,H
@@ -1021,7 +1021,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-02-12,2025-2026,Brentford,Arsenal FC,D,A
 2026-02-18,2025-2026,Wolverhampton Wanderers,Arsenal FC,D,A
 2026-02-21,2025-2026,Aston Villa,Leeds United,D,H
-2026-02-21,2025-2026,Brentford,Brighton & Hove Albion,A,A
+2026-02-21,2025-2026,Brentford,Brighton & Hove Albion,A,D
 2026-02-21,2025-2026,Chelsea FC,Burnley,D,H
 2026-02-21,2025-2026,West Ham United,AFC Bournemouth,D,A
 2026-02-21,2025-2026,Manchester City,Newcastle United,H,H
@@ -1036,15 +1036,15 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-02-28,2025-2026,Liverpool FC,West Ham United,H,H
 2026-02-28,2025-2026,Newcastle United,Everton FC,A,H
 2026-02-28,2025-2026,Leeds United,Manchester City,A,A
-2026-03-01,2025-2026,Brighton & Hove Albion,Nottingham Forest,H,A
-2026-03-01,2025-2026,Fulham FC,Tottenham Hotspur,H,A
+2026-03-01,2025-2026,Brighton & Hove Albion,Nottingham Forest,H,D
+2026-03-01,2025-2026,Fulham FC,Tottenham Hotspur,H,D
 2026-03-01,2025-2026,Manchester United,Crystal Palace,H,D
 2026-03-01,2025-2026,Arsenal FC,Chelsea FC,H,H
 2026-03-03,2025-2026,AFC Bournemouth,Brentford,D,D
 2026-03-03,2025-2026,Everton FC,Burnley,H,H
 2026-03-03,2025-2026,Leeds United,Sunderland AFC,A,D
 2026-03-03,2025-2026,Wolverhampton Wanderers,Liverpool FC,H,A
-2026-03-04,2025-2026,Aston Villa,Chelsea FC,A,H
+2026-03-04,2025-2026,Aston Villa,Chelsea FC,A,D
 2026-03-04,2025-2026,Brighton & Hove Albion,Arsenal FC,A,A
 2026-03-04,2025-2026,Fulham FC,West Ham United,A,D
 2026-03-04,2025-2026,Manchester City,Nottingham Forest,D,H
@@ -1053,7 +1053,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-03-14,2025-2026,Burnley,AFC Bournemouth,D,A
 2026-03-14,2025-2026,Sunderland AFC,Brighton & Hove Albion,A,A
 2026-03-14,2025-2026,Arsenal FC,Everton FC,H,H
-2026-03-14,2025-2026,Chelsea FC,Newcastle United,A,A
+2026-03-14,2025-2026,Chelsea FC,Newcastle United,A,D
 2026-03-14,2025-2026,West Ham United,Manchester City,D,A
 2026-03-15,2025-2026,Crystal Palace,Leeds United,D,D
 2026-03-15,2025-2026,Manchester United,Aston Villa,H,H
@@ -1068,7 +1068,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-03-22,2025-2026,Newcastle United,Sunderland AFC,A,H
 2026-03-22,2025-2026,Aston Villa,West Ham United,H,H
 2026-03-22,2025-2026,Tottenham Hotspur,Nottingham Forest,A,D
-2026-04-10,2025-2026,West Ham United,Wolverhampton Wanderers,H,H
+2026-04-10,2025-2026,West Ham United,Wolverhampton Wanderers,H,D
 2026-04-11,2025-2026,Arsenal FC,AFC Bournemouth,A,H
 2026-04-11,2025-2026,Brentford,Everton FC,D,D
 2026-04-11,2025-2026,Burnley,Brighton & Hove Albion,A,A
@@ -1078,17 +1078,17 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-04-12,2025-2026,Sunderland AFC,Tottenham Hotspur,H,A
 2026-04-12,2025-2026,Chelsea FC,Manchester City,A,A
 2026-04-13,2025-2026,Manchester United,Leeds United,A,H
-2026-04-18,2025-2026,Brentford,Fulham FC,D,A
-2026-04-18,2025-2026,Leeds United,Wolverhampton Wanderers,H,H
-2026-04-18,2025-2026,Newcastle United,AFC Bournemouth,A,H
+2026-04-18,2025-2026,Brentford,Fulham FC,D,D
+2026-04-18,2025-2026,Leeds United,Wolverhampton Wanderers,H,D
+2026-04-18,2025-2026,Newcastle United,AFC Bournemouth,A,D
 2026-04-18,2025-2026,Tottenham Hotspur,Brighton & Hove Albion,D,D
 2026-04-18,2025-2026,Chelsea FC,Manchester United,A,D
 2026-04-19,2025-2026,Aston Villa,Sunderland AFC,H,H
 2026-04-19,2025-2026,Everton FC,Liverpool FC,A,A
 2026-04-19,2025-2026,Nottingham Forest,Burnley,H,H
 2026-04-19,2025-2026,Manchester City,Arsenal FC,H,H
-2026-04-20,2025-2026,Crystal Palace,West Ham United,D,H
-2026-04-21,2025-2026,Brighton & Hove Albion,Chelsea FC,H,A
+2026-04-20,2025-2026,Crystal Palace,West Ham United,D,D
+2026-04-21,2025-2026,Brighton & Hove Albion,Chelsea FC,H,D
 2026-04-22,2025-2026,AFC Bournemouth,Leeds United,D,D
 2026-04-22,2025-2026,Burnley,Manchester City,A,A
 2026-04-24,2025-2026,Sunderland AFC,Nottingham Forest,A,D
@@ -1105,7 +1105,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-05-02,2025-2026,Arsenal FC,Fulham FC,H,H
 2026-05-03,2025-2026,AFC Bournemouth,Crystal Palace,H,D
 2026-05-03,2025-2026,Manchester United,Liverpool FC,H,A
-2026-05-03,2025-2026,Aston Villa,Tottenham Hotspur,A,D
+2026-05-03,2025-2026,Aston Villa,Tottenham Hotspur,A,H
 2026-05-04,2025-2026,Chelsea FC,Nottingham Forest,A,D
 2026-05-04,2025-2026,Everton FC,Manchester City,D,A
 2026-05-09,2025-2026,Liverpool FC,Chelsea FC,D,H
@@ -1115,7 +1115,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-05-09,2025-2026,Manchester City,Brentford,H,H
 2026-05-10,2025-2026,Burnley,Aston Villa,D,A
 2026-05-10,2025-2026,Crystal Palace,Everton FC,D,D
-2026-05-10,2025-2026,Nottingham Forest,Newcastle United,D,A
+2026-05-10,2025-2026,Nottingham Forest,Newcastle United,D,H
 2026-05-10,2025-2026,West Ham United,Arsenal FC,A,A
 2026-05-11,2025-2026,Tottenham Hotspur,Leeds United,D,H
 2026-05-13,2025-2026,Manchester City,Crystal Palace,H,H
@@ -1130,21 +1130,21 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-05-19,2025-2026,AFC Bournemouth,Manchester City,D,A
 2026-05-19,2025-2026,Chelsea FC,Tottenham Hotspur,H,D
 2026-05-24,2025-2026,Brighton & Hove Albion,Manchester United,A,D
-2026-05-24,2025-2026,Burnley,Wolverhampton Wanderers,D,A
+2026-05-24,2025-2026,Burnley,Wolverhampton Wanderers,D,D
 2026-05-24,2025-2026,Crystal Palace,Arsenal FC,A,A
 2026-05-24,2025-2026,Fulham FC,Newcastle United,H,A
 2026-05-24,2025-2026,Liverpool FC,Brentford,D,H
 2026-05-24,2025-2026,Manchester City,Aston Villa,A,H
-2026-05-24,2025-2026,Nottingham Forest,AFC Bournemouth,D,A
+2026-05-24,2025-2026,Nottingham Forest,AFC Bournemouth,D,D
 2026-05-24,2025-2026,Sunderland AFC,Chelsea FC,H,A
-2026-05-24,2025-2026,Tottenham Hotspur,Everton FC,H,D
+2026-05-24,2025-2026,Tottenham Hotspur,Everton FC,H,H
 2026-05-24,2025-2026,West Ham United,Leeds United,H,D
 2026-08-21,2026-2027,Arsenal FC,Coventry City,H,H
 2026-08-22,2026-2027,Hull City,Manchester United,H,A
 2026-08-22,2026-2027,Everton FC,Crystal Palace,H,D
 2026-08-22,2026-2027,Ipswich Town,Sunderland AFC,H,A
 2026-08-22,2026-2027,Nottingham Forest,Leeds United,A,D
-2026-08-22,2026-2027,Brentford,Tottenham Hotspur,H,A
+2026-08-22,2026-2027,Brentford,Tottenham Hotspur,H,D
 2026-08-23,2026-2027,Brighton & Hove Albion,Aston Villa,H,D
 2026-08-23,2026-2027,Manchester City,AFC Bournemouth,H,H
 2026-08-23,2026-2027,Newcastle United,Liverpool FC,D,D
@@ -1152,10 +1152,10 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-08-28,2026-2027,Crystal Palace,Manchester City,A,A
 2026-08-29,2026-2027,Liverpool FC,Nottingham Forest,D,H
 2026-08-29,2026-2027,AFC Bournemouth,Everton FC,D,D
-2026-08-29,2026-2027,Coventry City,Hull City,A,H
+2026-08-29,2026-2027,Coventry City,Hull City,A,D
 2026-08-29,2026-2027,Tottenham Hotspur,Newcastle United,A,D
 2026-08-30,2026-2027,Chelsea FC,Brighton & Hove Albion,H,D
-2026-08-30,2026-2027,Leeds United,Brentford,D,A
+2026-08-30,2026-2027,Leeds United,Brentford,D,D
 2026-08-30,2026-2027,Sunderland AFC,Fulham FC,H,D
 2026-08-30,2026-2027,Manchester United,Ipswich Town,H,H
 2026-08-31,2026-2027,Aston Villa,Arsenal FC,A,A
@@ -1163,7 +1163,7 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-09-05,2026-2027,Newcastle United,AFC Bournemouth,D,H
 2026-09-05,2026-2027,Brentford,Sunderland AFC,D,D
 2026-09-05,2026-2027,Brighton & Hove Albion,Leeds United,D,H
-2026-09-05,2026-2027,Fulham FC,Crystal Palace,A,H
+2026-09-05,2026-2027,Fulham FC,Crystal Palace,A,D
 2026-09-05,2026-2027,Manchester City,Coventry City,H,H
 2026-09-05,2026-2027,Nottingham Forest,Tottenham Hotspur,D,D
 2026-09-05,2026-2027,Hull City,Aston Villa,D,A
@@ -1174,13 +1174,13 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-09-12,2026-2027,Chelsea FC,Hull City,D,H
 2026-09-12,2026-2027,Crystal Palace,Ipswich Town,A,H
 2026-09-12,2026-2027,Liverpool FC,Fulham FC,D,H
-2026-09-12,2026-2027,Tottenham Hotspur,Everton FC,D,H
+2026-09-12,2026-2027,Tottenham Hotspur,Everton FC,D,D
 2026-09-12,2026-2027,Sunderland AFC,Arsenal FC,A,A
 2026-09-13,2026-2027,Coventry City,Brighton & Hove Albion,A,A
 2026-09-13,2026-2027,Manchester United,Manchester City,A,A
 2026-09-14,2026-2027,Leeds United,Newcastle United,H,A
-2026-09-18,2026-2027,Brentford,Chelsea FC,H,A
-2026-09-19,2026-2027,Tottenham Hotspur,Aston Villa,A,H
+2026-09-18,2026-2027,Brentford,Chelsea FC,H,D
+2026-09-19,2026-2027,Tottenham Hotspur,Aston Villa,A,D
 2026-09-19,2026-2027,Brighton & Hove Albion,Arsenal FC,H,A
 2026-09-19,2026-2027,Everton FC,Ipswich Town,H,H
 2026-09-19,2026-2027,Newcastle United,Hull City,H,H
@@ -1197,9 +1197,9 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-10-10,2026-2027,Manchester United,Tottenham Hotspur,D,H
 2026-10-11,2026-2027,Crystal Palace,Nottingham Forest,H,D
 2026-10-11,2026-2027,Hull City,Everton FC,D,A
-2026-10-11,2026-2027,Liverpool FC,Manchester City,A,D
+2026-10-11,2026-2027,Liverpool FC,Manchester City,A,A
 2026-10-12,2026-2027,Coventry City,Newcastle United,H,A
-2026-10-17,2026-2027,Everton FC,Chelsea FC,A,D
+2026-10-17,2026-2027,Everton FC,Chelsea FC,A,A
 2026-10-17,2026-2027,Brentford,Liverpool FC,A,A
 2026-10-17,2026-2027,Fulham FC,Hull City,H,H
 2026-10-17,2026-2027,Manchester City,Ipswich Town,H,H
@@ -1212,8 +1212,8 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-10-23,2026-2027,Ipswich Town,Nottingham Forest,D,A
 2026-10-24,2026-2027,Aston Villa,Manchester City,H,A
 2026-10-24,2026-2027,Arsenal FC,Everton FC,H,H
-2026-10-24,2026-2027,Coventry City,Fulham FC,A,D
-2026-10-24,2026-2027,Chelsea FC,Tottenham Hotspur,A,H
+2026-10-24,2026-2027,Coventry City,Fulham FC,A,A
+2026-10-24,2026-2027,Chelsea FC,Tottenham Hotspur,A,D
 2026-10-25,2026-2027,Crystal Palace,Newcastle United,A,D
 2026-10-25,2026-2027,Hull City,Brentford,D,A
 2026-10-25,2026-2027,Liverpool FC,Brighton & Hove Albion,H,D
@@ -1221,13 +1221,13 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-10-25,2026-2027,Sunderland AFC,Leeds United,D,D
 2026-10-31,2026-2027,Chelsea FC,Manchester United,H,D
 2026-10-31,2026-2027,AFC Bournemouth,Leeds United,H,D
-2026-10-31,2026-2027,Brentford,Nottingham Forest,H,A
+2026-10-31,2026-2027,Brentford,Nottingham Forest,H,D
 2026-10-31,2026-2027,Coventry City,Sunderland AFC,H,A
-2026-10-31,2026-2027,Hull City,Ipswich Town,D,A
+2026-10-31,2026-2027,Hull City,Ipswich Town,D,D
 2026-10-31,2026-2027,Manchester City,Brighton & Hove Albion,A,H
 2026-10-31,2026-2027,Tottenham Hotspur,Crystal Palace,H,H
-2026-10-31,2026-2027,Aston Villa,Fulham FC,D,D
-2026-11-01,2026-2027,Liverpool FC,Arsenal FC,A,D
+2026-10-31,2026-2027,Aston Villa,Fulham FC,D,H
+2026-11-01,2026-2027,Liverpool FC,Arsenal FC,A,A
 2026-11-02,2026-2027,Newcastle United,Everton FC,A,H
 2026-11-06,2026-2027,Everton FC,Coventry City,H,H
 2026-11-07,2026-2027,Leeds United,Tottenham Hotspur,H,A

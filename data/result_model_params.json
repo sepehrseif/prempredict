@@ -1,14 +1,14 @@
 {
   "task": "result (H / D / A)",
-  "created": "2026-12-05 16:03",
-  "model_name": "GradientBoosting depth=2 lr=0.1 iter=100",
+  "created": "2026-12-06 11:42",
+  "model_name": "GradientBoosting depth=2 lr=0.03 iter=100",
   "hyperparameters": {
     "categorical_features": "from_dtype",
     "class_weight": "balanced",
     "early_stopping": "auto",
     "interaction_cst": null,
     "l2_regularization": 0.0,
-    "learning_rate": 0.1,
+    "learning_rate": 0.03,
     "loss": "log_loss",
     "max_bins": 255,
     "max_depth": 2,
@@ -64,52 +64,52 @@
   "valid_end_season": "2022-2023",
   "validation_scores_all_models": {
     "LogisticRegression C=0.01": {
-      "accuracy": 0.5190789473684211,
-      "macro_f1": 0.4620705903241336
+      "accuracy": 0.5177631578947368,
+      "macro_f1": 0.46030308163095524
     },
     "LogisticRegression C=0.1": {
       "accuracy": 0.5138157894736842,
       "macro_f1": 0.4567851260175965
     },
     "LogisticRegression C=1.0": {
-      "accuracy": 0.5131578947368421,
-      "macro_f1": 0.4570769254821155
+      "accuracy": 0.5144736842105263,
+      "macro_f1": 0.45815745295059734
     },
     "LogisticRegression C=10.0": {
       "accuracy": 0.5138157894736842,
-      "macro_f1": 0.4582918932739813
+      "macro_f1": 0.4576206776187111
     },
     "GradientBoosting depth=2 lr=0.03 iter=100": {
-      "accuracy": 0.4861842105263158,
-      "macro_f1": 0.4661044838107786
+      "accuracy": 0.49473684210526314,
+      "macro_f1": 0.4745857889717217
     },
     "GradientBoosting depth=2 lr=0.03 iter=200": {
-      "accuracy": 0.49078947368421055,
-      "macro_f1": 0.46790498885955056
+      "accuracy": 0.4953947368421053,
+      "macro_f1": 0.4729949068114401
     },
     "GradientBoosting depth=2 lr=0.1 iter=100": {
-      "accuracy": 0.49144736842105263,
-      "macro_f1": 0.4686119409548311
+      "accuracy": 0.4888157894736842,
+      "macro_f1": 0.4638763045159518
     },
     "GradientBoosting depth=2 lr=0.1 iter=200": {
-      "accuracy": 0.4855263157894737,
-      "macro_f1": 0.4606059603128232
+      "accuracy": 0.48289473684210527,
+      "macro_f1": 0.4573816263011074
     },
     "GradientBoosting depth=3 lr=0.03 iter=100": {
-      "accuracy": 0.4842105263157895,
-      "macro_f1": 0.46243118678948236
+      "accuracy": 0.48026315789473684,
+      "macro_f1": 0.4602673497390619
     },
     "GradientBoosting depth=3 lr=0.03 iter=200": {
-      "accuracy": 0.48289473684210527,
-      "macro_f1": 0.4590919609621123
+      "accuracy": 0.4769736842105263,
+      "macro_f1": 0.4542865252861458
     },
     "GradientBoosting depth=3 lr=0.1 iter=100": {
-      "accuracy": 0.47960526315789476,
-      "macro_f1": 0.45555577165721955
+      "accuracy": 0.4769736842105263,
+      "macro_f1": 0.44994237887784044
     },
     "GradientBoosting depth=3 lr=0.1 iter=200": {
-      "accuracy": 0.4756578947368421,
-      "macro_f1": 0.44573480129366283
+      "accuracy": 0.46578947368421053,
+      "macro_f1": 0.43985238991414066
     }
   },
   "baseline_validation": {
@@ -117,8 +117,8 @@
     "macro_f1": 0.20247366010077875
   },
   "test_scores": {
-    "accuracy": 0.4612903225806452,
-    "macro_f1": 0.4400998030671674
+    "accuracy": 0.47338709677419355,
+    "macro_f1": 0.4594035355124859
   },
   "baseline_test": {
     "accuracy": 0.4306451612903226,

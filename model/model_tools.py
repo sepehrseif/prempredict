@@ -1,4 +1,4 @@
-"""Candidate models, metrics and the report writer (shared by the training scripts)."""
+
 import itertools
 from pathlib import Path
 

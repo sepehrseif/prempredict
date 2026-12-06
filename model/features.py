@@ -1,11 +1,4 @@
-"""Paths, data loading and pre-match features (shared by all scripts in this folder).
 
-Every feature is known BEFORE kickoff:
-  - team ratings of the season
-  - Elo rating before the match
-  - average of the last 5 matches (the current match is excluded)
-Match statistics of the match itself (goals, shots, cards...) are never used as inputs.
-"""
 import difflib
 import re
 from pathlib import Path
@@ -46,7 +39,7 @@ FORM_WINDOW = 5
 
 ELO_START = 1500
 ELO_K = 20
-ELO_HOME_ADVANTAGE = 60
+ELO_HOME_ADVANTAGE = 40
 ELO_SEASON_CARRYOVER = 0.75  # at a new season, Elo moves 25% back toward the start value
 
 # One value per team; each becomes Home_x, Away_x and Diff_x
