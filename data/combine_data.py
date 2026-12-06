@@ -130,7 +130,7 @@ for year in range(START_YEAR, END_YEAR + 1):
 
     # Load files
     matches = pd.read_csv(csv_path)
-    # Remove rows without team names
+    # Keep the match columns used by the pipeline
     available_columns = [
         col for col in columns_to_keep
         if col in matches.columns
@@ -138,10 +138,19 @@ for year in range(START_YEAR, END_YEAR + 1):
 
     matches = matches[available_columns].copy()
 
-# Remove rows without team names
-    matches = matches.dropna(
-        subset=["HomeTeam", "AwayTeam"]
-    ).copy()
+    # Reject missing or blank team names instead of dropping rows.
+    for column in ("HomeTeam", "AwayTeam"):
+        names = matches[column].astype("string")
+        invalid = names.isna() | names.str.strip().eq("")
+
+        if invalid.any():
+            # Add 2 for the header and zero-based DataFrame index.
+            csv_row = matches.index[invalid][0] + 2
+
+            raise ValueError(
+                f"Team name check failed in {csv_path.name}, "
+                f"CSV row {csv_row}: {column} is missing or blank"
+            )
     ratings = pd.read_excel(excel_path)
 
     # Clean column names and team names
