@@ -101,6 +101,17 @@ duplicate matches. It replaces the previous database contents, so do not
 use this generated database to keep manually entered data.
 
 ### Data checks
+The pipeline stops if a source file is missing or a match has a missing
+or blank team name. The error identifies the failed check and file;
+team-name errors also include the CSV row number.
+
+One empty trailing record was removed from the 2014-2015 source CSV.
+All 380 matches were preserved.
+
+Run the pipeline test from the project root:
+
+python -m unittest discover -s tests -v
+
 
 The importer checks the CSV columns, converts dates to `YYYY-MM-DD`,
 and converts goals, statistics, and ratings to numbers.
