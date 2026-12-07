@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
 from django.db import IntegrityError, transaction
@@ -9,7 +9,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from .dashboard_demo import PREDICTIONS, VERSIONS
-
+from .forms import RegistrationForm
 
 class PremPredictAuthenticationForm(AuthenticationForm):
     error_messages = {
@@ -29,7 +29,7 @@ class PremPredictLoginView(LoginView):
 
 @require_http_methods(["GET", "POST"])
 def register(request):
-    form = UserCreationForm(request.POST if request.method == "POST" else None)
+    form = RegistrationForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
         try:
             with transaction.atomic():
