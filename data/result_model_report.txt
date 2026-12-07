@@ -1,5 +1,5 @@
 RESULT MODEL (H / D / A)
-Created: 2026-12-06 11:42
+Created: 2026-12-07 18:34
 Data file: C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\matches_with_ratings_all_seasons.csv
 Training:    4940 matches, seasons 2006-2007 to 2018-2019
 Validation:  1520 matches, seasons 2019-2020 to 2022-2023

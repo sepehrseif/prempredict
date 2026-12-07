@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 
 # ---------------------------------------------------------------- folders
-_WINDOWS_BASE = Path(r"C:\Users\abolf\Downloads\SEM\AI Applications\group07")
-# If the Windows folder does not exist, use the parent of the folder this file is in
-BASE_FOLDER = _WINDOWS_BASE if _WINDOWS_BASE.exists() else Path(__file__).resolve().parent.parent
+BASE_FOLDER = Path(__file__).resolve().parent.parent
+
+
 DATA_FOLDER = BASE_FOLDER / "data"
 MODEL_FOLDER = BASE_FOLDER / "model"
 RATING_FOLDER = DATA_FOLDER / "seasonal rating"  # files like 2026-2027.xlsx
