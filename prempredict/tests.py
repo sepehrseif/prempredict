@@ -67,6 +67,18 @@ class AccountTests(TestCase):
         self.assertEqual(User.objects.count(), 1)
 
 
+    # New email addresses are stored in lowercase.
+    def test_registration_saves_email_in_lowercase(self):
+        response = self.register(
+            "mixedcase",
+            email="Person@Example.com",
+        )
+
+        self.assertRedirects(response, reverse("login"))
+        user = User.objects.get(username="mixedcase")
+        self.assertEqual(user.email, "person@example.com")
+
+    
     def test_invalid_registration_creates_no_account(self):
         response = self.register("fan", password2="Different-pass-123!")
         self.assertIn("password2", response.context["form"].errors)
