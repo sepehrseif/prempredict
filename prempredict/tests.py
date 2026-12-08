@@ -12,6 +12,7 @@ class AccountTests(TestCase):
     def register(self, username, **extra):
         return self.client.post(reverse("register"), {
             "username": username,
+            "email": f"{username}@example.com",
             "password1": self.password,
             "password2": self.password,
             **extra,
@@ -46,6 +47,38 @@ class AccountTests(TestCase):
         self.assertRedirects(self.login("captain", self.password), reverse("dashboard"))
         self.assertContains(self.client.get(reverse("dashboard")), "<h1>Admin dashboard</h1>", html=True)
 
+    # Emails should be unique even when their capitalization differs.
+    def test_duplicate_email_is_rejected_case_insensitively(self):
+        User.objects.create_user(
+            username="existing",
+            email="person@example.com",
+            password=self.password,
+        )
+
+        response = self.register(
+            "another",
+            email="PERSON@EXAMPLE.COM",
+        )
+
+        self.assertContains(
+            response,
+            "An account with this email address already exists.",
+        )
+        self.assertEqual(User.objects.count(), 1)
+
+
+    # New email addresses are stored in lowercase.
+    def test_registration_saves_email_in_lowercase(self):
+        response = self.register(
+            "mixedcase",
+            email="Person@Example.com",
+        )
+
+        self.assertRedirects(response, reverse("login"))
+        user = User.objects.get(username="mixedcase")
+        self.assertEqual(user.email, "person@example.com")
+
+    
     def test_invalid_registration_creates_no_account(self):
         response = self.register("fan", password2="Different-pass-123!")
         self.assertIn("password2", response.context["form"].errors)
