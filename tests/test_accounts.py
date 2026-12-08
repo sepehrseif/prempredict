@@ -89,7 +89,7 @@ class AccountTests(TestCase):
         self.assertRedirects(self.login("fan", self.password), reverse("prediction"))
 
         prediction_page = self.client.get(reverse("prediction"))
-        self.assertContains(prediction_page, "Signed in as fan")
+        self.assertContains(prediction_page, "<span>Signed in as <strong>fan</strong></span>", html=True)
         self.assertContains(prediction_page, "Log out")
 
         self.assertRedirects(self.client.post(reverse("logout")), reverse("login"))
@@ -98,6 +98,21 @@ class AccountTests(TestCase):
             self.client.get(reverse("prediction")),
             f"{reverse('login')}?next={reverse('prediction')}",
         )
+
+    def test_protected_pages_require_login_again_after_logout(self):
+        self.client.force_login(User.objects.create_user("captain", password=self.password, is_staff=True))
+        self.client.post(reverse("logout"))
+        for page in ["prediction", "dashboard"]:
+            with self.subTest(page=page):
+                url = reverse(page)
+                self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
+
+    def test_protected_pages_are_not_cached_by_the_browser(self):
+        # Stops the back button from showing a signed-in page after logout.
+        self.client.force_login(User.objects.create_user("captain", password=self.password, is_staff=True))
+        for page in ["prediction", "dashboard"]:
+            with self.subTest(page=page):
+                self.assertIn("no-store", self.client.get(reverse(page))["Cache-Control"])
 
     def test_login_page_redirects_already_authenticated_users(self):
         self.client.force_login(User.objects.create_user("fan", password=self.password))

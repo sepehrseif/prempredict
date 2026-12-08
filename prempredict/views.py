@@ -125,6 +125,7 @@ def register(request):
     )
 
 
+@never_cache
 @login_required
 def prediction(request):
     return render(request, "prediction.html")
