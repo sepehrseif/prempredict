@@ -223,3 +223,65 @@ class EmailVerificationViewTests(TestCase):
         # Reusing the link must not change the original verification time.
         address.refresh_from_db()
         self.assertEqual(address.verified_at, original_verified_at)
+
+    
+        # Invalid links show an error when opened or submitted.
+    def test_invalid_link_shows_error(self):
+        # Build a verification URL with an invalid token.
+        url = reverse(
+            "verify_email",
+            kwargs={"token": "invalid-token"},
+        )
+
+        # Check both opening the page and submitting the form.
+        responses = [
+            self.client.get(url),
+            self.client.post(url),
+        ]
+
+        for response in responses:
+            # Show the invalid-link message.
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.context["status"], "invalid")
+            self.assertContains(response, "Invalid link")
+
+            # Invalid links must not display a confirmation form.
+            self.assertNotContains(response, '<form method="post">')
+
+
+        # Expired links show an error and leave the email unverified.
+    def test_expired_link_shows_error(self):
+        # Create an account with an unverified email.
+        user = get_user_model().objects.create_user(
+            username="expired-link-user",
+        )
+        address = EmailAddress.objects.create(
+            user=user,
+            email="person@example.com",
+        )
+
+        # Create the token at a fixed time.
+        issued_at = 1_800_000_000
+        with patch("django.core.signing.time.time", return_value=issued_at):
+            token = make_email_verification_token(address)
+
+        url = reverse("verify_email", kwargs={"token": token})
+
+        # Open and submit the link after its 24-hour lifetime.
+        expired_at = issued_at + EMAIL_VERIFICATION_MAX_AGE + 1
+        with patch("django.core.signing.time.time", return_value=expired_at):
+            responses = [
+                self.client.get(url),
+                self.client.post(url),
+            ]
+
+        for response in responses:
+            # Show the expiry message without a confirmation form.
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.context["status"], "expired")
+            self.assertContains(response, "Link expired")
+            self.assertNotContains(response, '<form method="post">')
+
+        # An expired link must never verify the email.
+        address.refresh_from_db()
+        self.assertIsNone(address.verified_at)
