@@ -13,6 +13,8 @@ from django.core import signing
 #expiring the token  test
 from unittest.mock import patch
 
+from django.urls import reverse
+
 
 
 
@@ -143,3 +145,81 @@ class EmailVerificationTokenTests(TestCase):
 
         address.refresh_from_db()
         self.assertEqual(address.verified_at, verified_at)
+
+
+
+
+
+class EmailVerificationViewTests(TestCase):
+    # Opening the link shows confirmation without verifying the email.
+    def test_opening_link_does_not_verify_email(self):
+        # Create an account with an unverified email.
+        user = get_user_model().objects.create_user(
+            username="verification-page-user",
+        )
+        address = EmailAddress.objects.create(
+            user=user,
+            email="person@example.com",
+        )
+
+        # Build the verification URL using a valid token.
+        token = make_email_verification_token(address)
+        url = reverse("verify_email", kwargs={"token": token})
+
+        # Open the page as a visitor would in their browser.
+        response = self.client.get(url)
+
+        # Check that the confirmation page appears.
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(
+            response,
+            "registration/verify_email.html",
+        )
+        self.assertEqual(response.context["status"], "confirm")
+        self.assertContains(response, "Verify email")
+
+        # Opening the page must leave the email unverified.
+        address.refresh_from_db()
+        self.assertIsNone(address.verified_at)
+
+
+
+        # Submitting the confirmation form verifies the email once.
+    def test_submitting_form_verifies_email(self):
+        # Create an account with an unverified email.
+        user = get_user_model().objects.create_user(
+            username="confirm-email-user",
+        )
+        address = EmailAddress.objects.create(
+            user=user,
+            email="person@example.com",
+        )
+
+        # Build a valid verification link.
+        token = make_email_verification_token(address)
+        url = reverse("verify_email", kwargs={"token": token})
+
+        # Submit the form as if the user clicked Verify email.
+        response = self.client.post(url)
+
+        # Show success and save the verification time.
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["status"], "success")
+        self.assertContains(response, "Email verified")
+
+        address.refresh_from_db()
+        self.assertIsNotNone(address.verified_at)
+        original_verified_at = address.verified_at
+
+        # Submitting the same link again must be rejected.
+        repeated_response = self.client.post(url)
+
+        self.assertEqual(repeated_response.context["status"], "invalid")
+        self.assertContains(
+            repeated_response,
+            "This verification link is invalid or has already been used.",
+        )
+
+        # Reusing the link must not change the original verification time.
+        address.refresh_from_db()
+        self.assertEqual(address.verified_at, original_verified_at)
