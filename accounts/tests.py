@@ -3,6 +3,17 @@ from django.db import IntegrityError, transaction
 from django.test import TestCase
 
 from .models import EmailAddress
+from .tokens import (
+    EMAIL_VERIFICATION_MAX_AGE,
+    get_email_address_from_token,
+    make_email_verification_token,
+    verify_email_token,
+)
+from django.core import signing
+#expiring the token  test
+from unittest.mock import patch
+
+
 
 
 class EmailAddressTests(TestCase):
@@ -42,3 +53,93 @@ class EmailAddressTests(TestCase):
                 )
 
         self.assertEqual(EmailAddress.objects.count(), 1)
+
+
+class EmailVerificationTokenTests(TestCase):
+    # A valid token identifies the correct unverified email.
+    def test_valid_token_returns_email_address(self):
+        user = get_user_model().objects.create_user(
+            username="token-user",
+        )
+        address = EmailAddress.objects.create(
+            user=user,
+            email="person@example.com",
+        )
+
+        token = make_email_verification_token(address)
+        result = get_email_address_from_token(token)
+
+        self.assertEqual(result.pk, address.pk)
+
+        address.refresh_from_db()
+        self.assertIsNone(address.verified_at)
+
+        # Changing the signed data makes the token invalid.
+    def test_tampered_token_is_rejected(self):
+        user = get_user_model().objects.create_user(
+            username="tampered-token-user",
+        )
+        address = EmailAddress.objects.create(
+            user=user,
+            email="person@example.com",
+        )
+
+        token = make_email_verification_token(address)
+        tampered_token = "changed" + token
+
+        with self.assertRaises(signing.BadSignature):
+            get_email_address_from_token(tampered_token)
+
+        address.refresh_from_db()
+        self.assertIsNone(address.verified_at)
+
+
+
+        # Tokens older than 24 hours must be rejected.
+    def test_expired_token_is_rejected(self):
+        user = get_user_model().objects.create_user(
+            username="expired-token-user",
+        )
+        address = EmailAddress.objects.create(
+            user=user,
+            email="person@example.com",
+        )
+
+        issued_at = 1_800_000_000
+
+        with patch("django.core.signing.time.time", return_value=issued_at):
+            token = make_email_verification_token(address)
+
+        expired_at = issued_at + EMAIL_VERIFICATION_MAX_AGE + 1
+
+        with patch("django.core.signing.time.time", return_value=expired_at):
+            with self.assertRaises(signing.SignatureExpired):
+                get_email_address_from_token(token)
+
+        address.refresh_from_db()
+        self.assertIsNone(address.verified_at)
+
+
+        # Verification succeeds once, and the same token cannot be reused.
+    def test_verification_token_cannot_be_reused(self):
+        user = get_user_model().objects.create_user(
+            username="single-use-user",
+        )
+        address = EmailAddress.objects.create(
+            user=user,
+            email="person@example.com",
+        )
+        token = make_email_verification_token(address)
+
+        verified_address = verify_email_token(token)
+
+        self.assertEqual(verified_address.pk, address.pk)
+        self.assertIsNotNone(verified_address.verified_at)
+
+        verified_at = verified_address.verified_at
+
+        with self.assertRaises(EmailAddress.DoesNotExist):
+            verify_email_token(token)
+
+        address.refresh_from_db()
+        self.assertEqual(address.verified_at, verified_at)
