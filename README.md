@@ -108,9 +108,9 @@ team-name errors also include the CSV row number.
 One empty trailing record was removed from the 2014-2015 source CSV.
 All 380 matches were preserved.
 
-Run the pipeline test from the project root:
+Run all tests, including the pipeline test, from the project root:
 
-python -m unittest discover -s tests -v
+python manage.py test
 
 
 The importer checks the CSV columns, converts dates to `YYYY-MM-DD`,
@@ -213,7 +213,7 @@ matching the user's email, including for staff and superuser accounts.
 
 The standard Django `createsuperuser` command prompts for an optional email address. Press Enter to leave it blank, or use `--email ""` as shown above to skip the prompt.
 
-Django's built-in migrations create the account and session tables in `db.sqlite3` in the project root. Git ignores this local file. Registration and login work independently of `data/matches.sqlite3`. Run `python manage.py test` to check the account flow in an isolated test database.
+Django's built-in migrations create the account and session tables in `db.sqlite3` in the project root. Git ignores this local file. Registration and login work independently of `data/matches.sqlite3`. Run `python manage.py test` to check the account flow in an isolated test database. The account tests live in `tests/test_accounts.py`.
 
 ## Description
 Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
