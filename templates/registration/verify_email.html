@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% comment %}Set the title shown in the browser tab.{% endcomment %}
+{% block title %}Verify your email{% endblock %}
+
+{% block content %}
+  {% comment %}Use the same layout and styling as the account pages.{% endcomment %}
+  <div class="auth-layout">
+    <section class="auth-panel">
+
+      {% comment %}Show a confirmation button when the link is valid.{% endcomment %}
+      {% if status == "confirm" %}
+        <h1>Verify your email</h1>
+        <p>Click below to confirm that this email address belongs to you.</p>
+
+        {% comment %}Submit to the current URL to confirm the email.{% endcomment %}
+        <form method="post">
+          {% comment %}Protect the form against forged requests.{% endcomment %}
+          {% csrf_token %}
+
+          <button class="primary-button" type="submit">
+            Verify email
+          </button>
+        </form>
+
+      {% comment %}Show success after the email has been verified.{% endcomment %}
+      {% elif status == "success" %}
+        <h1>Email verified</h1>
+        <p>Your email address has been verified successfully.</p>
+
+      {% comment %}Explain that the link has passed its expiry time.{% endcomment %}
+      {% elif status == "expired" %}
+        <h1>Link expired</h1>
+        <p>This verification link has expired. Please request a new one.</p>
+
+      {% comment %}Handle invalid links and links that were already used.{% endcomment %}
+      {% else %}
+        <h1>Invalid link</h1>
+        <p>This verification link is invalid or has already been used.</p>
+      {% endif %}
+
+      {% comment %}Provide a way back to the login page in every state.{% endcomment %}
+      <p class="auth-note">
+        <a href="{% url 'login' %}">Back to login</a>
+      </p>
+    </section>
+  </div>
+{% endblock %}
