@@ -157,7 +157,7 @@ To create a local administrator while the app is running, open a second terminal
 docker compose exec web python manage.py createsuperuser --email ""
 ```
 
-Compose mounts the project folder at `/app`. Django stores accounts and sessions in `/app/db.sqlite3`, so the same file on your Mac is available after `docker compose down` and `docker compose up`. To check persistence, register a fan, run `docker compose up -d --force-recreate web`, then sign in with the same credentials in a private browser window.
+Compose mounts the project folder at `/app`. Django stores accounts and sessions in `/app/db.sqlite3`, so the same file on your Mac is available after `docker compose down` and `docker compose up`. To check persistence, register a fan and verify their email using the link in the server terminal. Then run `docker compose up -d --force-recreate web` and sign in with the same credentials in a private browser window.
 
 ### While developing
 
@@ -193,7 +193,23 @@ python manage.py runserver
 
 If you created the environment before, update it to the pinned versions in `requirements.txt` with `conda env update -f environment.yml --prune`.
 
-Open <http://127.0.0.1:8000/register/> to create a fan account. Registration takes you to the login page. Sign in with the same username and password to reach the match prediction screen. Select **Log out** in the header to end the session and return to the login page. Staff accounts land on the admin dashboard.
+### Register, verify your email, and log in
+
+1. Open <http://127.0.0.1:8000/register/> and create an account.
+2. Find the verification link in the terminal running the development server.
+3. Open the link and click **Verify email**.
+4. Open <http://127.0.0.1:8000/login/> and sign in with your username and password.
+
+Unverified accounts cannot log in. During local development, emails are
+printed to the terminal instead of being delivered to an inbox.
+When using Docker, check the `docker compose up` output for the link.
+
+Select **Log out** in the header to end your session.
+Verified staff accounts land on the admin dashboard.
+
+Creating a superuser does not automatically create a verified EmailAddress
+record. Signing in through the application requires a verified email record
+matching the user's email, including for staff and superuser accounts.
 
 The standard Django `createsuperuser` command prompts for an optional email address. Press Enter to leave it blank, or use `--email ""` as shown above to skip the prompt.
 
