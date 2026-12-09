@@ -3,8 +3,42 @@
 {% block title %}Match prediction{% endblock %}
 
 {% block content %}
-  <section class="prediction-panel">
-    <h1>Match prediction</h1>
-    <p>Match predictions are coming soon.</p>
+  <section class="match-setup" aria-labelledby="setup-heading">
+    <header class="setup-intro">
+      <p class="eyebrow">Premier League {{ season }}</p>
+      <h1 id="setup-heading">Pick your match</h1>
+    </header>
+
+    <form method="post" class="matchup-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-error" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="matchup">
+        {% for field in form %}
+          <div class="side" data-side="{% if forloop.first %}home{% else %}away{% endif %}">
+            <label class="side-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            <select class="team-select" id="{{ field.id_for_label }}" name="{{ field.html_name }}">
+              {% for team in teams %}
+                <option value="{{ team.name }}"{% if team.name == field.value %} selected{% endif %}>{{ team.name }}</option>
+              {% endfor %}
+            </select>
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+      </div>
+
+      <button class="primary-button" type="submit">Get prediction</button>
+    </form>
+
+    {% if matchup %}
+      <section class="match-result" aria-labelledby="result-heading">
+        <h2 id="result-heading">{{ matchup.0.name }} vs {{ matchup.1.name }}</h2>
+        <p>The prediction model is not connected yet. This match is ready to send to it.</p>
+      </section>
+    {% endif %}
   </section>
 {% endblock %}

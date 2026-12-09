@@ -16,7 +16,8 @@ from accounts.emails import emails_print_to_terminal, send_verification_email
 from accounts.models import EmailAddress
 
 from .dashboard_demo import PREDICTIONS, VERSIONS
-from .forms import RegistrationForm
+from .forms import MatchSelectionForm, RegistrationForm
+from .teams import CURRENT_SEASON, load_teams
 
 
 class PremPredictAuthenticationForm(AuthenticationForm):
@@ -125,8 +126,28 @@ def register(request):
 
 @never_cache
 @login_required
+@require_http_methods(["GET", "POST"])
 def prediction(request):
-    return render(request, "prediction.html")
+    teams = load_teams(CURRENT_SEASON)
+    if request.method == "POST":
+        form = MatchSelectionForm(request.POST, teams=teams)
+    else:
+        form = MatchSelectionForm(teams=teams, initial={
+            "home_team": teams[0].name,
+            "away_team": teams[1].name,
+        })
+
+    matchup = None
+    if form.is_valid():
+        by_name = {team.name: team for team in teams}
+        matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
+
+    return render(request, "prediction.html", {
+        "form": form,
+        "teams": teams,
+        "season": CURRENT_SEASON.replace("-20", "–"),
+        "matchup": matchup,
+    })
 
 
 @never_cache
