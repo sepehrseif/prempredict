@@ -1,10 +1,97 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Match prediction{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'prempredict/prediction.css' %}">
+  <script defer src="{% static 'prempredict/team-ring.js' %}"></script>
+{% endblock %}
 
 {% block content %}
-  <section class="prediction-panel">
-    <h1>Match prediction</h1>
-    <p>Match predictions are coming soon.</p>
+  {% include "includes/crest_defs.html" %}
+  <section class="match-setup" aria-labelledby="setup-heading">
+    <header class="setup-intro">
+      <p class="eyebrow">Premier League {{ season }}</p>
+      <h1 id="setup-heading">Pick your match</h1>
+      <p class="setup-lede">Choose the home and away team to get a prediction for the match.</p>
+    </header>
+
+    <form method="post" class="matchup-form" action="{% url 'prediction' %}#match-result">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-error" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="matchup">
+        {% for side in sides %}
+          {% if not forloop.first %}<div class="versus" aria-hidden="true"><span>VS</span></div>{% endif %}
+          <div class="side side-{{ side.key }}" data-side="{{ side.key }}">
+            <label class="side-label" for="{{ side.field.id_for_label }}">{{ side.label }} team</label>
+            <select class="team-select" id="{{ side.field.id_for_label }}" name="{{ side.field.html_name }}">
+              {% for team in teams %}
+                <option value="{{ team.name }}"{% if team.name == side.team.name %} selected{% endif %}>{{ team.name }}</option>
+              {% endfor %}
+            </select>
+            {{ side.field.errors }}
+
+            <div class="ring" data-ring hidden>
+              <button type="button" class="ring-step" data-step="-1" tabindex="-1" aria-label="Previous team">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+              </button>
+              <div class="ring-window" role="listbox" tabindex="0" aria-label="{{ side.label }} team">
+                <div class="ring-highlight" aria-hidden="true"></div>
+                <ul class="ring-track" role="presentation">
+                  {% for team in teams %}
+                    <li class="ring-item" role="option" id="{{ side.key }}-team-{{ forloop.counter0 }}" aria-selected="false" data-value="{{ team.name }}">
+                      <span class="ring-crest">{% include "includes/crest.html" %}</span>
+                      <span class="ring-name">{{ team.short_name }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+              <button type="button" class="ring-step" data-step="1" tabindex="-1" aria-label="Next team">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+
+            <article class="team-card" aria-live="polite">
+              <div class="card-crest">{% include "includes/crest.html" with team=side.team %}</div>
+              <div class="card-body">
+                <h2 class="card-name">{{ side.team.name }}</h2>
+                <p class="card-overall"><span class="overall-value">{{ side.team.overall|floatformat:"-1" }}</span> <abbr title="Overall rating">OVR</abbr></p>
+                <dl class="card-stats">
+                  {% for label, title, value, length in side.team.stats %}
+                    <div class="stat">
+                      <dt><abbr title="{{ title }}">{{ label }}</abbr></dt>
+                      <dd>
+                        <span class="stat-value">{{ value|floatformat:"-1" }}</span>
+                        <span class="stat-bar"><span class="stat-fill" style="transform: scaleX({{ length }})"></span></span>
+                      </dd>
+                    </div>
+                  {% endfor %}
+                </dl>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+
+      <button class="primary-button predict-button" type="submit">Get prediction</button>
+    </form>
+
+    {% if matchup %}
+      <section class="match-result" id="match-result" aria-labelledby="result-heading">
+        <h2 class="visually-hidden" id="result-heading">{{ matchup.0.name }} vs {{ matchup.1.name }}</h2>
+        <div class="result-teams" aria-hidden="true">
+          <div class="result-team result-home">{% include "includes/crest.html" with team=matchup.0 %}<span>{{ matchup.0.short_name }}</span></div>
+          <span class="result-versus">VS</span>
+          <div class="result-team result-away">{% include "includes/crest.html" with team=matchup.1 %}<span>{{ matchup.1.short_name }}</span></div>
+        </div>
+        <p class="result-note">The prediction model is not connected yet. This match is ready to send to it.</p>
+      </section>
+    {% endif %}
   </section>
+  {{ team_cards|json_script:"team-cards" }}
 {% endblock %}

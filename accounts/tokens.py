@@ -1,13 +1,13 @@
 from django.core import signing
-from .models import EmailAddress
 from django.utils import timezone
+
+from .models import EmailAddress
+
 # Keep email verification tokens separate from other signed data.
 EMAIL_VERIFICATION_SALT = "accounts.email-verification"
 
 # Verification links will be valid for 24 hours.
 EMAIL_VERIFICATION_MAX_AGE = 24 * 60 * 60
-
-
 
 
 def make_email_verification_token(address):

@@ -196,8 +196,9 @@ If you created the environment before, update it to the pinned versions in `requ
 ### Register, verify your email, and log in
 
 1. Open <http://127.0.0.1:8000/register/> and create an account.
-2. Find the verification link in the terminal running the development server.
-3. Open the link and click **Verify email**.
+2. On the login page, select **Verify your email** in the "Account created" message.
+   The same link is also printed in the terminal running the development server.
+3. Click **Verify email**.
 4. Open <http://127.0.0.1:8000/login/> and sign in with your username and password.
 
 Unverified accounts cannot log in. During local development, emails are
@@ -214,6 +215,18 @@ matching the user's email, including for staff and superuser accounts.
 The standard Django `createsuperuser` command prompts for an optional email address. Press Enter to leave it blank, or use `--email ""` as shown above to skip the prompt.
 
 Django's built-in migrations create the account and session tables in `db.sqlite3` in the project root. Git ignores this local file. Registration and login work independently of `data/matches.sqlite3`. Run `python manage.py test` to check the account flow in an isolated test database. The account tests live in `tests/test_accounts.py`.
+
+### Pick a match
+
+After logging in, fans land on **Pick your match** at <http://127.0.0.1:8000/prediction/>.
+Spin the crest ring on each side to choose the home and away team: drag it, scroll it,
+click a crest, or use the arrow keys (type a letter to jump to a team). The team picked
+on one side is marked "taken" on the other, and the server also rejects the same team
+twice. Without JavaScript the rings fall back to plain dropdowns.
+
+The teams come from `data/seasonal rating/2026-2027.xlsx`, the same file the prediction
+model reads, so the names match the model exactly. The prediction itself is not connected yet: **Get prediction** shows the
+chosen match, ready to pass to the model.
 
 ## Description
 Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.

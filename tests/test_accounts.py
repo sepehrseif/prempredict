@@ -1,11 +1,16 @@
+import io
+import re
+from contextlib import redirect_stdout
+
 from django.contrib.auth import SESSION_KEY
 from django.contrib.auth.hashers import identify_hasher
 from django.contrib.auth.models import User
 from django.contrib.sessions.models import Session
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
+from accounts.emails import CONSOLE_EMAIL_BACKEND
 from accounts.models import EmailAddress
 
 
@@ -96,6 +101,21 @@ class AccountTests(TestCase):
         self.assertEqual(user.email, "person@example.com")
 
     
+    def test_local_registration_links_to_verification_from_the_browser(self):
+        # Locally the email only reaches the terminal, so the login page links to it too.
+        with override_settings(EMAIL_BACKEND=CONSOLE_EMAIL_BACKEND), redirect_stdout(io.StringIO()) as terminal:
+            response = self.client.post(reverse("register"), {
+                "username": "fan",
+                "email": "fan@example.com",
+                "password1": self.password,
+                "password2": self.password,
+            }, follow=True)
+
+        link = re.search(r'<p class="notice">.*?<a href="([^"]+)">Verify your email</a>', response.content.decode())
+        self.assertIsNotNone(link)
+        self.assertIn(link.group(1), terminal.getvalue())
+        self.assertEqual(self.client.get(link.group(1)).context["status"], "confirm")
+
     def test_invalid_registration_creates_no_account(self):
         response = self.register("fan", password2="Different-pass-123!")
         self.assertIn("password2", response.context["form"].errors)

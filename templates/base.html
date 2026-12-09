@@ -10,21 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Manrope:wght@700;800&amp;display=swap">
     <link rel="stylesheet" href="{% static 'prempredict/site.css' %}">
-        {% block head %}{% endblock %}
-
-    <style>
-      .auth-notice {
-        display: block;
-        background: #c4f768;
-        color: #0a1210;
-        font-size: 24px;
-        font-weight: 700;
-        line-height: 1.5;
-        padding: 24px;
-        margin: 24px 0;
-        border-radius: 12px;
-      }
-    </style>
+    {% block head %}{% endblock %}
   </head>
   <body>
     <header class="site-header">
@@ -49,16 +35,8 @@
         {% endblock %}
       </div>
     </header>
-    <main class="shell">
-      {% comment %}Show feedback after actions such as registration.{% endcomment %}
-      {% if messages %}
-        <div aria-live="polite">
-          {% for message in messages %}
-            <p class="auth-notice">{{ message }}</p>
-          {% endfor %}
-        </div>
-      {% endif %}
-
+    <main class="shell {% block main_class %}{% endblock %}">
+      {% block messages %}{% include "messages.html" %}{% endblock %}
       {% block content %}{% endblock %}
     </main>
   </body>

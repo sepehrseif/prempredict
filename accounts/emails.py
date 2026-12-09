@@ -5,6 +5,13 @@ from django.urls import reverse
 from .tokens import make_email_verification_token
 
 
+CONSOLE_EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+
+def emails_print_to_terminal():
+    return settings.EMAIL_BACKEND == CONSOLE_EMAIL_BACKEND
+
+
 def send_verification_email(request, address):
     # Create a signed token for this email record.
     token = make_email_verification_token(address)
@@ -36,9 +43,10 @@ def send_verification_email(request, address):
         fail_silently=False,
     )
 
-
     # Print a plain verification link when using the local console backend.
-    if settings.EMAIL_BACKEND == "django.core.mail.backends.console.EmailBackend":
+    if emails_print_to_terminal():
         print("\nLocal email verification link:")
         print(verification_url)
         print()
+
+    return verification_url
