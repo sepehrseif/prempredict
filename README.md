@@ -216,6 +216,20 @@ The standard Django `createsuperuser` command prompts for an optional email addr
 
 Django's built-in migrations create the account and session tables in `db.sqlite3` in the project root. Git ignores this local file. Registration and login work independently of `data/matches.sqlite3`. Run `python manage.py test` to check the account flow in an isolated test database. The account tests live in `tests/test_accounts.py`.
 
+### Pick a match
+
+After logging in, fans land on **Pick your match** at <http://127.0.0.1:8000/prediction/>.
+Spin the crest ring on each side to choose the home and away team: drag it, scroll it,
+click a crest, or use the arrow keys (type a letter to jump to a team). The team picked
+on one side is marked "taken" on the other, and the server also rejects the same team
+twice. Without JavaScript the rings fall back to plain dropdowns.
+
+The teams come from `data/seasonal rating/2026-2027.xlsx`, the same file the prediction
+model reads, so the names match the model exactly. Crests are simple badges drawn from
+each club's colours in `prempredict/teams.py`; a team missing there still appears with a
+neutral badge. The prediction itself is not connected yet: **Get prediction** shows the
+chosen match, ready to pass to the model.
+
 ## Description
 Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
