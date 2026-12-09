@@ -23,9 +23,7 @@ from features import (
     load_season_ratings, resolve_team, team_state,
 )
 from model_tools import probabilities
-from poisson_tools import (
-    POISSON_MODEL_PATH, POISSON_PARAMS_PATH, most_likely_scores, result_from_score,
-)
+from poisson_tools import POISSON_MODEL_PATH, POISSON_PARAMS_PATH
 
 parser = argparse.ArgumentParser(description="Predict one football match")
 parser.add_argument("home_team", nargs="?", help="home team, e.g. 'Arsenal FC'")
@@ -75,20 +73,27 @@ result = result_model.predict(X)[0]
 proba = probabilities(probability_model, X).iloc[0]
 
 xg = poisson_model.expected_goals(X).iloc[0]
-grid = poisson_model.predict_grid(X)
+grid = poisson_model.predict_grid(X)[0]                  # table: grid[home goals, away goals]
 poisson_proba = poisson_model.predict_proba(X).iloc[0]
-mode_home, mode_away = most_likely_scores(grid)
-mode_home, mode_away = int(mode_home[0]), int(mode_away[0])
-poisson_result = result_from_score(mode_home, mode_away).item()
+poisson_result = poisson_proba.idxmax()                   # winner = highest summed probability
+
+# result of every cell in the scoreline table (H / D / A)
+goals = np.arange(grid.shape[0])
+cell_result = np.where(goals[:, None] > goals[None, :], "H",
+                       np.where(goals[:, None] == goals[None, :], "D", "A"))
+
+# most likely score among the scorelines that give the predicted result
+consistent = np.where(cell_result == poisson_result, grid, 0.0)
+mode_home, mode_away = np.unravel_index(consistent.argmax(), consistent.shape)
 
 names = {"H": f"{home_team} win", "D": "Draw", "A": f"{away_team} win"}
 
 print(f"\n{home_team} (home) vs {away_team} (away) - season {season}")
 
 print("\nPredicted result")
-print(f"  Result model (balanced classes):      {names[result]}")
-print(f"  Probability model (most likely):      {names[proba.idxmax()]}")
-print(f"  Poisson model (most likely score):    {names[poisson_result]}")
+print(f"  Result model (balanced classes):   {names[result]}")
+print(f"  Probability model (most likely):   {names[proba.idxmax()]}")
+print(f"  Poisson model (most likely):       {names[poisson_result]}")
 
 print("\nProbabilities")
 print(f"  {'':<28}{'Prob. model':>12}{'Poisson':>10}")
@@ -97,12 +102,13 @@ for key in ("H", "D", "A"):
 
 print("\nPoisson goal prediction")
 print(f"  Expected goals: {home_team} {xg['xG_Home']:.2f} - {xg['xG_Away']:.2f} {away_team}")
-print(f"  Most likely score: {mode_home}-{mode_away}")
-print("  Most likely scorelines:")
-flat = grid[0].ravel()
-size = grid.shape[1]
+print(f"  Predicted score: {mode_home}-{mode_away}  "
+      f"(most likely score that gives: {names[poisson_result]})")
+print("  Top scorelines (all results):")
+flat = grid.ravel()
 for idx in np.argsort(flat)[::-1][:5]:
-    print(f"    {idx // size}-{idx % size}: {flat[idx]:.1%}")
+    h, a = divmod(idx, grid.shape[1])
+    print(f"    {h}-{a}: {flat[idx]:.1%}  ({names[cell_result[h, a]]})")
 
 inputs = pd.DataFrame({
     home_team: [X.loc[0, f"Home_{a}"] for a in PROFILE_ATTRS],
