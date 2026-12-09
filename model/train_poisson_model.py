@@ -153,8 +153,10 @@ if PROBABILITY_TEST_PREDICTIONS_PATH.exists():
             and (other["HomeTeam"].to_numpy() == test["HomeTeam"].to_numpy()).all()
             and (other["AwayTeam"].to_numpy() == test["AwayTeam"].to_numpy()).all())
     if same:
-        other_proba = pd.DataFrame({"H": other["P_Home"], "D": other["P_Draw"], "A": other["P_Away"]},
-                                   index=test.index)
+        other_proba = pd.DataFrame(
+            {"H": other["P_Home"].to_numpy(), "D": other["P_Draw"].to_numpy(), "A": other["P_Away"].to_numpy()},
+            index=test.index,
+        )
         rows["Probability model (LR / GB)"] = outcome_scores(other_proba, y_test)
     else:
         report.add("(probability_test_predictions.csv does not match the current test set - "

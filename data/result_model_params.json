@@ -1,6 +1,6 @@
 {
   "task": "result (H / D / A)",
-  "created": "2026-12-08 20:10",
+  "created": "2026-12-09 11:35",
   "model_name": "GradientBoosting depth=2 lr=0.03 iter=100",
   "hyperparameters": {
     "categorical_features": "from_dtype",

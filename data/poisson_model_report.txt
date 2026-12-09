@@ -1,0 +1,83 @@
+POISSON GOAL MODEL (expected goals -> score -> home win / draw / away win)
+Created: 2026-12-09 11:40
+Data file: C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\matches_with_ratings_all_seasons.csv
+Training:    4940 matches, seasons 2006-2007 to 2018-2019
+Validation:  1520 matches, seasons 2019-2020 to 2022-2023
+Test:        1240 matches, seasons 2023-2024 to 2026-2027
+
+STEP 1 - VALIDATION (fitted on the training seasons)
+Model                      Log loss    Brier      RPS     Acc   MAE H   MAE A
+Baseline (frequencies)       1.0715   0.6488   0.2356   0.436
+Poisson alpha=0.1            0.9802   0.5819   0.2034   0.538   0.959   0.899
+Poisson alpha=0.01           0.9804   0.5820   0.2034   0.539   0.959   0.899
+Poisson alpha=0.0001         0.9806   0.5821   0.2035   0.538   0.959   0.899
+Poisson alpha=0.001          0.9806   0.5821   0.2035   0.537   0.959   0.899
+Poisson alpha=1.0            0.9812   0.5829   0.2038   0.532   0.961   0.898
+Poisson alpha=10.0           0.9972   0.5945   0.2092   0.513   0.982   0.905
+Poisson alpha=100.0          1.0506   0.6334   0.2279   0.436   1.048   0.933
+
+Chosen model (lowest outcome log loss on validation): Poisson alpha=0.1
+
+STEP 2 - TEST (fitted on training + validation seasons)
+Model                      Log loss    Brier      RPS     Acc
+Baseline (frequencies)       1.0749   0.6509   0.2325   0.431
+Poisson alpha=0.1            0.9787   0.5836   0.1998   0.521
+
+Goal predictions on the test seasons
+  Average goals   home: actual 1.606  predicted 1.527   away: actual 1.360  predicted 1.225
+  MAE             home: 0.972   away: 0.871
+  Poisson deviance home: 1.104   away: 1.078
+  Exact score hit rate (most likely scoreline): 0.123
+  Result accuracy when the winner is taken from the most likely scoreline: 0.431
+
+Calibration on the test seasons (when the model says X%, how often does it happen?):
+
+Outcome H
+               matches  predicted  actual
+bucket                                   
+(-0.001, 0.2]       96      0.152   0.146
+(0.2, 0.3]         179      0.253   0.218
+(0.3, 0.4]         260      0.353   0.365
+(0.4, 0.5]         266      0.453   0.398
+(0.5, 0.6]         184      0.549   0.560
+(0.6, 1.0]         255      0.698   0.694
+
+Outcome D
+               matches  predicted  actual
+bucket                                   
+(-0.001, 0.2]      203      0.165   0.167
+(0.2, 0.3]        1037      0.247   0.262
+(0.3, 0.4]           0        NaN     NaN
+(0.4, 0.5]           0        NaN     NaN
+(0.5, 0.6]           0        NaN     NaN
+(0.6, 1.0]           0        NaN     NaN
+
+Outcome A
+               matches  predicted  actual
+bucket                                   
+(-0.001, 0.2]      306      0.132   0.111
+(0.2, 0.3]         306      0.252   0.265
+(0.3, 0.4]         261      0.348   0.352
+(0.4, 0.5]         181      0.443   0.409
+(0.5, 0.6]         118      0.546   0.551
+(0.6, 1.0]          68      0.675   0.794
+
+STEP 3 - COMPARISON ON THE SAME TEST MATCHES
+
+Model                                     Log loss    Brier      RPS     Acc
+Baseline (frequencies)                      1.0749   0.6509   0.2325   0.431
+Poisson (Poisson alpha=0.1)                 0.9787   0.5836   0.1998   0.521
+Probability model (LR / GB)                 0.9807   0.5853   0.2003   0.517
+(log loss, Brier and RPS: lower is better; Acc: higher is better)
+
+Share of each result: actual vs predicted (hard predictions)
+Result model accuracy: 0.473
+   Actual  Poisson argmax  Poisson scoreline  Probability model  Result model
+H   0.431           0.646              0.306              0.647         0.348
+D   0.247           0.000              0.594              0.000         0.315
+A   0.323           0.354              0.099              0.353         0.337
+
+STEP 4 - FINAL MODEL
+Refitted on all 7700 matches (2006-2007 to 2026-2027) and saved to:
+  C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\poisson_model.joblib
+  C:\Users\abolf\Downloads\SEM\AI Applications\group07\data\poisson_model_params.json

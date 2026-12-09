@@ -1,0 +1,139 @@
+{
+  "task": "Poisson goals -> scoreline -> home win / draw / away win",
+  "created": "2026-12-09 11:40",
+  "model_name": "Poisson alpha=0.1",
+  "alpha": 0.1,
+  "feature_columns": [
+    "Home_Overall",
+    "Away_Overall",
+    "Diff_Overall",
+    "Home_Attack",
+    "Away_Attack",
+    "Diff_Attack",
+    "Home_Midfield",
+    "Away_Midfield",
+    "Diff_Midfield",
+    "Home_Defence",
+    "Away_Defence",
+    "Diff_Defence",
+    "Home_Elo",
+    "Away_Elo",
+    "Diff_Elo",
+    "Home_Form_Points",
+    "Away_Form_Points",
+    "Diff_Form_Points",
+    "Home_Form_GF",
+    "Away_Form_GF",
+    "Diff_Form_GF",
+    "Home_Form_GA",
+    "Away_Form_GA",
+    "Diff_Form_GA",
+    "Home_Form_SOT",
+    "Away_Form_SOT",
+    "Diff_Form_SOT"
+  ],
+  "seasons": {
+    "training": "2006-2007 to 2018-2019",
+    "validation": "2019-2020 to 2022-2023",
+    "test": "2023-2024 to 2026-2027",
+    "final_model_trained_on": "2006-2007 to 2026-2027"
+  },
+  "train_end_season": "2018-2019",
+  "valid_end_season": "2022-2023",
+  "validation_scores_all_models": {
+    "Poisson alpha=0.0001": {
+      "log_loss": 0.980635742613664,
+      "brier": 0.5821300411242042,
+      "rps": 0.20345998996723105,
+      "accuracy": 0.5381578947368421,
+      "deviance_home": 1.137778544548562,
+      "deviance_away": 1.2020379080997903,
+      "mae_home": 0.958692461087537,
+      "mae_away": 0.8990007377522946
+    },
+    "Poisson alpha=0.001": {
+      "log_loss": 0.9806360528220546,
+      "brier": 0.5821279126471572,
+      "rps": 0.20346727583842414,
+      "accuracy": 0.5375,
+      "deviance_home": 1.1376848438331024,
+      "deviance_away": 1.2025279818001906,
+      "mae_home": 0.9587356840883758,
+      "mae_away": 0.8991594221451183
+    },
+    "Poisson alpha=0.01": {
+      "log_loss": 0.9804125413168688,
+      "brier": 0.5819895327236271,
+      "rps": 0.20339814008106996,
+      "accuracy": 0.5388157894736842,
+      "deviance_home": 1.1373884160944945,
+      "deviance_away": 1.2029335553524976,
+      "mae_home": 0.9587831384509861,
+      "mae_away": 0.8991019903663436
+    },
+    "Poisson alpha=0.1": {
+      "log_loss": 0.9802074829874518,
+      "brier": 0.5819199302778973,
+      "rps": 0.20337844411075004,
+      "accuracy": 0.5381578947368421,
+      "deviance_home": 1.1364292334549262,
+      "deviance_away": 1.2033151796770618,
+      "mae_home": 0.959229498761886,
+      "mae_away": 0.8988196276181701
+    },
+    "Poisson alpha=1.0": {
+      "log_loss": 0.9812393292959576,
+      "brier": 0.5829415707841386,
+      "rps": 0.20383943924113945,
+      "accuracy": 0.5322368421052631,
+      "deviance_home": 1.1371141036726156,
+      "deviance_away": 1.2059517142926435,
+      "mae_home": 0.961436241062514,
+      "mae_away": 0.8979638058559335
+    },
+    "Poisson alpha=10.0": {
+      "log_loss": 0.9971549157573751,
+      "brier": 0.5944611347075743,
+      "rps": 0.20917045802400983,
+      "accuracy": 0.5131578947368421,
+      "deviance_home": 1.165129956625941,
+      "deviance_away": 1.2310310187891529,
+      "mae_home": 0.9823712606377086,
+      "mae_away": 0.9051232465691372
+    },
+    "Poisson alpha=100.0": {
+      "log_loss": 1.0505581148267142,
+      "brier": 0.6333593932607909,
+      "rps": 0.2279403214777305,
+      "accuracy": 0.4361842105263158,
+      "deviance_home": 1.258561067382315,
+      "deviance_away": 1.3055216996755628,
+      "mae_home": 1.047894768049529,
+      "mae_away": 0.9329482474062842
+    }
+  },
+  "baseline_validation": {
+    "log_loss": 1.0715311461379635,
+    "brier": 0.6487937640348144,
+    "rps": 0.235581092543723,
+    "accuracy": 0.4361842105263158
+  },
+  "test_scores": {
+    "log_loss": 0.978736932207452,
+    "brier": 0.5835749006426505,
+    "rps": 0.19984698605707366,
+    "accuracy": 0.5209677419354839,
+    "deviance_home": 1.1042334417469375,
+    "deviance_away": 1.0778485968957079,
+    "mae_home": 0.9717706091529861,
+    "mae_away": 0.8707494546569358,
+    "exact_score_hit_rate": 0.12258064516129032,
+    "accuracy_from_most_likely_score": 0.4306451612903226
+  },
+  "baseline_test": {
+    "log_loss": 1.0748718278883667,
+    "brier": 0.6509039054183121,
+    "rps": 0.23251260165190824,
+    "accuracy": 0.4306451612903226
+  }
+}
