@@ -39,6 +39,9 @@ TEAM_STYLES = {
 # Used for a team that joins the league before it has a style above.
 FALLBACK_COLOURS = ("#3b4a45", "#c4f66a", "solid")
 
+# Rating bars span this range so the small gaps between teams stay visible.
+BAR_FLOOR, BAR_CEILING = 65, 90
+
 
 @dataclass(frozen=True)
 class Team:
@@ -52,6 +55,26 @@ class Team:
     attack: float
     midfield: float
     defence: float
+
+    @property
+    def stats(self):
+        """Label, full name, rating and bar length (0-1) for the team card."""
+        return [
+            (label, title, value, bar_length(value))
+            for label, title, value in [
+                ("ATT", "Attack", self.attack),
+                ("MID", "Midfield", self.midfield),
+                ("DEF", "Defence", self.defence),
+            ]
+        ]
+
+    def as_card(self):
+        return {"name": self.name, "short_name": self.short_name, "overall": self.overall,
+                "stats": [[value, length] for _, _, value, length in self.stats]}
+
+
+def bar_length(value):
+    return round(min(max((value - BAR_FLOOR) / (BAR_CEILING - BAR_FLOOR), 0.04), 1), 3)
 
 
 def team_style(name):

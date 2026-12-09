@@ -40,3 +40,4 @@ class MatchSelectionTests(TestCase):
         home, away = response.context["matchup"]
         self.assertEqual((home.name, away.name), ("Arsenal FC", "Chelsea FC"))
         self.assertContains(response, "Arsenal FC vs Chelsea FC")
+        self.assertContains(response, "The prediction model is not connected yet.")

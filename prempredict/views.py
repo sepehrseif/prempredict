@@ -137,14 +137,21 @@ def prediction(request):
             "away_team": teams[1].name,
         })
 
+    by_name = {team.name: team for team in teams}
     matchup = None
     if form.is_valid():
-        by_name = {team.name: team for team in teams}
         matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
 
+    sides = [
+        {"key": key, "label": label, "field": form[f"{key}_team"],
+         "team": by_name.get(form[f"{key}_team"].value(), fallback)}
+        for key, label, fallback in [("home", "Home", teams[0]), ("away", "Away", teams[1])]
+    ]
     return render(request, "prediction.html", {
         "form": form,
         "teams": teams,
+        "sides": sides,
+        "team_cards": [team.as_card() for team in teams],
         "season": CURRENT_SEASON.replace("-20", "–"),
         "matchup": matchup,
     })
