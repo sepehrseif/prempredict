@@ -4,6 +4,8 @@
 {% block title %}Create an account{% endblock %}
 {% block head %}<script defer src="{% static 'prempredict/password-toggle.js' %}"></script>{% endblock %}
 
+{% block main_class %}auth-main{% endblock %}
+
 {% block content %}
   <div class="auth-layout register-layout">
     <section class="auth-panel" aria-labelledby="register-heading">
@@ -18,17 +20,12 @@
                  value="{{ form.username.value|default_if_none:'' }}" maxlength="{{ form.username.field.max_length }}" required>
           {{ form.username.errors }}
         </div>
-
         <div class="form-field">
           <label for="register-email">Email</label>
-          <input id="register-email" name="email" type="email"
-                 autocomplete="email"
-                 value="{{ form.email.value|default_if_none:'' }}"
-                 required>
+          <input id="register-email" name="email" type="email" autocomplete="email"
+                 value="{{ form.email.value|default_if_none:'' }}" required>
           {{ form.email.errors }}
         </div>
-
-
         <div class="form-field">
           <label for="register-password">Password</label>
           <input id="register-password" name="password1" type="password" autocomplete="new-password" required>

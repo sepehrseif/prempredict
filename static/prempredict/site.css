@@ -15,6 +15,9 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   margin: 0;
   background: var(--background);
   color: var(--text);
@@ -109,11 +112,20 @@ body {
   color: var(--accent);
 }
 
+.auth-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 1.5rem 2rem;
+}
+
 .auth-layout {
   display: grid;
+  width: 100%;
   grid-template-columns: 1fr 0.95fr;
   max-width: 59rem;
-  margin: clamp(2rem, 10vh, 6rem) auto 2rem;
+  margin-inline: auto;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
@@ -121,7 +133,16 @@ body {
 }
 
 .auth-panel {
-  padding: clamp(2rem, 5.5vw, 4.5rem);
+  padding: clamp(2rem, 4.5vw, 3.5rem) clamp(2rem, 5.5vw, 4.5rem);
+}
+
+.auth-panel h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+}
+
+.register-layout h1 {
+  font-size: clamp(1.875rem, 3vw, 2.25rem);
 }
 
 h1 {
@@ -131,7 +152,7 @@ h1 {
 }
 
 .form-field {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .form-field label {
@@ -142,7 +163,7 @@ h1 {
 
 .form-field input {
   width: 100%;
-  min-height: 3.25rem;
+  min-height: 3rem;
   padding: 0.625rem 0.875rem;
   border: 1px solid var(--control-border);
   border-radius: 0.5rem;
@@ -185,8 +206,10 @@ h1 {
 }
 
 .primary-button {
+  display: grid;
+  place-items: center;
   width: 100%;
-  min-height: 3.25rem;
+  min-height: 3rem;
   margin-top: 0.5rem;
   padding: 0.625rem 1rem;
   border: 1px solid transparent;
@@ -195,14 +218,15 @@ h1 {
   color: var(--background);
   font: inherit;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.primary-button:enabled:hover {
+.primary-button:enabled:hover, a.primary-button:hover {
   background: #d7ff94;
 }
 
-.primary-button:enabled:active {
+.primary-button:enabled:active, a.primary-button:active {
   background: #b0e355;
 }
 
@@ -221,7 +245,7 @@ h1 {
   color: var(--accent);
 }
 
-.form-field input:focus, button:focus-visible, .auth-note a:focus-visible, .account-nav a:focus-visible {
+.form-field input:focus, button:focus-visible, .auth-note a:focus-visible, .account-nav a:focus-visible, a.primary-button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -241,6 +265,61 @@ h1 {
 
 .form-error p {
   margin: 0;
+}
+
+.notices {
+  margin-block: 1.5rem;
+}
+
+.auth-panel .notices {
+  margin-block: 0 1.25rem;
+}
+
+.notice a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border-inline-start: 2px solid var(--accent);
+  border-radius: 0.25rem;
+  background: #1c2a16;
+  font-size: 0.9375rem;
+}
+
+.notice + .notice {
+  margin-top: 0.5rem;
+}
+
+.status-panel {
+  align-self: center;
+}
+
+.status-icon {
+  display: grid;
+  width: 3rem;
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: rgb(196 246 106 / 12%);
+  color: var(--accent);
+}
+
+.status-icon-error {
+  background: rgb(255 197 185 / 10%);
+  color: #ffc5b9;
+}
+
+.status-panel h1 {
+  margin-bottom: 0.75rem;
+}
+
+.status-text {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
 }
 
 .errorlist {

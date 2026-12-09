@@ -4,10 +4,15 @@
 {% block title %}Log in{% endblock %}
 {% block head %}<script defer src="{% static 'prempredict/password-toggle.js' %}"></script>{% endblock %}
 
+{% block messages %}{% endblock %}
+
+{% block main_class %}auth-main{% endblock %}
+
 {% block content %}
   <div class="auth-layout">
     <section class="auth-panel" aria-labelledby="login-heading">
       <h1 id="login-heading">Log in</h1>
+      {% include "messages.html" %}
 
       <form method="post" action="{% url 'login' %}">
         {% csrf_token %}

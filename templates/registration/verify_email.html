@@ -1,48 +1,50 @@
 {% extends "base.html" %}
 
-{% comment %}Set the title shown in the browser tab.{% endcomment %}
 {% block title %}Verify your email{% endblock %}
 
+{% block main_class %}auth-main{% endblock %}
+
 {% block content %}
-  {% comment %}Use the same layout and styling as the account pages.{% endcomment %}
   <div class="auth-layout">
-    <section class="auth-panel">
-
-      {% comment %}Show a confirmation button when the link is valid.{% endcomment %}
+    <section class="auth-panel status-panel" aria-labelledby="verify-heading">
       {% if status == "confirm" %}
-        <h1>Verify your email</h1>
-        <p>Click below to confirm that this email address belongs to you.</p>
-
-        {% comment %}Submit to the current URL to confirm the email.{% endcomment %}
+        <span class="status-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </span>
+        <h1 id="verify-heading">Verify your email</h1>
+        <p class="status-text">Confirm that this email address belongs to you to finish setting up your account.</p>
         <form method="post">
-          {% comment %}Protect the form against forged requests.{% endcomment %}
           {% csrf_token %}
-
-          <button class="primary-button" type="submit">
-            Verify email
-          </button>
+          <button class="primary-button" type="submit">Verify email</button>
         </form>
+        <p class="auth-note"><a href="{% url 'login' %}">Back to login</a></p>
 
-      {% comment %}Show success after the email has been verified.{% endcomment %}
       {% elif status == "success" %}
-        <h1>Email verified</h1>
-        <p>Your email address has been verified successfully.</p>
+        <span class="status-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <h1 id="verify-heading">Email verified</h1>
+        <p class="status-text">Your email address has been verified. You can now log in.</p>
+        <a class="primary-button" href="{% url 'login' %}">Log in</a>
 
-      {% comment %}Explain that the link has passed its expiry time.{% endcomment %}
       {% elif status == "expired" %}
-        <h1>Link expired</h1>
-        <p>This verification link has expired. Please request a new one.</p>
+        <span class="status-icon status-icon-error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <h1 id="verify-heading">Link expired</h1>
+        <p class="status-text">Verification links work for 24 hours. This one is older and can no longer be used.</p>
+        <p class="auth-note"><a href="{% url 'login' %}">Back to login</a></p>
 
-      {% comment %}Handle invalid links and links that were already used.{% endcomment %}
       {% else %}
-        <h1>Invalid link</h1>
-        <p>This verification link is invalid or has already been used.</p>
+        <span class="status-icon status-icon-error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </span>
+        <h1 id="verify-heading">Invalid link</h1>
+        <p class="status-text">This verification link is invalid or has already been used.</p>
+        <p class="auth-note"><a href="{% url 'login' %}">Back to login</a></p>
       {% endif %}
-
-      {% comment %}Provide a way back to the login page in every state.{% endcomment %}
-      <p class="auth-note">
-        <a href="{% url 'login' %}">Back to login</a>
-      </p>
     </section>
+
+    {% include "registration/pitch.html" %}
   </div>
 {% endblock %}

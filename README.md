@@ -196,8 +196,9 @@ If you created the environment before, update it to the pinned versions in `requ
 ### Register, verify your email, and log in
 
 1. Open <http://127.0.0.1:8000/register/> and create an account.
-2. Find the verification link in the terminal running the development server.
-3. Open the link and click **Verify email**.
+2. On the login page, select **Verify your email** in the "Account created" message.
+   The same link is also printed in the terminal running the development server.
+3. Click **Verify email**.
 4. Open <http://127.0.0.1:8000/login/> and sign in with your username and password.
 
 Unverified accounts cannot log in. During local development, emails are
