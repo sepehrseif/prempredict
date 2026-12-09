@@ -2,7 +2,10 @@
 {% load static %}
 
 {% block title %}Match prediction{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'prempredict/prediction.css' %}">{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'prempredict/prediction.css' %}">
+  <script defer src="{% static 'prempredict/team-ring.js' %}"></script>
+{% endblock %}
 
 {% block content %}
   {% include "includes/crest_defs.html" %}
@@ -13,7 +16,7 @@
       <p class="setup-lede">Choose the home and away team to get a prediction for the match.</p>
     </header>
 
-    <form method="post" class="matchup-form">
+    <form method="post" class="matchup-form" action="{% url 'prediction' %}#match-result">
       {% csrf_token %}
       {% if form.non_field_errors %}
         <div class="form-error" role="alert">
@@ -32,6 +35,26 @@
               {% endfor %}
             </select>
             {{ side.field.errors }}
+
+            <div class="ring" data-ring hidden>
+              <button type="button" class="ring-step" data-step="-1" tabindex="-1" aria-label="Previous team">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+              </button>
+              <div class="ring-window" role="listbox" tabindex="0" aria-label="{{ side.label }} team">
+                <div class="ring-highlight" aria-hidden="true"></div>
+                <ul class="ring-track" role="presentation">
+                  {% for team in teams %}
+                    <li class="ring-item" role="option" id="{{ side.key }}-team-{{ forloop.counter0 }}" aria-selected="false" data-value="{{ team.name }}">
+                      <span class="ring-crest">{% include "includes/crest.html" %}</span>
+                      <span class="ring-name">{{ team.short_name }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+              <button type="button" class="ring-step" data-step="1" tabindex="-1" aria-label="Next team">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
 
             <article class="team-card" aria-live="polite">
               <div class="card-crest">{% include "includes/crest.html" with team=side.team %}</div>
@@ -59,7 +82,7 @@
     </form>
 
     {% if matchup %}
-      <section class="match-result" aria-labelledby="result-heading">
+      <section class="match-result" id="match-result" aria-labelledby="result-heading">
         <h2 class="visually-hidden" id="result-heading">{{ matchup.0.name }} vs {{ matchup.1.name }}</h2>
         <div class="result-teams" aria-hidden="true">
           <div class="result-team result-home">{% include "includes/crest.html" with team=matchup.0 %}<span>{{ matchup.0.short_name }}</span></div>
@@ -70,4 +93,5 @@
       </section>
     {% endif %}
   </section>
+  {{ team_cards|json_script:"team-cards" }}
 {% endblock %}

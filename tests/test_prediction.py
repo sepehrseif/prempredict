@@ -41,3 +41,11 @@ class MatchSelectionTests(TestCase):
         self.assertEqual((home.name, away.name), ("Arsenal FC", "Chelsea FC"))
         self.assertContains(response, "Arsenal FC vs Chelsea FC")
         self.assertContains(response, "The prediction model is not connected yet.")
+
+    def test_each_side_has_a_crest_ring_backed_by_its_dropdown(self):
+        response = self.client.get(reverse("prediction"))
+        self.assertContains(response, 'class="ring-item"', count=2 * len(self.teams))
+        self.assertContains(response, "team-ring.js")
+        # The ring reads each team's card data from this script.
+        self.assertContains(response, 'id="team-cards"')
+        self.assertEqual(len(response.context["team_cards"]), len(self.teams))
