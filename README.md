@@ -225,9 +225,7 @@ on one side is marked "taken" on the other, and the server also rejects the same
 twice. Without JavaScript the rings fall back to plain dropdowns.
 
 The teams come from `data/seasonal rating/2026-2027.xlsx`, the same file the prediction
-model reads, so the names match the model exactly. Crests are simple badges drawn from
-each club's colours in `prempredict/teams.py`; a team missing there still appears with a
-neutral badge. The prediction itself is not connected yet: **Get prediction** shows the
+model reads, so the names match the model exactly. The prediction itself is not connected yet: **Get prediction** shows the
 chosen match, ready to pass to the model.
 
 ## Description

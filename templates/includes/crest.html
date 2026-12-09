@@ -1,4 +1,4 @@
-<svg class="crest" viewBox="0 0 64 72" aria-hidden="true" focusable="false">
+{% load static %}{% if team.crest %}<img class="crest crest-image" src="{% static team.crest %}" alt="" width="256" height="256" decoding="async" draggable="false">{% else %}<svg class="crest" viewBox="0 0 64 72" aria-hidden="true" focusable="false">
   <g clip-path="url(#crest-clip)">
     <rect width="64" height="72" fill="{{ team.primary }}"/>
     {% if team.pattern == "stripes" %}
@@ -13,4 +13,4 @@
   <path d="M32 3 59 11v25c0 16-12 27-27 33C17 63 5 52 5 36V11z" fill="none" stroke="{{ team.secondary }}" stroke-width="2.5"/>
   <rect x="8" y="29" width="48" height="17" rx="8.5" fill="#0a1011" fill-opacity=".72"/>
   <text class="crest-code" x="32" y="41.6" text-anchor="middle">{{ team.code }}</text>
-</svg>
+</svg>{% endif %}

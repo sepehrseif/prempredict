@@ -131,6 +131,12 @@
   filter: drop-shadow(0 6px 12px rgb(0 0 0 / 35%));
 }
 
+.crest-image {
+  aspect-ratio: 1;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
 .crest-code {
   fill: #fff;
   font: 800 14px/1 var(--heading-font);
@@ -331,7 +337,7 @@
 }
 
 .ring-crest {
-  width: 2.75rem;
+  width: 3rem;
   flex: none;
 }
 

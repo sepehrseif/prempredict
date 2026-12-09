@@ -36,6 +36,18 @@ TEAM_STYLES = {
     "Sunderland AFC": ("Sunderland", "SUN", "#eb172b", "#ffffff", "stripes"),
     "Tottenham Hotspur": ("Tottenham", "TOT", "#f2f2f2", "#132257", "halves"),
 }
+# Crest images in static/prempredict/crests/<file>.png. A team without one gets a drawn badge.
+CREST_FILES = {
+    "AFC Bournemouth": "bournemouth", "Arsenal FC": "arsenal", "Aston Villa": "aston-villa",
+    "Brentford": "brentford", "Brighton & Hove Albion": "brighton", "Chelsea FC": "chelsea",
+    "Coventry City": "coventry", "Crystal Palace": "crystal-palace", "Everton FC": "everton",
+    "Fulham FC": "fulham", "Hull City": "hull", "Ipswich Town": "ipswich", "Leeds United": "leeds",
+    "Liverpool FC": "liverpool", "Manchester City": "man-city", "Manchester United": "man-united",
+    "Newcastle United": "newcastle", "Nottingham Forest": "nottingham-forest",
+    "Sunderland AFC": "sunderland", "Tottenham Hotspur": "tottenham",
+}
+CRESTS_DIR = settings.BASE_DIR / "static" / "prempredict" / "crests"
+
 # Used for a team that joins the league before it has a style above.
 FALLBACK_COLOURS = ("#3b4a45", "#c4f66a", "solid")
 
@@ -55,6 +67,7 @@ class Team:
     attack: float
     midfield: float
     defence: float
+    crest: str | None = None  # static path of the crest image
 
     @property
     def stats(self):
@@ -77,6 +90,13 @@ def bar_length(value):
     return round(min(max((value - BAR_FLOOR) / (BAR_CEILING - BAR_FLOOR), 0.04), 1), 3)
 
 
+def crest_path(name):
+    file = CREST_FILES.get(name)
+    if file and (CRESTS_DIR / f"{file}.png").exists():
+        return f"prempredict/crests/{file}.png"
+    return None
+
+
 def team_style(name):
     if name in TEAM_STYLES:
         return TEAM_STYLES[name]
@@ -93,7 +113,8 @@ def load_teams(season=CURRENT_SEASON):
     teams = [
         Team(row.Team, *team_style(row.Team),
              overall=float(row.Overall), attack=float(row.Attack),
-             midfield=float(row.Midfield), defence=float(row.Defence))
+             midfield=float(row.Midfield), defence=float(row.Defence),
+             crest=crest_path(row.Team))
         for row in ratings.itertuples(index=False)
     ]
     return tuple(sorted(teams, key=lambda team: team.short_name))
