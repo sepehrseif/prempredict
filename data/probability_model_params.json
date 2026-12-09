@@ -1,6 +1,6 @@
 {
   "task": "probabilities (home win / draw / away win)",
-  "created": "2026-12-07 18:59",
+  "created": "2026-12-09 13:55",
   "model_name": "LogisticRegression C=0.01",
   "hyperparameters": {
     "memory": null,
@@ -135,13 +135,13 @@
     "rps": 0.235581092543723
   },
   "test_scores": {
-    "log_loss": 0.9806747659344645,
-    "brier": 0.5853416165536168,
-    "rps": 0.20027015350357633
+    "log_loss": 0.9857699370480729,
+    "brier": 0.5888474103554182,
+    "rps": 0.20085331982146332
   },
   "baseline_test": {
-    "log_loss": 1.0748718278883667,
-    "brier": 0.6509039054183121,
-    "rps": 0.23251260165190824
+    "log_loss": 1.0757220094031354,
+    "brier": 0.6513794200617756,
+    "rps": 0.2317299862394444
   }
 }

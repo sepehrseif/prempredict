@@ -1,6 +1,6 @@
 {
   "task": "result (H / D / A)",
-  "created": "2026-12-09 11:35",
+  "created": "2026-12-09 13:55",
   "model_name": "GradientBoosting depth=2 lr=0.03 iter=100",
   "hyperparameters": {
     "categorical_features": "from_dtype",
@@ -117,11 +117,11 @@
     "macro_f1": 0.20247366010077875
   },
   "test_scores": {
-    "accuracy": 0.47338709677419355,
-    "macro_f1": 0.4594035355124859
+    "accuracy": 0.46875,
+    "macro_f1": 0.45473376106199465
   },
   "baseline_test": {
-    "accuracy": 0.4306451612903226,
-    "macro_f1": 0.20067643742953778
+    "accuracy": 0.43046875,
+    "macro_f1": 0.20061896959766976
   }
 }

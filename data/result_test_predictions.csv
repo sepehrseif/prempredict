@@ -1239,3 +1239,43 @@ Date,Season,HomeTeam,AwayTeam,FTR,Predicted
 2026-11-08,2026-2027,Ipswich Town,AFC Bournemouth,A,A
 2026-11-08,2026-2027,Sunderland AFC,Chelsea FC,H,A
 2026-11-08,2026-2027,Manchester United,Aston Villa,D,D
+2026-11-21,2026-2027,Manchester City,Fulham FC,D,H
+2026-11-21,2026-2027,Aston Villa,Sunderland AFC,D,D
+2026-11-21,2026-2027,AFC Bournemouth,Nottingham Forest,H,D
+2026-11-21,2026-2027,Chelsea FC,Leeds United,A,H
+2026-11-21,2026-2027,Coventry City,Crystal Palace,H,A
+2026-11-21,2026-2027,Tottenham Hotspur,Ipswich Town,H,H
+2026-11-21,2026-2027,Newcastle United,Arsenal FC,D,A
+2026-11-22,2026-2027,Hull City,Brighton & Hove Albion,H,A
+2026-11-22,2026-2027,Liverpool FC,Manchester United,H,H
+2026-11-23,2026-2027,Brentford,Everton FC,H,D
+2026-11-27,2026-2027,Nottingham Forest,Chelsea FC,H,A
+2026-11-28,2026-2027,Leeds United,Coventry City,H,H
+2026-11-28,2026-2027,Manchester United,Brentford,A,H
+2026-11-28,2026-2027,Ipswich Town,Aston Villa,D,A
+2026-11-29,2026-2027,Everton FC,Liverpool FC,D,A
+2026-11-29,2026-2027,Brighton & Hove Albion,Newcastle United,A,D
+2026-11-29,2026-2027,Crystal Palace,Hull City,A,H
+2026-11-29,2026-2027,Fulham FC,AFC Bournemouth,A,A
+2026-11-29,2026-2027,Sunderland AFC,Tottenham Hotspur,A,D
+2026-11-29,2026-2027,Arsenal FC,Manchester City,D,H
+2026-12-01,2026-2027,Coventry City,Ipswich Town,H,D
+2026-12-02,2026-2027,Chelsea FC,Crystal Palace,H,H
+2026-12-02,2026-2027,Hull City,Nottingham Forest,D,A
+2026-12-02,2026-2027,Liverpool FC,Sunderland AFC,H,H
+2026-12-02,2026-2027,Manchester City,Leeds United,H,H
+2026-12-02,2026-2027,Aston Villa,Everton FC,H,H
+2026-12-02,2026-2027,AFC Bournemouth,Brighton & Hove Albion,D,D
+2026-12-02,2026-2027,Brentford,Arsenal FC,D,A
+2026-12-02,2026-2027,Newcastle United,Manchester United,H,A
+2026-12-03,2026-2027,Tottenham Hotspur,Fulham FC,D,H
+2026-12-05,2026-2027,Chelsea FC,Liverpool FC,H,A
+2026-12-05,2026-2027,Aston Villa,Crystal Palace,D,H
+2026-12-05,2026-2027,AFC Bournemouth,Hull City,A,H
+2026-12-05,2026-2027,Leeds United,Ipswich Town,H,H
+2026-12-05,2026-2027,Manchester United,Coventry City,H,H
+2026-12-05,2026-2027,Nottingham Forest,Brighton & Hove Albion,D,A
+2026-12-05,2026-2027,Brentford,Manchester City,D,A
+2026-12-06,2026-2027,Everton FC,Fulham FC,D,D
+2026-12-06,2026-2027,Newcastle United,Sunderland AFC,A,H
+2026-12-06,2026-2027,Tottenham Hotspur,Arsenal FC,D,A
