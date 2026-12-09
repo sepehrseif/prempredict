@@ -2,7 +2,16 @@
 {% load static %}
 
 {% block title %}Log in{% endblock %}
-{% block head %}<script defer src="{% static 'prempredict/password-toggle.js' %}"></script>{% endblock %}
+{% block head %}
+  <style>
+    /* Only between login and register: any other page this leads to loads without a transition. */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
+  <script src="{% static 'prempredict/auth-transition.js' %}"></script>
+  <script defer src="{% static 'prempredict/password-toggle.js' %}"></script>
+{% endblock %}
 
 {% block messages %}{% endblock %}
 
@@ -11,7 +20,7 @@
 {% block content %}
   <div class="auth-layout">
     <section class="auth-panel" aria-labelledby="login-heading">
-      <h1 id="login-heading">Log in</h1>
+      <h1 id="login-heading" style="--i: 0">Log in</h1>
       {% include "messages.html" %}
 
       <form method="post" action="{% url 'login' %}">
@@ -23,18 +32,20 @@
         {% endif %}
 
         {% for field in form %}
-          <div class="form-field">
+          <div class="form-field" style="--i: {{ forloop.counter }}">
             {{ field.label_tag }}
             {{ field }}
             {{ field.errors }}
           </div>
         {% endfor %}
 
-        <button class="primary-button" type="submit">Log in</button>
+        <button class="primary-button" type="submit" style="--i: 3">Log in</button>
       </form>
-      <p class="auth-note">New to PremPredict? <a href="{% url 'register' %}">Create an account</a></p>
+      <p class="auth-note" style="--i: 4">New to PremPredict? <a href="{% url 'register' %}" data-auth-switch="login">Create an account</a></p>
     </section>
 
     {% include "registration/pitch.html" %}
   </div>
 {% endblock %}
+
+{% block footer %}{% include "includes/sponsors.html" %}{% endblock %}
