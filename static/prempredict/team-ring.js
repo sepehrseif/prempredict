@@ -5,12 +5,35 @@ const ITEM_HEIGHT = 64;
 const FLING_SECONDS = 0.18; // how much of a fling's speed carries into the snap target
 const DRAG_SPRING = { stiffness: 200, damping: 24 }; // slight settle after a fling
 const STEP_SPRING = { stiffness: 500, damping: 45 }; // keyboard, wheel and clicks: no bounce
+const NUMBER_TWEEN_MS = 250; // matches the stat bars' transition in prediction.css
+const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const cards = JSON.parse(document.getElementById("team-cards").textContent);
 
 const wrap = (value, size) => ((value % size) + size) % size;
 const shortestTurn = (degrees) => wrap(degrees + 180, 360) - 180;
 const formatRating = (value) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
+const easeOutQuart = (t) => 1 - (1 - t) ** 4;
+
+// Count a rating from the value on screen to `to`, retargeting if called again mid-count.
+function countTo(element, to) {
+  cancelAnimationFrame(element.countFrame);
+  const from = Number(element.dataset.value ?? element.textContent);
+  element.dataset.value = to;
+  if (reduceMotion.matches || from === to) {
+    element.textContent = formatRating(to);
+    return;
+  }
+  const whole = Number.isInteger(from) && Number.isInteger(to);
+  const start = performance.now();
+  const tick = (now) => {
+    const progress = Math.min((now - start) / NUMBER_TWEEN_MS, 1);
+    const value = from + (to - from) * easeOutQuart(progress);
+    element.textContent = progress === 1 ? formatRating(to) : whole ? Math.round(value) : value.toFixed(1);
+    if (progress < 1) element.countFrame = requestAnimationFrame(tick);
+  };
+  element.countFrame = requestAnimationFrame(tick);
+}
 
 class TeamRing {
   constructor(side, select) {
@@ -25,12 +48,14 @@ class TeamRing {
     this.radius = ITEM_HEIGHT / 2 / Math.tan(Math.PI / this.items.length);
     this.disabledIndex = -1;
     this.wheelDelta = 0;
+    this.highlight = this.ring.querySelector(".ring-highlight");
 
     this.items.forEach((item, index) => {
       item.style.transform = `rotateX(${-index * this.step}deg) translateZ(${this.radius}px)`;
     });
     this.index = Math.max(0, this.items.findIndex((item) => item.dataset.value === select.value));
     this.angle = this.target = this.index * this.step;
+    this.settledIndex = this.index;
     this.render();
     this.markSelected();
 
@@ -67,6 +92,7 @@ class TeamRing {
     if (reduceMotion.matches && !this.dragging && velocity === 0) {
       this.angle = this.target;
       this.render();
+      this.settle();
       return;
     }
     this.velocity = velocity;
@@ -84,6 +110,7 @@ class TeamRing {
       if (Math.abs(this.velocity) < 0.5 && Math.abs(this.angle - this.target) < 0.05) {
         this.angle = this.target;
         this.render();
+        this.settle();
         return;
       }
       this.render();
@@ -126,6 +153,21 @@ class TeamRing {
     this.updateCard();
   }
 
+  // The ring came to rest on a new team: flash its highlight to lock the pick in.
+  // Runs once per pick, not for every team the ring passes while spinning.
+  settle() {
+    if (this.index === this.settledIndex) return;
+    this.settledIndex = this.index;
+    if (reduceMotion.matches) return;
+    this.highlight.animate(
+      [
+        { boxShadow: "0 0 0 0 rgb(196 246 106 / 35%)", borderColor: "rgb(196 246 106 / 90%)" },
+        { boxShadow: "0 0 0 0.5rem rgb(196 246 106 / 0%)", borderColor: "rgb(196 246 106 / 40%)" },
+      ],
+      { duration: 500, easing: EASE_OUT },
+    );
+  }
+
   markSelected() {
     this.items.forEach((item, index) => item.setAttribute("aria-selected", String(index === this.index)));
     this.window.setAttribute("aria-activedescendant", this.items[this.index].id);
@@ -142,15 +184,16 @@ class TeamRing {
       this.items[this.index].querySelector(".crest").cloneNode(true),
     );
     this.card.querySelector(".card-name").textContent = team.name;
-    this.card.querySelector(".overall-value").textContent = formatRating(team.overall);
+    this.card.style.setProperty("--team-colour", team.colour);
+    countTo(this.card.querySelector(".overall-value"), team.overall);
     this.card.querySelectorAll(".stat").forEach((row, i) => {
       const [value, length] = team.stats[i];
-      row.querySelector(".stat-value").textContent = formatRating(value);
+      countTo(row.querySelector(".stat-value"), value);
       row.querySelector(".stat-fill").style.transform = `scaleX(${length})`;
     });
     // Fade the new crest and name in; skip it while the ring is spinning through teams quickly.
-    const content = this.card.querySelectorAll(".card-crest, .card-name");
-    if (content[0].getAnimations().length) return;
+    const content = this.card.querySelectorAll(".card-crest > *, .card-name");
+    if (content[1].getAnimations().length) return;
     const offset = reduceMotion.matches ? "none" : "translateY(4px)";
     content.forEach((element) => element.animate(
       [{ opacity: 0, transform: offset }, { opacity: 1, transform: "none" }],

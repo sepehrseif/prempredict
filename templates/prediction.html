@@ -56,7 +56,7 @@
               </button>
             </div>
 
-            <article class="team-card" aria-live="polite">
+            <article class="team-card" aria-live="polite" style="--team-colour: {{ side.team.primary }}">
               <div class="card-crest">{% include "includes/crest.html" with team=side.team %}</div>
               <div class="card-body">
                 <h2 class="card-name">{{ side.team.name }}</h2>
