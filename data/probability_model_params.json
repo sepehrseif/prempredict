@@ -1,6 +1,6 @@
 {
   "task": "probabilities (home win / draw / away win)",
-  "created": "2026-12-06 11:43",
+  "created": "2026-12-07 18:59",
   "model_name": "LogisticRegression C=0.01",
   "hyperparameters": {
     "memory": null,
