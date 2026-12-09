@@ -42,21 +42,48 @@ body {
 .account-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  align-items: center;
+  gap: 0.5rem 1rem;
   color: var(--muted);
   font-size: 0.9375rem;
   overflow-wrap: anywhere;
 }
 
-.account-nav button {
+.account-nav strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.account-nav form {
+  margin: 0;
+}
+
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
   background: transparent;
-  border: 0;
-  padding: 0;
-  color: var(--accent);
+  color: var(--text);
   font: inherit;
+  font-weight: 500;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: .25em;
+}
+
+.logout-button svg {
+  color: var(--accent);
+}
+
+.logout-button:hover {
+  border-color: var(--accent);
+  background: rgb(196 246 106 / 8%);
+}
+
+.logout-button:active {
+  background: rgb(196 246 106 / 14%);
 }
 
 .brand {
@@ -304,6 +331,7 @@ h1 {
 
   .header-inner {
     min-height: 4rem;
+    padding-block: 0.75rem;
   }
 
   .auth-layout {
@@ -323,6 +351,10 @@ h1 {
 @media (prefers-reduced-motion: no-preference) {
   .primary-button {
     transition: background-color 140ms ease;
+  }
+
+  .logout-button {
+    transition: background-color 140ms ease, border-color 140ms ease;
   }
 
   .register-layout .auth-panel {

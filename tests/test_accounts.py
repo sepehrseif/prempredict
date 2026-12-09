@@ -4,6 +4,9 @@ from django.contrib.auth.models import User
 from django.contrib.sessions.models import Session
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
+
+from accounts.models import EmailAddress
 
 
 class AccountTests(TestCase):
@@ -18,6 +21,19 @@ class AccountTests(TestCase):
             **extra,
         })
 
+    def verify_email(self, user):
+        # Login requires a verified email address.
+        EmailAddress.objects.update_or_create(
+            user=user, defaults={"email": user.email, "verified_at": timezone.now()},
+        )
+
+    def create_verified_user(self, username, **extra):
+        user = User.objects.create_user(
+            username, email=f"{username}@example.com", password=self.password, **extra,
+        )
+        self.verify_email(user)
+        return user
+
     def login(self, username, password):
         return self.client.post(reverse("login"), {"username": username, "password": password})
 
@@ -31,12 +47,13 @@ class AccountTests(TestCase):
         self.assertTrue(identify_hasher(user.password).algorithm)
         self.assertTrue(user.check_password(self.password))
 
+        self.verify_email(user)
         self.assertRedirects(self.login("fan", self.password), reverse("prediction"))
         self.assertEqual(self.client.session[SESSION_KEY], str(user.pk))
         self.assertContains(self.client.get(reverse("prediction")), "Match prediction")
 
     def test_duplicate_preserves_original_password_and_staff_access(self):
-        staff = User.objects.create_user("captain", password=self.password, is_staff=True)
+        staff = self.create_verified_user("captain", is_staff=True)
         original_hash = staff.password
         response = self.register("captain", password1="Another-pass-789!", password2="Another-pass-789!")
         self.assertContains(response, "A user with that username already exists.")
@@ -85,11 +102,11 @@ class AccountTests(TestCase):
         self.assertFalse(User.objects.exists())
 
     def test_logout_ends_the_session_and_returns_to_login(self):
-        User.objects.create_user("fan", password=self.password)
+        self.create_verified_user("fan")
         self.assertRedirects(self.login("fan", self.password), reverse("prediction"))
 
         prediction_page = self.client.get(reverse("prediction"))
-        self.assertContains(prediction_page, "Signed in as fan")
+        self.assertContains(prediction_page, "<span>Signed in as <strong>fan</strong></span>", html=True)
         self.assertContains(prediction_page, "Log out")
 
         self.assertRedirects(self.client.post(reverse("logout")), reverse("login"))
@@ -98,6 +115,21 @@ class AccountTests(TestCase):
             self.client.get(reverse("prediction")),
             f"{reverse('login')}?next={reverse('prediction')}",
         )
+
+    def test_protected_pages_require_login_again_after_logout(self):
+        self.client.force_login(User.objects.create_user("captain", password=self.password, is_staff=True))
+        self.client.post(reverse("logout"))
+        for page in ["prediction", "dashboard"]:
+            with self.subTest(page=page):
+                url = reverse(page)
+                self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
+
+    def test_protected_pages_are_not_cached_by_the_browser(self):
+        # Stops the back button from showing a signed-in page after logout.
+        self.client.force_login(User.objects.create_user("captain", password=self.password, is_staff=True))
+        for page in ["prediction", "dashboard"]:
+            with self.subTest(page=page):
+                self.assertIn("no-store", self.client.get(reverse(page))["Cache-Control"])
 
     def test_login_page_redirects_already_authenticated_users(self):
         self.client.force_login(User.objects.create_user("fan", password=self.password))
