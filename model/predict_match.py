@@ -1,4 +1,4 @@
-"""Predict one match with the two saved models.
+"""Predict one match with the three saved models.
 
 Examples (run from any folder):
     python predict_match.py "Arsenal FC" "Chelsea FC"
@@ -7,13 +7,14 @@ Examples (run from any folder):
 
 Team ratings come from  data/seasonal rating/<season>.xlsx
 Elo and recent form come from the match data file (so keep it up to date).
-Run train_result_model.py and train_probability_model.py first.
+Run train_result_model.py, train_probability_model.py and train_poisson_model.py first.
 """
 import argparse
 import json
 import sys
 
 import joblib
+import numpy as np
 import pandas as pd
 
 from features import (
@@ -22,6 +23,9 @@ from features import (
     load_season_ratings, resolve_team, team_state,
 )
 from model_tools import probabilities
+from poisson_tools import (
+    POISSON_MODEL_PATH, POISSON_PARAMS_PATH, most_likely_scores, result_from_score,
+)
 
 parser = argparse.ArgumentParser(description="Predict one football match")
 parser.add_argument("home_team", nargs="?", help="home team, e.g. 'Arsenal FC'")
@@ -34,13 +38,15 @@ away_input = args.away_team or input("Away team: ")
 season = args.season
 
 # ---- load the saved models
-for path in (RESULT_MODEL_PATH, PROBABILITY_MODEL_PATH):
+for path in (RESULT_MODEL_PATH, PROBABILITY_MODEL_PATH, POISSON_MODEL_PATH):
     if not path.exists():
-        sys.exit(f"Missing {path}\nRun train_result_model.py and train_probability_model.py first.")
+        sys.exit(f"Missing {path}\nRun train_result_model.py, train_probability_model.py "
+                 "and train_poisson_model.py first.")
 result_model = joblib.load(RESULT_MODEL_PATH)
 probability_model = joblib.load(PROBABILITY_MODEL_PATH)
+poisson_model = joblib.load(POISSON_MODEL_PATH)
 
-for params_path in (RESULT_PARAMS_PATH, PROBABILITY_PARAMS_PATH):
+for params_path in (RESULT_PARAMS_PATH, PROBABILITY_PARAMS_PATH, POISSON_PARAMS_PATH):
     saved = json.loads(params_path.read_text(encoding="utf-8"))
     if saved["feature_columns"] != FEATURE_COLUMNS:
         sys.exit("features.py changed since the models were trained - train them again.")
@@ -67,14 +73,36 @@ X = fixture_features(home_team, away_team, ratings, elo, form)
 # ---- predictions
 result = result_model.predict(X)[0]
 proba = probabilities(probability_model, X).iloc[0]
-result_text = {"H": f"{home_team} win", "D": "Draw", "A": f"{away_team} win"}[result]
+
+xg = poisson_model.expected_goals(X).iloc[0]
+grid = poisson_model.predict_grid(X)
+poisson_proba = poisson_model.predict_proba(X).iloc[0]
+mode_home, mode_away = most_likely_scores(grid)
+mode_home, mode_away = int(mode_home[0]), int(mode_away[0])
+poisson_result = result_from_score(mode_home, mode_away).item()
+
+names = {"H": f"{home_team} win", "D": "Draw", "A": f"{away_team} win"}
 
 print(f"\n{home_team} (home) vs {away_team} (away) - season {season}")
-print(f"\nPredicted result: {result_text}")
-print("\nProbabilities:")
-print(f"  {home_team} win: {proba['H']:.1%}")
-print(f"  Draw: {proba['D']:.1%}")
-print(f"  {away_team} win: {proba['A']:.1%}")
+
+print("\nPredicted result")
+print(f"  Result model (balanced classes):      {names[result]}")
+print(f"  Probability model (most likely):      {names[proba.idxmax()]}")
+print(f"  Poisson model (most likely score):    {names[poisson_result]}")
+
+print("\nProbabilities")
+print(f"  {'':<28}{'Prob. model':>12}{'Poisson':>10}")
+for key in ("H", "D", "A"):
+    print(f"  {names[key]:<28}{proba[key]:>12.1%}{poisson_proba[key]:>10.1%}")
+
+print("\nPoisson goal prediction")
+print(f"  Expected goals: {home_team} {xg['xG_Home']:.2f} - {xg['xG_Away']:.2f} {away_team}")
+print(f"  Most likely score: {mode_home}-{mode_away}")
+print("  Most likely scorelines:")
+flat = grid[0].ravel()
+size = grid.shape[1]
+for idx in np.argsort(flat)[::-1][:5]:
+    print(f"    {idx // size}-{idx % size}: {flat[idx]:.1%}")
 
 inputs = pd.DataFrame({
     home_team: [X.loc[0, f"Home_{a}"] for a in PROFILE_ATTRS],
