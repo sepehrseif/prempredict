@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.views import LogoutView
 from django.urls import path
 from django.views.generic import RedirectView
+
 from accounts.views import verify_email
 
 from .views import PremPredictLoginView, dashboard, prediction, register
@@ -16,15 +17,9 @@ urlpatterns = [
     path("login/", PremPredictLoginView.as_view(), name="login"),
     path("logout/", LogoutView.as_view(), name="logout"),
     path("register/", register, name="register"),
-        path(
-        "verify-email/<str:token>/",
-        verify_email,
-        name="verify_email",
-    ),
+    path("verify-email/<str:token>/", verify_email, name="verify_email"),
     path("dashboard/", dashboard, name="dashboard"),
     path("prediction/", prediction, name="prediction"),
     path("admin/login/", RedirectView.as_view(pattern_name="login")),
     path("admin/", admin.site.urls),
-
-
 ]
