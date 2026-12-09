@@ -83,6 +83,7 @@ class Team:
 
     def as_card(self):
         return {"name": self.name, "short_name": self.short_name, "overall": self.overall,
+                "colour": self.primary,
                 "stats": [[value, length] for _, _, value, length in self.stats]}
 
 
