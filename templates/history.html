@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Your predictions{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'prempredict/prediction.css' %}">
+  <link rel="stylesheet" href="{% static 'prempredict/history.css' %}">
+{% endblock %}
+
+{% block content %}
+  {% include "includes/crest_defs.html" %}
+  <section class="history" aria-labelledby="history-heading">
+    <header class="history-intro">
+      <p class="eyebrow">Your account</p>
+      <h1 id="history-heading">Your predictions</h1>
+      <p class="history-lede">Every match you have predicted, newest first.</p>
+    </header>
+
+    {% if entries %}
+      <ol class="history-list">
+        {% for entry, home, away in entries %}
+          <li class="history-item">
+            <p class="history-match">
+              <span class="history-team history-home">
+                {% if home %}<span class="history-crest">{% include "includes/crest.html" with team=home %}</span>{{ home.short_name }}{% else %}{{ entry.home }}{% endif %}
+              </span>
+              <span class="history-score" aria-label="Predicted score {{ entry.home_goals }} to {{ entry.away_goals }}">{{ entry.home_goals }}–{{ entry.away_goals }}</span>
+              <span class="history-team history-away">
+                {% if away %}{{ away.short_name }}<span class="history-crest">{% include "includes/crest.html" with team=away %}</span>{% else %}{{ entry.away }}{% endif %}
+              </span>
+            </p>
+
+            <div class="history-chances">
+              <p class="history-chance outcome-home_win"><span class="history-percent">{{ entry.home_win }}%</span> {% if home %}{{ home.short_name }}{% else %}{{ entry.home }}{% endif %} win</p>
+              <p class="history-chance outcome-draw"><span class="history-percent">{{ entry.draw }}%</span> Draw</p>
+              <p class="history-chance outcome-away_win"><span class="history-percent">{{ entry.away_win }}%</span> {% if away %}{{ away.short_name }}{% else %}{{ entry.away }}{% endif %} win</p>
+              <div class="history-bar" aria-hidden="true">
+                <span class="outcome-home_win" style="width: {{ entry.home_win }}%"></span>
+                <span class="outcome-draw" style="width: {{ entry.draw }}%"></span>
+                <span class="outcome-away_win" style="width: {{ entry.away_win }}%"></span>
+              </div>
+            </div>
+
+            <p class="history-meta">
+              <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"j M Y, H:i" }}</time>
+              <span aria-hidden="true">·</span>
+              Expected goals {{ entry.home_xg|floatformat:1 }}–{{ entry.away_xg|floatformat:1 }}
+              <span aria-hidden="true">·</span>
+              Model <span class="version-tag">{{ entry.version }}</span>
+            </p>
+          </li>
+        {% endfor %}
+      </ol>
+
+      {% if page.has_other_pages %}
+        <nav class="history-pages" aria-label="Pages">
+          {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Newer</a>{% endif %}
+          <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+          {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Older</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <div class="history-empty">
+        <p>You have not predicted any matches yet.</p>
+        <a class="primary-button" href="{% url 'prediction' %}">Pick a match</a>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

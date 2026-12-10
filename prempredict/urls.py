@@ -5,7 +5,7 @@ from django.views.generic import RedirectView
 
 from accounts.views import verify_email
 
-from .views import PremPredictLoginView, dashboard, prediction, register
+from .views import PremPredictLoginView, dashboard, history, prediction, register
 
 
 admin.site.site_header = "PremPredict administration"
@@ -20,6 +20,7 @@ urlpatterns = [
     path("verify-email/<str:token>/", verify_email, name="verify_email"),
     path("dashboard/", dashboard, name="dashboard"),
     path("prediction/", prediction, name="prediction"),
+    path("history/", history, name="history"),
     path("admin/login/", RedirectView.as_view(pattern_name="login")),
     path("admin/", admin.site.urls),
     path("api/", include("route.urls")),

@@ -7,6 +7,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
 from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -168,6 +169,17 @@ def prediction(request):
         "matchup": matchup,
         "prediction": prediction,
     })
+
+
+@never_cache
+@login_required
+def history(request):
+    """The signed-in fan's own predictions, newest first."""
+    page = Paginator(request.user.predictions.all(), 20).get_page(request.GET.get("page"))
+    # Crests and short names for teams still in the league; others show their full name.
+    teams = {team.name: team for team in load_teams(CURRENT_SEASON)}
+    entries = [(entry, teams.get(entry.home), teams.get(entry.away)) for entry in page]
+    return render(request, "history.html", {"page": page, "entries": entries})
 
 
 @never_cache
