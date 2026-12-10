@@ -16,6 +16,7 @@ from django.views.decorators.http import require_http_methods
 
 from accounts.emails import emails_print_to_terminal, send_verification_email
 from accounts.models import EmailAddress
+from history.models import Prediction
 
 from .dashboard_demo import PREDICTIONS, VERSIONS
 from .forms import MatchSelectionForm, RegistrationForm
@@ -148,6 +149,7 @@ def prediction(request):
         matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
         try:
             prediction = predict(*matchup, season=CURRENT_SEASON)
+            Prediction.record(request.user, prediction, CURRENT_SEASON)
         except PredictionError:
             # The page still shows the matchup, with a note that the prediction is unavailable.
             logger.exception("Prediction failed for %s vs %s", *(team.name for team in matchup))
