@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     'route',
     "accounts.apps.AccountsConfig",
+    "history.apps.HistoryConfig",
 ]
 
 MIDDLEWARE = [
@@ -89,6 +90,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en"
 USE_TZ = True
+# Dates are stored in UTC and shown in Swedish time.
+TIME_ZONE = "Europe/Stockholm"
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 LOGIN_URL = "login"

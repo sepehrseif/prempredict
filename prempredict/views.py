@@ -7,6 +7,7 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
 from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -16,10 +17,11 @@ from django.views.decorators.http import require_http_methods
 
 from accounts.emails import emails_print_to_terminal, send_verification_email
 from accounts.models import EmailAddress
+from history.models import Prediction
 
 from .dashboard_demo import PREDICTIONS, VERSIONS
 from .forms import MatchSelectionForm, RegistrationForm
-from .predictions import PredictionError, predict
+from .predictions import PredictionError, from_saved, predict
 from .teams import CURRENT_SEASON, load_teams
 
 logger = logging.getLogger(__name__)
@@ -133,24 +135,33 @@ def register(request):
 @login_required
 @require_http_methods(["GET", "POST"])
 def prediction(request):
+    if request.user.is_staff:
+        # Admins look after the site and see every prediction on the dashboard; they do not predict.
+        return redirect("dashboard")
     teams = load_teams(CURRENT_SEASON)
-    if request.method == "POST":
-        form = MatchSelectionForm(request.POST, teams=teams)
-    else:
-        form = MatchSelectionForm(teams=teams, initial={
-            "home_team": teams[0].name,
-            "away_team": teams[1].name,
-        })
-
     by_name = {team.name: team for team in teams}
     matchup = prediction = None
-    if form.is_valid():
-        matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
-        try:
-            prediction = predict(*matchup, season=CURRENT_SEASON)
-        except PredictionError:
-            # The page still shows the matchup, with a note that the prediction is unavailable.
-            logger.exception("Prediction failed for %s vs %s", *(team.name for team in matchup))
+
+    if request.method == "POST":
+        form = MatchSelectionForm(request.POST, teams=teams)
+        if form.is_valid():
+            matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
+            try:
+                saved = Prediction.record(request.user, predict(*matchup, season=CURRENT_SEASON), CURRENT_SEASON)
+            except PredictionError:
+                # The page still shows the matchup, with a note that the prediction is unavailable.
+                logger.exception("Prediction failed for %s vs %s", *(team.name for team in matchup))
+            else:
+                # Show the saved result on a new page, so reloading it does not save it again.
+                return redirect(f"{reverse('prediction')}?saved={saved.pk}#match-result")
+    else:
+        saved_id = request.GET.get("saved", "")
+        saved = request.user.predictions.filter(pk=saved_id).first() if saved_id.isdigit() else None
+        if saved and saved.home in by_name and saved.away in by_name:
+            matchup = (by_name[saved.home], by_name[saved.away])
+            prediction = from_saved(saved, *matchup)
+        home, away = matchup or teams[:2]
+        form = MatchSelectionForm(teams=teams, initial={"home_team": home.name, "away_team": away.name})
 
     sides = [
         {"key": key, "label": label, "field": form[f"{key}_team"],
@@ -166,6 +177,19 @@ def prediction(request):
         "matchup": matchup,
         "prediction": prediction,
     })
+
+
+@never_cache
+@login_required
+def history(request):
+    """The signed-in fan's own predictions, newest first."""
+    if request.user.is_staff:
+        return redirect("dashboard")
+    page = Paginator(request.user.predictions.all(), 20).get_page(request.GET.get("page"))
+    # Crests and short names for teams still in the league; others show their full name.
+    teams = {team.name: team for team in load_teams(CURRENT_SEASON)}
+    entries = [(entry, teams.get(entry.home), teams.get(entry.away)) for entry in page]
+    return render(request, "history.html", {"page": page, "entries": entries})
 
 
 @never_cache
