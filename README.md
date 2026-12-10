@@ -281,6 +281,78 @@ If the source files become too large for Git, remove them from tracking
 and add download links and setup instructions here.
 
 
+## Optional shared cloud database
+
+Django uses local SQLite by default. To share accounts between team members,
+configure a PostgreSQL database using a private `.env` file.
+The football database at `data/matches.sqlite3` stays separate.
+
+### Configure the connection
+
+Copy the configuration template once.
+
+macOS or Linux:
+
+```sh
+cp .env.example .env
+```
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Edit `.env` and fill in the values supplied by the database owner:
+
+- `DB_HOST`: database hostname only, without a URL prefix or path.
+- `DB_NAME`: database name.
+- `DB_USER`: database username.
+- `DB_PASSWORD`: database password, enclosed in quotes.
+- `DB_PORT`: normally `5432`.
+
+Keep `.env` private. Never commit it or share screenshots containing credentials.
+Obtain connection details from the team through a private channel.
+
+Leave `DB_HOST` empty to use local SQLite.
+Existing SQLite accounts are not automatically copied to PostgreSQL.
+
+### Run locally on macOS or Windows
+
+From an activated project environment:
+
+```sh
+python -m pip install -r requirements.txt
+python manage.py runserver
+```
+
+Django reads `.env` automatically. PostgreSQL connections require encryption.
+
+### Run with Docker
+
+With Docker Desktop running:
+
+```sh
+docker compose up --build
+```
+
+The development Compose setup mounts the project folder, so Django can read
+the local `.env` at runtime. The file is excluded from Docker image builds.
+
+Open http://localhost:8000 and follow the registration and verification steps.
+Development verification links appear in the server output.
+
+### Check the selected database
+
+```sh
+python manage.py shell -c "from django.conf import settings; print(settings.DATABASES['default']['ENGINE'])"
+```
+
+Cloud configuration should show `django.db.backends.postgresql`.
+Without cloud configuration, it should show `django.db.backends.sqlite3`.
+
+This command checks the selected backend, not whether the connection succeeds.
+
 ## Run PremPredict with Docker (recommended)
 
 Docker runs the app in a container, so it behaves the same on every machine. You don't need Python or Conda installed.
@@ -308,7 +380,10 @@ To create a local administrator while the app is running, open a second terminal
 docker compose exec web python manage.py createsuperuser --email ""
 ```
 
-Compose mounts the project folder at `/app`. Django stores accounts and sessions in `/app/db.sqlite3`, so the same file on your Mac is available after `docker compose down` and `docker compose up`. To check persistence, register a fan and verify their email using the link in the server terminal. Then run `docker compose up -d --force-recreate web` and sign in with the same credentials in a private browser window.
+Compose mounts the project folder at `/app`. Without cloud configuration,
+accounts and sessions are stored in the local `db.sqlite3` file.
+With cloud configuration, they are stored in the shared PostgreSQL database.
+Neither database is removed by `docker compose down`.
 
 ### While developing
 
@@ -365,7 +440,15 @@ matching the user's email, including for staff and superuser accounts.
 
 The standard Django `createsuperuser` command prompts for an optional email address. Press Enter to leave it blank, or use `--email ""` as shown above to skip the prompt.
 
-Django's built-in migrations create the account and session tables in `db.sqlite3` in the project root. Git ignores this local file. Registration and login work independently of `data/matches.sqlite3`. Run `python manage.py test` to check the account flow in an isolated test database. The account tests live in `tests/test_accounts.py`.
+Django migrations create account and session tables in the configured
+database: local SQLite by default, or PostgreSQL when cloud settings are
+provided. Registration and login are separate from `data/matches.sqlite3`.
+The account tests live in `tests/test_accounts.py`.
+
+Run the configuration tests without creating a test database:
+
+```sh
+python manage.py test tests.test_database_settings -v 2
 
 ### Pick a match
 
