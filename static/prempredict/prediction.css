@@ -349,6 +349,143 @@
   text-wrap: pretty;
 }
 
+/* Predicted score and expected goals, from the Poisson goal model. */
+
+.scoreline {
+  max-width: 36rem;
+  margin: 2rem auto 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.scoreline-title {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  margin: 0.75rem 0 0;
+}
+
+.score-team {
+  color: var(--muted);
+  font: 800 clamp(1rem, 3vw, 1.25rem)/1 var(--heading-font);
+  letter-spacing: 0.06em;
+}
+
+.score-team:first-child { text-align: right; }
+.score-team:last-child { text-align: left; }
+
+.score-digits {
+  font: 800 clamp(3rem, 10vw, 4.5rem)/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-dash {
+  margin-inline: 0.15em;
+  color: var(--muted);
+}
+
+.score-note {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* The top scorelines overall, each marked with the colour of the result it gives. */
+.likely-scores {
+  margin-top: 1.5rem;
+}
+
+.likely-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.likely-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.likely-score {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 3%);
+}
+
+.likely-score::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--outcome-colour);
+}
+
+.likely-value {
+  font: 800 1rem/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.likely-percent {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Expected goals sit under each team, with one shared label in the middle. */
+.expected-goals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: clamp(1rem, 4vw, 2rem);
+  margin: 1.5rem 0 0;
+}
+
+.xg {
+  margin: 0;
+  font: 800 1.5rem/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.xg-home { text-align: right; color: var(--home-colour); }
+.xg-away { text-align: left; color: var(--away-colour); }
+
+.xg-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.xg-note {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 .result-warning {
   max-width: 36rem;
   margin: 0.75rem auto 0;
@@ -539,8 +676,14 @@
     animation: result-fade 500ms ease-out 2150ms both;
   }
 
+  /* The score block enters as one piece once the chances have been read. */
+  .scoreline {
+    animation: result-enter 600ms var(--ease-out) 2400ms both;
+    --enter-from: translateY(0.75rem);
+  }
+
   .result-version {
-    animation: result-fade 400ms ease-out 2300ms both;
+    animation: result-fade 400ms ease-out 2800ms both;
   }
 
   @keyframes result-enter {
@@ -557,7 +700,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .result-home, .result-versus, .result-away, .result-note,
-  .result-headline, .outcomes, .outcome-bar, .result-explanation, .result-version {
+  .result-headline, .outcomes, .outcome-bar, .result-explanation, .scoreline, .result-version {
     animation: result-fade 200ms ease-out both;
   }
 
