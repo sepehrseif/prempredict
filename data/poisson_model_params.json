@@ -1,6 +1,6 @@
 {
   "task": "Poisson goals -> scoreline -> home win / draw / away win",
-  "created": "2026-12-09 13:55",
+  "created": "2026-12-10 14:53",
   "model_name": "Poisson alpha=0.1",
   "alpha": 0.1,
   "feature_columns": [
