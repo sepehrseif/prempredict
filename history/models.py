@@ -23,11 +23,14 @@ class Prediction(models.Model):
     draw = models.PositiveSmallIntegerField()
     away_win = models.PositiveSmallIntegerField()
 
-    # Predicted score and expected goals from the Poisson model.
+    # Predicted score, its chance in percent, and expected goals from the Poisson model.
     home_goals = models.PositiveSmallIntegerField()
     away_goals = models.PositiveSmallIntegerField()
+    score_chance = models.PositiveSmallIntegerField("predicted score chance", default=0)
     home_xg = models.FloatField("home expected goals")
     away_xg = models.FloatField("away expected goals")
+    # Most likely scores overall: [[home goals, away goals, chance in percent], ...].
+    likely_scores = models.JSONField(default=list, blank=True)
 
     version = models.CharField("model version", max_length=32)
 
@@ -52,7 +55,12 @@ class Prediction(models.Model):
             away_win=away_win,
             home_goals=prediction.predicted_score.home_goals,
             away_goals=prediction.predicted_score.away_goals,
+            score_chance=prediction.predicted_score.percent,
             home_xg=round(prediction.expected_goals[0], 2),
             away_xg=round(prediction.expected_goals[1], 2),
+            likely_scores=[
+                [score.home_goals, score.away_goals, score.percent]
+                for score in prediction.likely_scores
+            ],
             version=prediction.version,
         )
