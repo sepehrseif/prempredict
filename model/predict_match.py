@@ -62,6 +62,7 @@ except ImportError:
     )
 
 
+
 class PredictionError(Exception):
     """Base exception for prediction errors."""
 

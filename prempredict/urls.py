@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.views import LogoutView
-from django.urls import path
+from django.urls import path, include
 from django.views.generic import RedirectView
 
 from .views import PremPredictLoginView, dashboard, prediction, register
@@ -19,4 +19,5 @@ urlpatterns = [
     path("prediction/", prediction, name="prediction"),
     path("admin/login/", RedirectView.as_view(pattern_name="login")),
     path("admin/", admin.site.urls),
+    path("api/", include("route.urls")),
 ]
