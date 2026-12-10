@@ -51,7 +51,8 @@ class MatchSelectionTests(TestCase):
         for outcome, label in zip(outcomes, ["Arsenal win", "Draw", "Chelsea win"]):
             with self.subTest(label=label):
                 self.assertEqual(outcome.label, label)
-                self.assertContains(response, f'<span class="outcome-percent">{outcome.percent}%</span>')
+                self.assertContains(
+                    response, f'data-percent="{outcome.percent}">{outcome.percent}%</span>')
                 self.assertContains(response, f'<span class="outcome-label">{label}</span>')
         self.assertContains(response, "If this match were played 100 times")
 

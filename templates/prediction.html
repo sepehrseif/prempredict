@@ -5,6 +5,7 @@
 {% block head %}
   <link rel="stylesheet" href="{% static 'prempredict/prediction.css' %}">
   <script defer src="{% static 'prempredict/team-ring.js' %}"></script>
+  <script defer src="{% static 'prempredict/outcome-reveal.js' %}"></script>
 {% endblock %}
 
 {% block content %}
@@ -94,14 +95,14 @@
           <ol class="outcomes" aria-label="Chance of each result">
             {% for outcome in prediction.outcomes %}
               <li class="outcome outcome-{{ outcome.key }}">
-                <span class="outcome-percent">{{ outcome.percent }}%</span>
+                <span class="outcome-percent" data-percent="{{ outcome.percent }}">{{ outcome.percent }}%</span>
                 <span class="outcome-label">{{ outcome.label }}</span>
               </li>
             {% endfor %}
           </ol>
           <div class="outcome-bar" aria-hidden="true">
             {% for outcome in prediction.outcomes %}
-              <span class="outcome-share outcome-{{ outcome.key }}" style="flex-grow: {{ outcome.percent }}"></span>
+              <span class="outcome-share outcome-{{ outcome.key }}" data-percent="{{ outcome.percent }}" style="width: {{ outcome.percent }}%"></span>
             {% endfor %}
           </div>
           <p class="result-explanation">{{ prediction.explanation }}</p>
