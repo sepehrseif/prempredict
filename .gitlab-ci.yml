@@ -1,0 +1,19 @@
+stages:
+  - test
+
+test:
+  stage: test
+  image: python:3.12-slim          # same base as the Dockerfile
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+    DJANGO_DEBUG: "0"
+    DJANGO_SECRET_KEY: "ci-only-not-secret"
+  cache:
+    key:
+      files: [requirements.txt]
+    paths: [.cache/pip]
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - python manage.py check
+    - python manage.py test tests -v 2

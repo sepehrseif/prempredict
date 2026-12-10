@@ -14,7 +14,10 @@ from sklearn.linear_model import PoissonRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from features import DATA_FOLDER
+try:
+    from .features import DATA_FOLDER
+except ImportError:
+    from features import DATA_FOLDER
 
 POISSON_MODEL_PATH = DATA_FOLDER / "poisson_model.joblib"
 POISSON_PARAMS_PATH = DATA_FOLDER / "poisson_model_params.json"
