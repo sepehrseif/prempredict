@@ -33,12 +33,32 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "prempredict.urls"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+# Use the shared PostgreSQL database when its host is configured.
+if os.environ.get("DB_HOST"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ["DB_NAME"],
+            "USER": os.environ["DB_USER"],
+            "PASSWORD": os.environ["DB_PASSWORD"],
+            "HOST": os.environ["DB_HOST"],
+            "PORT": os.environ.get("DB_PORT", "5432"),
+            "OPTIONS": {
+                # Require encryption for the cloud connection.
+                "sslmode": "require",
+                # Limit how long a connection attempt can wait.
+                "connect_timeout": 10,
+            },
+        }
     }
-}
+else:
+    # Use local SQLite when cloud settings are absent.
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 TEMPLATES = [
     {
