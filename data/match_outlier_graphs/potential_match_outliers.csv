@@ -1954,21 +1954,17 @@ Season,Date,HomeTeam,AwayTeam,Statistic,Value,Lower bound,Upper bound
 2025-2026,19/05/2026,Bournemouth,Man City,HY,4.0,-0.5,3.5
 2025-2026,19/05/2026,Chelsea,Tottenham,HY,4.0,-0.5,3.5
 2025-2026,24/05/2026,Tottenham,Everton,HY,5.0,-0.5,3.5
-2026-2027,20/09/2026,Man City,Sunderland,TotalGoals,8.0,-1.62,7.38
-2026-2027,08/11/2026,Man United,Aston Villa,TotalGoals,8.0,-1.62,7.38
-2026-2027,30/08/2026,Man United,Ipswich,HS,33.0,2.0,26.0
-2026-2027,18/10/2026,Bournemouth,Sunderland,HS,29.0,2.0,26.0
-2026-2027,31/10/2026,Tottenham,Crystal Palace,HS,34.0,2.0,26.0
-2026-2027,23/08/2026,Newcastle,Liverpool,AS,27.0,2.5,22.5
-2026-2027,20/09/2026,Fulham,Man United,AS,29.0,2.5,22.5
-2026-2027,11/10/2026,Crystal Palace,Nott'm Forest,AS,24.0,2.5,22.5
-2026-2027,31/10/2026,Tottenham,Crystal Palace,AS,2.0,2.5,22.5
+2026-2027,20/09/2026,Man City,Sunderland,TotalGoals,8.0,-1.0,7.0
+2026-2027,08/11/2026,Man United,Aston Villa,TotalGoals,8.0,-1.0,7.0
+2026-2027,30/08/2026,Man United,Ipswich,HS,33.0,1.5,29.5
+2026-2027,31/10/2026,Tottenham,Crystal Palace,HS,34.0,1.5,29.5
+2026-2027,23/08/2026,Newcastle,Liverpool,AS,27.0,0.0,24.0
+2026-2027,20/09/2026,Fulham,Man United,AS,29.0,0.0,24.0
 2026-2027,30/08/2026,Man United,Ipswich,HST,11.0,-1.5,10.5
-2026-2027,28/08/2026,Crystal Palace,Man City,AST,9.0,-0.62,8.38
-2026-2027,20/09/2026,Man City,Sunderland,AST,9.0,-0.62,8.38
-2026-2027,05/09/2026,Nott'm Forest,Tottenham,HF,22.0,0.12,21.12
-2026-2027,10/10/2026,Aston Villa,Brentford,AF,24.0,3.0,21.0
-2026-2027,24/10/2026,Arsenal,Everton,HC,12.0,-1.88,11.12
-2026-2027,31/10/2026,Tottenham,Crystal Palace,HC,19.0,-1.88,11.12
+2026-2027,22/11/2026,Liverpool,Man United,HST,11.0,-1.5,10.5
+2026-2027,10/10/2026,Aston Villa,Brentford,AF,24.0,4.0,20.0
+2026-2027,31/10/2026,Tottenham,Crystal Palace,HC,19.0,-3.0,13.0
+2026-2027,22/11/2026,Liverpool,Man United,HC,15.0,-3.0,13.0
+2026-2027,06/12/2026,Newcastle,Sunderland,HC,16.0,-3.0,13.0
 2026-2027,18/09/2026,Brentford,Chelsea,AC,12.0,-1.5,10.5
 2026-2027,20/09/2026,Fulham,Man United,AC,13.0,-1.5,10.5

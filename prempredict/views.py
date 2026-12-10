@@ -1,35 +1,35 @@
+from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.html import format_html
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-
-# Use the email records and verification email sender.
-from accounts.emails import send_verification_email
+from accounts.emails import emails_print_to_terminal, send_verification_email
 from accounts.models import EmailAddress
 
-# Show feedback after registration.
-from django.contrib import messages
-from django.conf import settings
-
-
-from django.core.exceptions import ValidationError
-
-
-
 from .dashboard_demo import PREDICTIONS, VERSIONS
-from .forms import RegistrationForm
+from .forms import MatchSelectionForm, RegistrationForm
+from .teams import CURRENT_SEASON, load_teams
+
 
 class PremPredictAuthenticationForm(AuthenticationForm):
     error_messages = {
         "invalid_login": "Invalid username or password",
         "inactive": "Invalid username or password",
     }
+
+    def __init__(self, *args, **kwargs):
+        # Match the register page labels, which have no trailing colon.
+        kwargs.setdefault("label_suffix", "")
+        super().__init__(*args, **kwargs)
 
     def confirm_login_allowed(self, user):
         super().confirm_login_allowed(user)
@@ -54,7 +54,6 @@ class PremPredictLoginView(LoginView):
 
     def get_success_url(self):
         return reverse("dashboard" if self.request.user.is_staff else "prediction")
-
 
 
 @require_http_methods(["GET", "POST"])
@@ -99,15 +98,15 @@ def register(request):
 
         else:
             # Send the verification email through the configured backend.
-            send_verification_email(request, address)
+            verification_url = send_verification_email(request, address)
 
-            # Explain where the user can find their verification link.
-            if settings.EMAIL_BACKEND == "django.core.mail.backends.console.EmailBackend":
-                messages.success(
-                    request,
-                    "Account created. For local testing, open the verification "
-                    "link printed in the server terminal/shell and confirm your email.",
-                )
+            if emails_print_to_terminal():
+                # Locally no email arrives, so link straight to the page from the browser.
+                messages.success(request, format_html(
+                    'Account created. <a href="{}">Verify your email</a> to log in. '
+                    "The same link is printed in the server terminal.",
+                    verification_url,
+                ))
             else:
                 messages.success(
                     request,
@@ -125,9 +124,37 @@ def register(request):
     )
 
 
+@never_cache
 @login_required
+@require_http_methods(["GET", "POST"])
 def prediction(request):
-    return render(request, "prediction.html")
+    teams = load_teams(CURRENT_SEASON)
+    if request.method == "POST":
+        form = MatchSelectionForm(request.POST, teams=teams)
+    else:
+        form = MatchSelectionForm(teams=teams, initial={
+            "home_team": teams[0].name,
+            "away_team": teams[1].name,
+        })
+
+    by_name = {team.name: team for team in teams}
+    matchup = None
+    if form.is_valid():
+        matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
+
+    sides = [
+        {"key": key, "label": label, "field": form[f"{key}_team"],
+         "team": by_name.get(form[f"{key}_team"].value(), fallback)}
+        for key, label, fallback in [("home", "Home", teams[0]), ("away", "Away", teams[1])]
+    ]
+    return render(request, "prediction.html", {
+        "form": form,
+        "teams": teams,
+        "sides": sides,
+        "team_cards": [team.as_card() for team in teams],
+        "season": CURRENT_SEASON.replace("-20", "–"),
+        "matchup": matchup,
+    })
 
 
 @never_cache

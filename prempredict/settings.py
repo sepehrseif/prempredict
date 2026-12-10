@@ -17,6 +17,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    'route',
     "accounts.apps.AccountsConfig",
 ]
 
@@ -68,7 +69,6 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 LOGIN_URL = "login"
 LOGOUT_REDIRECT_URL = "login"
 
-#######################################################################################################
 # Show outgoing emails in the terminal during local development.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
