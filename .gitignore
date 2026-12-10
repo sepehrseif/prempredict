@@ -14,3 +14,9 @@ __pycache__/
 /data/matches.sqlite3-wal
 /data/matches.sqlite3-shm
 
+# Keep local environment files and credentials out of Git.
+.env
+.env.*
+
+# Share the configuration template without real credentials.
+!.env.example

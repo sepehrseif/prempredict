@@ -16,3 +16,5 @@ scikit-learn==1.9.1
 # Read seasonal team ratings from Excel files.
 openpyxl==3.1.5
 
+# Load private local configuration from a .env file.
+python-dotenv==1.2.4
