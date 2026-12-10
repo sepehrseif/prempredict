@@ -72,6 +72,157 @@ The combined data covers 2006-2007 to 2026-2027 and currently contains
 7,700 matches. The 2026-2027 season is incomplete. Earlier seasons are
 not included because we do not have their team ratings.
 
+## Data validation and cleaning
+
+Before the match data is stored in the database, it goes through a data validation and cleaning process. The purpose is to improve data quality, maintain consistency between seasons, and reduce errors that could affect the prediction model.
+
+### 1. Loading and checking the source files
+
+The project uses two data sources:
+
+- `data/Seasons information/` – CSV files containing Premier League match information and results.
+- `data/Seasonal rating/` – Excel files containing team ratings for each season.
+
+Each match CSV file is paired with an Excel rating file for the same season. The files are checked to make sure that the required source files are available before processing.
+
+The dataset covers the 2006–2007 to 2026–2027 seasons. The 2026–2027 season is incomplete because it is still in progress.
+
+### 2. Selecting relevant columns
+
+The original match CSV files may contain additional information, including betting odds and other columns that are not needed for this project.
+
+Only the relevant columns are selected:
+
+- Match information: `Div`, `Date`, `Time`, `HomeTeam`, `AwayTeam`, and `Referee`.
+- Match results: `FTHG`, `FTAG`, `FTR`, `HTHG`, `HTAG`, and `HTR`.
+- Match statistics: `HS`, `AS`, `HST`, `AST`, `HF`, `AF`, `HC`, `AC`, `HY`, `AY`, `HR`, and `AR`.
+- Expected goals: `HxG` and `AxG`, when available.
+
+Betting-related columns are excluded because they are not required in the final dataset.
+
+Some older seasons may not contain all columns. Missing optional columns are handled during the combining process rather than causing the entire season to fail.
+
+### 3. Removing invalid and empty rows
+
+The match data is checked for rows that do not contain valid team information.
+
+Rows without a home team or away team are removed because they do not represent usable matches.
+
+This also handles extra empty rows sometimes found at the end of CSV files. For example, a file may contain 381 rows when read by pandas, even though only 380 rows represent actual matches.
+
+The number of valid matches is checked after removing these rows.
+
+### 4. Cleaning team names
+
+Team names must be consistent between the match CSV files and the rating Excel files.
+
+However, the same team may appear under different names in different data sources. For example:
+
+- `Manchester City` and `Man City`
+- `Manchester United` and `Man United`
+- `Liverpool FC` and `Liverpool`
+- `Nottingham Forest` and `Nott'm Forest`
+
+A team-name mapping is used to standardise these differences.
+
+This is important because the match data and rating data are combined using team names. Without consistent names, the system may fail to find the correct team rating or may produce missing rating values.
+
+### 5. Converting data types
+
+Columns are converted to appropriate data types before they are stored.
+
+- Dates are converted into a consistent date format (`YYYY-MM-DD`).
+- Goals and match statistics are converted to numeric values.
+- Team ratings are converted to numeric values.
+- Missing or invalid numeric values are handled as missing values rather than being treated as valid numbers.
+
+This makes it easier to perform calculations, comparisons, and statistical analysis.
+
+### 6. Combining match data with team ratings
+
+After cleaning the source files, the match data is combined with the corresponding team ratings for the same season.
+
+For each match, the ratings of the home and away teams are added:
+
+- Overall rating
+- Attack rating
+- Midfield rating
+- Defence rating
+
+The differences between the home and away ratings are also calculated:
+
+- `Diff_Overall`
+- `Diff_Attack`
+- `Diff_Midfield`
+- `Diff_Defence`
+
+These features describe the difference in team strength before the match.
+
+The season is also stored as a separate column to make it possible to analyse matches across different seasons.
+
+### 7. Checking missing values and data consistency
+
+After combining the data, the resulting dataset is checked for missing values and inconsistent information.
+
+Particular attention is given to:
+
+- Missing home or away team names.
+- Missing team ratings.
+- Missing dates.
+- Invalid numeric values.
+- Inconsistent team names.
+- Missing optional statistics in older seasons.
+
+Missing optional statistics are not automatically treated as errors because some historical source files do not provide all the same information.
+
+The number of matches in each season is also checked. A complete Premier League season normally contains 380 matches, while an ongoing season contains fewer matches.
+
+### 8. Outlier detection
+
+Outlier detection is used to identify unusually high or low values in match statistics.
+
+The project examines variables such as:
+
+- Home and away goals (`FTHG`, `FTAG`).
+- Total goals (`TotalGoals`).
+- Shots (`HS`, `AS`).
+- Shots on target (`HST`, `AST`).
+- Fouls (`HF`, `AF`).
+- Corners (`HC`, `AC`).
+- Yellow cards (`HY`, `AY`).
+- Red cards (`HR`, `AR`).
+
+The Interquartile Range (IQR) method can be used to identify potential outliers:
+
+- Q1 represents the 25th percentile.
+- Q3 represents the 75th percentile.
+- IQR = Q3 − Q1.
+- Lower limit = Q1 − 1.5 × IQR.
+- Upper limit = Q3 + 1.5 × IQR.
+
+Values outside these limits are flagged as potential outliers.
+
+The analysis is performed separately for each season because match statistics can vary over time.
+
+Outliers are not automatically removed. An unusual result, such as a team scoring many goals, can be a valid football result. The flagged values should therefore be inspected before deciding whether they represent errors.
+
+### 9. Avoiding data leakage
+
+An important consideration is avoiding data leakage when preparing features for the prediction model.
+
+Some columns describe events that happen during or after a match, such as:
+
+- Full-time goals.
+- Half-time goals.
+- Shots and shots on target.
+- Fouls and corners.
+- Yellow and red cards.
+
+These columns can be useful for analysing historical matches, but they must not be used as input features when predicting a match before it starts.
+
+The prediction model should use information that would have been available before kick-off, such as team ratings and other historical information.
+
+
 ### Build the database
 
 From the project folder, activate the environment and install dependencies:
