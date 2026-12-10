@@ -489,6 +489,31 @@ Below the chances, the Poisson goal model adds more detail:
 `prempredict/predictions.py` is the bridge between the web app and `model/`: both the page and
 the JSON endpoint `POST /api/predict/` go through it.
 
+### Prediction history
+
+Every prediction a signed-in fan gets on **Pick your match** is saved to their account.
+**History** in the header (<http://127.0.0.1:8000/history/>) lists the fan's own predictions,
+newest first and 20 per page: the match, the predicted score, the three chances, the expected
+goals, the date and time (Swedish time) and the model version that made it.
+
+Predictions live in the `history` app, in one table, `history.Prediction`. Each row is a copy
+of what the fan saw, so retraining the models never changes past predictions:
+
+| Field | Meaning |
+|---|---|
+| `user` | The fan who asked (`user.predictions` gives all of a user's predictions) |
+| `created_at` | When it was made, stored in UTC |
+| `home`, `away`, `season` | Team names as in the rating files, and the season |
+| `home_win`, `draw`, `away_win` | Chances in whole percent, adding up to 100 |
+| `home_goals`, `away_goals` | Predicted score |
+| `home_xg`, `away_xg` | Expected goals |
+| `version` | Model version that made the prediction |
+
+The field names match the demo data in `prempredict/dashboard_demo.py`, so the admin dashboard
+can read `Prediction.objects.select_related("user")` in place of the demo list.
+`Prediction.record(user, prediction, season)` saves one prediction. Refreshing the result page
+after **Get prediction** sends the form again, so it is saved again, like a new prediction.
+
 ## Description
 Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
