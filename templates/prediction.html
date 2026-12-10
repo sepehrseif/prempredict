@@ -114,6 +114,17 @@
               <span class="score-team" aria-hidden="true">{{ prediction.away.code }}</span>
             </p>
             <p class="score-note">{{ prediction.score_note }}</p>
+            <div class="likely-scores">
+              <p class="likely-title" id="likely-heading">Most likely scores</p>
+              <ol class="likely-list" aria-labelledby="likely-heading">
+                {% for score in prediction.likely_scores %}
+                  <li class="likely-score outcome-{{ score.outcome }}">
+                    <span class="likely-value">{{ score }}</span>
+                    <span class="likely-percent">{{ score.percent }}%</span>
+                  </li>
+                {% endfor %}
+              </ol>
+            </div>
             <div class="expected-goals">
               <p class="xg xg-home"><span class="visually-hidden">{{ prediction.home.short_name }} expected goals: </span>{{ prediction.expected_goals.0|floatformat:1 }}</p>
               <p class="xg-label" aria-hidden="true">Expected goals</p>
