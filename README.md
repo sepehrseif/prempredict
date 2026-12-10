@@ -459,8 +459,25 @@ on one side is marked "taken" on the other, and the server also rejects the same
 twice. Without JavaScript the rings fall back to plain dropdowns.
 
 The teams come from `data/seasonal rating/2026-2027.xlsx`, the same file the prediction
-model reads, so the names match the model exactly. The prediction itself is not connected yet: **Get prediction** shows the
-chosen match, ready to pass to the model.
+model reads, so the names match the model exactly.
+
+### See the prediction
+
+**Get prediction** runs the trained models in `data/` for the chosen match and shows the chance
+of a home win, a draw and an away win. Each chance is the average of the probability model
+(`probability_model.joblib`) and the Poisson goal model (`poisson_model.joblib`), rounded to
+whole percentages that always add up to 100%. Above the numbers a short headline says who is
+favourite (or "Too close to call" when the top two are less than 5 points apart), and below
+them a sentence reads the chances as "out of 100 matches like this one".
+
+The result names the model version that produced it, taken from the `created` time in
+`probability_model_params.json` and `poisson_model_params.json` (the newer of the two), so
+retraining the models changes the version shown. If the models cannot be loaded, the page
+still shows the chosen match with a note that the prediction is unavailable, and the error is
+logged on the server.
+
+`prempredict/predictions.py` is the bridge between the web app and `model/`: both the page and
+the JSON endpoint `POST /api/predict/` go through it.
 
 ## Description
 Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.

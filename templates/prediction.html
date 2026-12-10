@@ -5,6 +5,7 @@
 {% block head %}
   <link rel="stylesheet" href="{% static 'prempredict/prediction.css' %}">
   <script defer src="{% static 'prempredict/team-ring.js' %}"></script>
+  <script defer src="{% static 'prempredict/outcome-reveal.js' %}"></script>
 {% endblock %}
 
 {% block content %}
@@ -89,7 +90,29 @@
           <span class="result-versus">VS</span>
           <div class="result-team result-away">{% include "includes/crest.html" with team=matchup.1 %}<span>{{ matchup.1.short_name }}</span></div>
         </div>
-        <p class="result-note">The prediction model is not connected yet. This match is ready to send to it.</p>
+        {% if prediction %}
+          <p class="result-headline">{{ prediction.headline }}</p>
+          <ol class="outcomes" aria-label="Chance of each result">
+            {% for outcome in prediction.outcomes %}
+              <li class="outcome outcome-{{ outcome.key }}">
+                <span class="outcome-percent" data-percent="{{ outcome.percent }}">{{ outcome.percent }}%</span>
+                <span class="outcome-label">{{ outcome.label }}</span>
+              </li>
+            {% endfor %}
+          </ol>
+          <div class="outcome-bar" aria-hidden="true">
+            {% for outcome in prediction.outcomes %}
+              <span class="outcome-share outcome-{{ outcome.key }}" data-percent="{{ outcome.percent }}" style="width: {{ outcome.percent }}%"></span>
+            {% endfor %}
+          </div>
+          <p class="result-explanation">{{ prediction.explanation }}</p>
+          {% for warning in prediction.warnings %}
+            <p class="result-warning">{{ warning }}</p>
+          {% endfor %}
+          <p class="result-version">Predicted by model <span class="version-tag">{{ prediction.version }}</span>, the version in use now</p>
+        {% else %}
+          <p class="result-note" role="alert">The prediction is not available right now. Please try again in a moment.</p>
+        {% endif %}
       </section>
     {% endif %}
   </section>

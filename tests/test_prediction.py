@@ -1,7 +1,10 @@
+from unittest import mock
+
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
+from prempredict.predictions import PredictionSetupError, model_version
 from prempredict.teams import CURRENT_SEASON, load_teams
 
 
@@ -40,7 +43,30 @@ class MatchSelectionTests(TestCase):
         home, away = response.context["matchup"]
         self.assertEqual((home.name, away.name), ("Arsenal FC", "Chelsea FC"))
         self.assertContains(response, "Arsenal FC vs Chelsea FC")
-        self.assertContains(response, "The prediction model is not connected yet.")
+
+    def test_valid_pick_shows_three_chances_summing_to_100(self):
+        response = self.pick("Arsenal FC", "Chelsea FC")
+        outcomes = response.context["prediction"].outcomes
+        self.assertEqual(sum(outcome.percent for outcome in outcomes), 100)
+        for outcome, label in zip(outcomes, ["Arsenal win", "Draw", "Chelsea win"]):
+            with self.subTest(label=label):
+                self.assertEqual(outcome.label, label)
+                self.assertContains(
+                    response, f'data-percent="{outcome.percent}">{outcome.percent}%</span>')
+                self.assertContains(response, f'<span class="outcome-label">{label}</span>')
+        self.assertContains(response, "If this match were played 100 times")
+
+    def test_prediction_names_the_model_version_that_served_it(self):
+        response = self.pick("Arsenal FC", "Chelsea FC")
+        self.assertContains(response, f'<span class="version-tag">{model_version()}</span>')
+
+    def test_unavailable_model_keeps_the_matchup_and_says_so(self):
+        with mock.patch("prempredict.views.predict", side_effect=PredictionSetupError("missing model")), \
+                self.assertLogs("prempredict.views", "ERROR"):
+            response = self.pick("Arsenal FC", "Chelsea FC")
+        self.assertIsNone(response.context["prediction"])
+        self.assertContains(response, "Arsenal FC vs Chelsea FC")
+        self.assertContains(response, "The prediction is not available right now.")
 
     def test_each_side_has_a_crest_ring_backed_by_its_dropdown(self):
         response = self.client.get(reverse("prediction"))
