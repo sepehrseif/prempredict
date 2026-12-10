@@ -1,3 +1,5 @@
+import logging
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -17,7 +19,10 @@ from accounts.models import EmailAddress
 
 from .dashboard_demo import PREDICTIONS, VERSIONS
 from .forms import MatchSelectionForm, RegistrationForm
+from .predictions import PredictionError, predict
 from .teams import CURRENT_SEASON, load_teams
+
+logger = logging.getLogger(__name__)
 
 
 class PremPredictAuthenticationForm(AuthenticationForm):
@@ -138,9 +143,14 @@ def prediction(request):
         })
 
     by_name = {team.name: team for team in teams}
-    matchup = None
+    matchup = prediction = None
     if form.is_valid():
         matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
+        try:
+            prediction = predict(*matchup, season=CURRENT_SEASON)
+        except PredictionError:
+            # The page still shows the matchup, with a note that the prediction is unavailable.
+            logger.exception("Prediction failed for %s vs %s", *(team.name for team in matchup))
 
     sides = [
         {"key": key, "label": label, "field": form[f"{key}_team"],
@@ -154,6 +164,7 @@ def prediction(request):
         "team_cards": [team.as_card() for team in teams],
         "season": CURRENT_SEASON.replace("-20", "–"),
         "matchup": matchup,
+        "prediction": prediction,
     })
 
 

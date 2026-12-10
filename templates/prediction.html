@@ -89,7 +89,28 @@
           <span class="result-versus">VS</span>
           <div class="result-team result-away">{% include "includes/crest.html" with team=matchup.1 %}<span>{{ matchup.1.short_name }}</span></div>
         </div>
-        <p class="result-note">The prediction model is not connected yet. This match is ready to send to it.</p>
+        {% if prediction %}
+          <p class="result-headline">{{ prediction.headline }}</p>
+          <ol class="outcomes" aria-label="Chance of each result">
+            {% for outcome in prediction.outcomes %}
+              <li class="outcome outcome-{{ outcome.key }}">
+                <span class="outcome-percent">{{ outcome.percent }}%</span>
+                <span class="outcome-label">{{ outcome.label }}</span>
+              </li>
+            {% endfor %}
+          </ol>
+          <div class="outcome-bar" aria-hidden="true">
+            {% for outcome in prediction.outcomes %}
+              <span class="outcome-share outcome-{{ outcome.key }}" style="flex-grow: {{ outcome.percent }}"></span>
+            {% endfor %}
+          </div>
+          <p class="result-explanation">{{ prediction.explanation }}</p>
+          {% for warning in prediction.warnings %}
+            <p class="result-warning">{{ warning }}</p>
+          {% endfor %}
+        {% else %}
+          <p class="result-note" role="alert">The prediction is not available right now. Please try again in a moment.</p>
+        {% endif %}
       </section>
     {% endif %}
   </section>
