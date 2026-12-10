@@ -476,6 +476,16 @@ retraining the models changes the version shown. If the models cannot be loaded,
 still shows the chosen match with a note that the prediction is unavailable, and the error is
 logged on the server.
 
+Below the chances, the Poisson goal model adds more detail:
+
+- **Predicted score**: the most likely exact score within the favourite result, so it
+  agrees with the headline. For a close match the most likely score overall can be a
+  draw (often 1–1) while the home team is still favourite; the predicted score then shows
+  the most likely home win score instead, with its chance.
+- **Most likely scores**: the three most likely exact scores overall, each marked with the
+  colour of the result it gives, so the overall favourite score is never hidden.
+- **Expected goals**: the average number of goals the model expects each team to score.
+
 `prempredict/predictions.py` is the bridge between the web app and `model/`: both the page and
 the JSON endpoint `POST /api/predict/` go through it.
 
