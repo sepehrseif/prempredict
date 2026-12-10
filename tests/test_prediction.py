@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
-from prempredict.predictions import PredictionSetupError
+from prempredict.predictions import PredictionSetupError, model_version
 from prempredict.teams import CURRENT_SEASON, load_teams
 
 
@@ -54,6 +54,10 @@ class MatchSelectionTests(TestCase):
                 self.assertContains(response, f'<span class="outcome-percent">{outcome.percent}%</span>')
                 self.assertContains(response, f'<span class="outcome-label">{label}</span>')
         self.assertContains(response, "If this match were played 100 times")
+
+    def test_prediction_names_the_model_version_that_served_it(self):
+        response = self.pick("Arsenal FC", "Chelsea FC")
+        self.assertContains(response, f'<span class="version-tag">{model_version()}</span>')
 
     def test_unavailable_model_keeps_the_matchup_and_says_so(self):
         with mock.patch("prempredict.views.predict", side_effect=PredictionSetupError("missing model")), \

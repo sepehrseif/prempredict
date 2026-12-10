@@ -108,6 +108,7 @@
           {% for warning in prediction.warnings %}
             <p class="result-warning">{{ warning }}</p>
           {% endfor %}
+          <p class="result-version">Predicted by model <span class="version-tag">{{ prediction.version }}</span>, the version in use now</p>
         {% else %}
           <p class="result-note" role="alert">The prediction is not available right now. Please try again in a moment.</p>
         {% endif %}
