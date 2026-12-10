@@ -14,7 +14,7 @@ class MatchSelectionTests(TestCase):
         self.teams = load_teams(CURRENT_SEASON)
 
     def pick(self, home, away):
-        return self.client.post(reverse("prediction"), {"home_team": home, "away_team": away})
+        return self.client.post(reverse("prediction"), {"home_team": home, "away_team": away}, follow=True)
 
     def test_both_dropdowns_list_every_current_team(self):
         response = self.client.get(reverse("prediction"))

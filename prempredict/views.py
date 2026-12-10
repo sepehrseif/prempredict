@@ -21,7 +21,7 @@ from history.models import Prediction
 
 from .dashboard_demo import PREDICTIONS, VERSIONS
 from .forms import MatchSelectionForm, RegistrationForm
-from .predictions import PredictionError, predict
+from .predictions import PredictionError, from_saved, predict
 from .teams import CURRENT_SEASON, load_teams
 
 logger = logging.getLogger(__name__)
@@ -136,24 +136,29 @@ def register(request):
 @require_http_methods(["GET", "POST"])
 def prediction(request):
     teams = load_teams(CURRENT_SEASON)
-    if request.method == "POST":
-        form = MatchSelectionForm(request.POST, teams=teams)
-    else:
-        form = MatchSelectionForm(teams=teams, initial={
-            "home_team": teams[0].name,
-            "away_team": teams[1].name,
-        })
-
     by_name = {team.name: team for team in teams}
     matchup = prediction = None
-    if form.is_valid():
-        matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
-        try:
-            prediction = predict(*matchup, season=CURRENT_SEASON)
-            Prediction.record(request.user, prediction, CURRENT_SEASON)
-        except PredictionError:
-            # The page still shows the matchup, with a note that the prediction is unavailable.
-            logger.exception("Prediction failed for %s vs %s", *(team.name for team in matchup))
+
+    if request.method == "POST":
+        form = MatchSelectionForm(request.POST, teams=teams)
+        if form.is_valid():
+            matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
+            try:
+                saved = Prediction.record(request.user, predict(*matchup, season=CURRENT_SEASON), CURRENT_SEASON)
+            except PredictionError:
+                # The page still shows the matchup, with a note that the prediction is unavailable.
+                logger.exception("Prediction failed for %s vs %s", *(team.name for team in matchup))
+            else:
+                # Show the saved result on a new page, so reloading it does not save it again.
+                return redirect(f"{reverse('prediction')}?saved={saved.pk}#match-result")
+    else:
+        saved_id = request.GET.get("saved", "")
+        saved = request.user.predictions.filter(pk=saved_id).first() if saved_id.isdigit() else None
+        if saved and saved.home in by_name and saved.away in by_name:
+            matchup = (by_name[saved.home], by_name[saved.away])
+            prediction = from_saved(saved, *matchup)
+        home, away = matchup or teams[:2]
+        form = MatchSelectionForm(teams=teams, initial={"home_team": home.name, "away_team": away.name})
 
     sides = [
         {"key": key, "label": label, "field": form[f"{key}_team"],

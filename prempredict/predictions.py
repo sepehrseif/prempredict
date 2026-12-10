@@ -156,6 +156,23 @@ def predicted_score(scores, favourite):
     return next((score for score in scores if score.outcome == favourite), scores[0])
 
 
+def from_saved(saved, home, away):
+    """Rebuild the result shown to the fan from a saved history.models.Prediction."""
+    return MatchPrediction(
+        home=home,
+        away=away,
+        outcomes=(
+            Outcome("home_win", f"{home.short_name} win", saved.home_win),
+            Outcome("draw", "Draw", saved.draw),
+            Outcome("away_win", f"{away.short_name} win", saved.away_win),
+        ),
+        version=saved.version,
+        expected_goals=(saved.home_xg, saved.away_xg),
+        predicted_score=Scoreline(saved.home_goals, saved.away_goals, saved.score_chance),
+        likely_scores=tuple(Scoreline(*score) for score in saved.likely_scores),
+    )
+
+
 def predict(home, away, season=DEFAULT_SEASON):
     """Predict home win, draw and away win for two teams from prempredict.teams."""
     result = predict_match(home.name, away.name, season)
