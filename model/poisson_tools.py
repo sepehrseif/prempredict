@@ -14,11 +14,9 @@ from sklearn.linear_model import PoissonRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-# Use a relative import when Django loads the model package.
-if __package__:
+try:
     from .features import DATA_FOLDER
-else:
-    # Support training scripts executed directly from the terminal.
+except ImportError:
     from features import DATA_FOLDER
 
 POISSON_MODEL_PATH = DATA_FOLDER / "poisson_model.joblib"
