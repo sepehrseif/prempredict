@@ -135,6 +135,9 @@ def register(request):
 @login_required
 @require_http_methods(["GET", "POST"])
 def prediction(request):
+    if request.user.is_staff:
+        # Admins look after the site and see every prediction on the dashboard; they do not predict.
+        return redirect("dashboard")
     teams = load_teams(CURRENT_SEASON)
     by_name = {team.name: team for team in teams}
     matchup = prediction = None
@@ -180,6 +183,8 @@ def prediction(request):
 @login_required
 def history(request):
     """The signed-in fan's own predictions, newest first."""
+    if request.user.is_staff:
+        return redirect("dashboard")
     page = Paginator(request.user.predictions.all(), 20).get_page(request.GET.get("page"))
     # Crests and short names for teams still in the league; others show their full name.
     teams = {team.name: team for team in load_teams(CURRENT_SEASON)}
