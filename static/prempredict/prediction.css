@@ -676,8 +676,14 @@
     animation: result-fade 500ms ease-out 2150ms both;
   }
 
+  /* The score block enters as one piece once the chances have been read. */
+  .scoreline {
+    animation: result-enter 600ms var(--ease-out) 2400ms both;
+    --enter-from: translateY(0.75rem);
+  }
+
   .result-version {
-    animation: result-fade 400ms ease-out 2300ms both;
+    animation: result-fade 400ms ease-out 2800ms both;
   }
 
   @keyframes result-enter {
@@ -694,7 +700,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .result-home, .result-versus, .result-away, .result-note,
-  .result-headline, .outcomes, .outcome-bar, .result-explanation, .result-version {
+  .result-headline, .outcomes, .outcome-bar, .result-explanation, .scoreline, .result-version {
     animation: result-fade 200ms ease-out both;
   }
 
