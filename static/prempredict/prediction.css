@@ -349,6 +349,90 @@
   text-wrap: pretty;
 }
 
+/* Predicted score and expected goals, from the Poisson goal model. */
+
+.scoreline {
+  max-width: 36rem;
+  margin: 2rem auto 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.scoreline-title {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  margin: 0.75rem 0 0;
+}
+
+.score-team {
+  color: var(--muted);
+  font: 800 clamp(1rem, 3vw, 1.25rem)/1 var(--heading-font);
+  letter-spacing: 0.06em;
+}
+
+.score-team:first-child { text-align: right; }
+.score-team:last-child { text-align: left; }
+
+.score-digits {
+  font: 800 clamp(3rem, 10vw, 4.5rem)/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-dash {
+  margin-inline: 0.15em;
+  color: var(--muted);
+}
+
+.score-note {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Expected goals sit under each team, with one shared label in the middle. */
+.expected-goals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: clamp(1rem, 4vw, 2rem);
+  margin: 1.5rem 0 0;
+}
+
+.xg {
+  margin: 0;
+  font: 800 1.5rem/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.xg-home { text-align: right; color: var(--home-colour); }
+.xg-away { text-align: left; color: var(--away-colour); }
+
+.xg-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.xg-note {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 .result-warning {
   max-width: 36rem;
   margin: 0.75rem auto 0;

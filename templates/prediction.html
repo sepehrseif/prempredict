@@ -106,6 +106,21 @@
             {% endfor %}
           </div>
           <p class="result-explanation">{{ prediction.explanation }}</p>
+          <section class="scoreline" aria-labelledby="score-heading">
+            <h3 class="scoreline-title" id="score-heading">Predicted score</h3>
+            <p class="scoreboard" aria-label="{{ prediction.home.short_name }} {{ prediction.predicted_score.home_goals }}, {{ prediction.away.short_name }} {{ prediction.predicted_score.away_goals }}">
+              <span class="score-team" aria-hidden="true">{{ prediction.home.code }}</span>
+              <span class="score-digits" aria-hidden="true">{{ prediction.predicted_score.home_goals }}<span class="score-dash">–</span>{{ prediction.predicted_score.away_goals }}</span>
+              <span class="score-team" aria-hidden="true">{{ prediction.away.code }}</span>
+            </p>
+            <p class="score-note">{{ prediction.score_note }}</p>
+            <div class="expected-goals">
+              <p class="xg xg-home"><span class="visually-hidden">{{ prediction.home.short_name }} expected goals: </span>{{ prediction.expected_goals.0|floatformat:1 }}</p>
+              <p class="xg-label" aria-hidden="true">Expected goals</p>
+              <p class="xg xg-away"><span class="visually-hidden">{{ prediction.away.short_name }} expected goals: </span>{{ prediction.expected_goals.1|floatformat:1 }}</p>
+            </div>
+            <p class="xg-note">The average number of goals the model expects each team to score.</p>
+          </section>
           {% for warning in prediction.warnings %}
             <p class="result-warning">{{ warning }}</p>
           {% endfor %}
