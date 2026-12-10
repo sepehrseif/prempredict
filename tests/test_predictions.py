@@ -19,6 +19,10 @@ def model_output(probability_model, poisson_model):
             "probability_model": dict(zip(keys, probability_model)),
             "poisson_model": dict(zip(keys, poisson_model)),
         },
+        "poisson_prediction": {
+            "expected_goals": {"home": 1.5, "away": 1.0},
+            "top_scorelines": [{"home_goals": 1, "away_goals": 0, "probability": 0.12}],
+        },
         "warnings": [],
     }
 
