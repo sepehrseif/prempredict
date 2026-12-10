@@ -252,6 +252,17 @@ duplicate matches. It replaces the previous database contents, so do not
 use this generated database to keep manually entered data.
 
 ### Data checks
+The pipeline stops if a source file is missing or a match has a missing
+or blank team name. The error identifies the failed check and file;
+team-name errors also include the CSV row number.
+
+One empty trailing record was removed from the 2014-2015 source CSV.
+All 380 matches were preserved.
+
+Run all tests, including the pipeline test, from the project root:
+
+python manage.py test
+
 
 The importer checks the CSV columns, converts dates to `YYYY-MM-DD`,
 and converts goals, statistics, and ratings to numbers.
@@ -297,7 +308,7 @@ To create a local administrator while the app is running, open a second terminal
 docker compose exec web python manage.py createsuperuser --email ""
 ```
 
-Compose mounts the project folder at `/app`. Django stores accounts and sessions in `/app/db.sqlite3`, so the same file on your Mac is available after `docker compose down` and `docker compose up`. To check persistence, register a fan, run `docker compose up -d --force-recreate web`, then sign in with the same credentials in a private browser window.
+Compose mounts the project folder at `/app`. Django stores accounts and sessions in `/app/db.sqlite3`, so the same file on your Mac is available after `docker compose down` and `docker compose up`. To check persistence, register a fan and verify their email using the link in the server terminal. Then run `docker compose up -d --force-recreate web` and sign in with the same credentials in a private browser window.
 
 ### While developing
 
@@ -333,11 +344,40 @@ python manage.py runserver
 
 If you created the environment before, update it to the pinned versions in `requirements.txt` with `conda env update -f environment.yml --prune`.
 
-Open <http://127.0.0.1:8000/register/> to create a fan account. Registration takes you to the login page. Sign in with the same username and password to reach the match prediction screen. Select **Log out** in the header to end the session and return to the login page. Staff accounts land on the admin dashboard.
+### Register, verify your email, and log in
+
+1. Open <http://127.0.0.1:8000/register/> and create an account.
+2. On the login page, select **Verify your email** in the "Account created" message.
+   The same link is also printed in the terminal running the development server.
+3. Click **Verify email**.
+4. Open <http://127.0.0.1:8000/login/> and sign in with your username and password.
+
+Unverified accounts cannot log in. During local development, emails are
+printed to the terminal instead of being delivered to an inbox.
+When using Docker, check the `docker compose up` output for the link.
+
+Select **Log out** in the header to end your session.
+Verified staff accounts land on the admin dashboard.
+
+Creating a superuser does not automatically create a verified EmailAddress
+record. Signing in through the application requires a verified email record
+matching the user's email, including for staff and superuser accounts.
 
 The standard Django `createsuperuser` command prompts for an optional email address. Press Enter to leave it blank, or use `--email ""` as shown above to skip the prompt.
 
-Django's built-in migrations create the account and session tables in `db.sqlite3` in the project root. Git ignores this local file. Registration and login work independently of `data/matches.sqlite3`. Run `python manage.py test` to check the account flow in an isolated test database.
+Django's built-in migrations create the account and session tables in `db.sqlite3` in the project root. Git ignores this local file. Registration and login work independently of `data/matches.sqlite3`. Run `python manage.py test` to check the account flow in an isolated test database. The account tests live in `tests/test_accounts.py`.
+
+### Pick a match
+
+After logging in, fans land on **Pick your match** at <http://127.0.0.1:8000/prediction/>.
+Spin the crest ring on each side to choose the home and away team: drag it, scroll it,
+click a crest, or use the arrow keys (type a letter to jump to a team). The team picked
+on one side is marked "taken" on the other, and the server also rejects the same team
+twice. Without JavaScript the rings fall back to plain dropdowns.
+
+The teams come from `data/seasonal rating/2026-2027.xlsx`, the same file the prediction
+model reads, so the names match the model exactly. The prediction itself is not connected yet: **Get prediction** shows the
+chosen match, ready to pass to the model.
 
 ## Description
 Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.

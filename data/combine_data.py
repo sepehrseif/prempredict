@@ -120,21 +120,17 @@ for year in range(START_YEAR, END_YEAR + 1):
 
     print(f"\nProcessing season: {season}")
 
-    # Check that both files exist
-    if not csv_path.exists() or not excel_path.exists():
-
-        if not csv_path.exists():
-            missing_files.append(str(csv_path))
-
-        if not excel_path.exists():
-            missing_files.append(str(excel_path))
-
-        print("Missing CSV or Excel file. Skipping season.")
-        continue
+    # Stop if a season is missing its match data or ratings.
+    for source_path in (csv_path, excel_path):
+        if not source_path.is_file():
+            raise FileNotFoundError(
+                f"Source file check failed for season {season}: "
+                f"missing file: {source_path}"
+            )
 
     # Load files
     matches = pd.read_csv(csv_path)
-    # Remove rows without team names
+    # Keep the match columns used by the pipeline
     available_columns = [
         col for col in columns_to_keep
         if col in matches.columns
@@ -142,10 +138,19 @@ for year in range(START_YEAR, END_YEAR + 1):
 
     matches = matches[available_columns].copy()
 
-# Remove rows without team names
-    matches = matches.dropna(
-        subset=["HomeTeam", "AwayTeam"]
-    ).copy()
+    # Reject missing or blank team names instead of dropping rows.
+    for column in ("HomeTeam", "AwayTeam"):
+        names = matches[column].astype("string")
+        invalid = names.isna() | names.str.strip().eq("")
+
+        if invalid.any():
+            # Add 2 for the header and zero-based DataFrame index.
+            csv_row = matches.index[invalid][0] + 2
+
+            raise ValueError(
+                f"Team name check failed in {csv_path.name}, "
+                f"CSV row {csv_row}: {column} is missing or blank"
+            )
     ratings = pd.read_excel(excel_path)
 
     # Clean column names and team names

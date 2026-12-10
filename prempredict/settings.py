@@ -18,6 +18,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     'route',
+    "accounts.apps.AccountsConfig",
 ]
 
 MIDDLEWARE = [
@@ -67,3 +68,9 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 LOGIN_URL = "login"
 LOGOUT_REDIRECT_URL = "login"
+
+# Show outgoing emails in the terminal during local development.
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Use an example sender address for local email testing.
+DEFAULT_FROM_EMAIL = "PremPredict <noreply@example.com>"

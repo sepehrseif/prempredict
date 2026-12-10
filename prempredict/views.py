@@ -1,14 +1,23 @@
+from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.html import format_html
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
+from accounts.emails import emails_print_to_terminal, send_verification_email
+from accounts.models import EmailAddress
+
 from .dashboard_demo import PREDICTIONS, VERSIONS
+from .forms import MatchSelectionForm, RegistrationForm
+from .teams import CURRENT_SEASON, load_teams
 
 
 class PremPredictAuthenticationForm(AuthenticationForm):
@@ -16,6 +25,26 @@ class PremPredictAuthenticationForm(AuthenticationForm):
         "invalid_login": "Invalid username or password",
         "inactive": "Invalid username or password",
     }
+
+    def __init__(self, *args, **kwargs):
+        # Match the register page labels, which have no trailing colon.
+        kwargs.setdefault("label_suffix", "")
+        super().__init__(*args, **kwargs)
+
+    def confirm_login_allowed(self, user):
+        super().confirm_login_allowed(user)
+
+        email_verified = EmailAddress.objects.filter(
+            user=user,
+            email__iexact=user.email,
+            verified_at__isnull=False,
+        ).exists()
+
+        if not email_verified:
+            raise ValidationError(
+                "Please verify your email before logging in.",
+                code="email_not_verified",
+            )
 
 
 class PremPredictLoginView(LoginView):
@@ -29,24 +58,103 @@ class PremPredictLoginView(LoginView):
 
 @require_http_methods(["GET", "POST"])
 def register(request):
-    form = UserCreationForm(request.POST if request.method == "POST" else None)
+    # Validate submitted registration details.
+    form = RegistrationForm(
+        request.POST if request.method == "POST" else None
+    )
+
     if form.is_valid():
         try:
+            # Save the user and email together, or roll back both.
             with transaction.atomic():
-                form.save()
+                user = form.save()
+                address = EmailAddress.objects.create(
+                    user=user,
+                    email=user.email,
+                )
+
         except IntegrityError:
-            # Another signup may have claimed this username after validation.
-            if not User.objects.filter(username=form.instance.username).exists():
+            # Handle a username claimed during another registration.
+            if User.objects.filter(
+                username=form.cleaned_data["username"]
+            ).exists():
+                form.add_error(
+                    "username",
+                    "A user with that username already exists.",
+                )
+
+            # Handle an email claimed during another registration.
+            elif EmailAddress.objects.filter(
+                email__iexact=form.cleaned_data["email"]
+            ).exists():
+                form.add_error(
+                    "email",
+                    "An account with this email address already exists.",
+                )
+
+            # Keep unexpected database errors visible.
+            else:
                 raise
-            form.add_error("username", "A user with that username already exists.")
+
         else:
+            # Send the verification email through the configured backend.
+            verification_url = send_verification_email(request, address)
+
+            if emails_print_to_terminal():
+                # Locally no email arrives, so link straight to the page from the browser.
+                messages.success(request, format_html(
+                    'Account created. <a href="{}">Verify your email</a> to log in. '
+                    "The same link is printed in the server terminal.",
+                    verification_url,
+                ))
+            else:
+                messages.success(
+                    request,
+                    "Account created. A verification link has been sent to "
+                    "your email address. Open it to confirm your email.",
+                )
+
             return redirect("login")
-    return render(request, "registration/register.html", {"form": form})
+
+    # Show the registration form and any validation errors.
+    return render(
+        request,
+        "registration/register.html",
+        {"form": form},
+    )
 
 
+@never_cache
 @login_required
+@require_http_methods(["GET", "POST"])
 def prediction(request):
-    return render(request, "prediction.html")
+    teams = load_teams(CURRENT_SEASON)
+    if request.method == "POST":
+        form = MatchSelectionForm(request.POST, teams=teams)
+    else:
+        form = MatchSelectionForm(teams=teams, initial={
+            "home_team": teams[0].name,
+            "away_team": teams[1].name,
+        })
+
+    by_name = {team.name: team for team in teams}
+    matchup = None
+    if form.is_valid():
+        matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
+
+    sides = [
+        {"key": key, "label": label, "field": form[f"{key}_team"],
+         "team": by_name.get(form[f"{key}_team"].value(), fallback)}
+        for key, label, fallback in [("home", "Home", teams[0]), ("away", "Away", teams[1])]
+    ]
+    return render(request, "prediction.html", {
+        "form": form,
+        "teams": teams,
+        "sides": sides,
+        "team_cards": [team.as_card() for team in teams],
+        "season": CURRENT_SEASON.replace("-20", "–"),
+        "matchup": matchup,
+    })
 
 
 @never_cache

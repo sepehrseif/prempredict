@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Verify your email{% endblock %}
+
+{% block main_class %}auth-main{% endblock %}
+
+{% block content %}
+  <div class="auth-layout">
+    <section class="auth-panel status-panel" aria-labelledby="verify-heading">
+      {% if status == "confirm" %}
+        <span class="status-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </span>
+        <h1 id="verify-heading">Verify your email</h1>
+        <p class="status-text">Confirm that this email address belongs to you to finish setting up your account.</p>
+        <form method="post">
+          {% csrf_token %}
+          <button class="primary-button" type="submit">Verify email</button>
+        </form>
+        <p class="auth-note"><a href="{% url 'login' %}">Back to login</a></p>
+
+      {% elif status == "success" %}
+        <span class="status-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <h1 id="verify-heading">Email verified</h1>
+        <p class="status-text">Your email address has been verified. You can now log in.</p>
+        <a class="primary-button" href="{% url 'login' %}">Log in</a>
+
+      {% elif status == "expired" %}
+        <span class="status-icon status-icon-error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <h1 id="verify-heading">Link expired</h1>
+        <p class="status-text">Verification links work for 24 hours. This one is older and can no longer be used.</p>
+        <p class="auth-note"><a href="{% url 'login' %}">Back to login</a></p>
+
+      {% else %}
+        <span class="status-icon status-icon-error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </span>
+        <h1 id="verify-heading">Invalid link</h1>
+        <p class="status-text">This verification link is invalid or has already been used.</p>
+        <p class="auth-note"><a href="{% url 'login' %}">Back to login</a></p>
+      {% endif %}
+    </section>
+
+    {% include "registration/pitch.html" %}
+  </div>
+{% endblock %}
