@@ -31,6 +31,7 @@ class Prediction(models.Model):
     away_xg = models.FloatField("away expected goals")
     # Most likely scores overall: [[home goals, away goals, chance in percent], ...].
     likely_scores = models.JSONField(default=list, blank=True)
+    recent_form = models.JSONField(default=dict, blank=True)
 
     version = models.CharField("model version", max_length=32)
 
@@ -63,4 +64,5 @@ class Prediction(models.Model):
                 for score in prediction.likely_scores
             ],
             version=prediction.version,
+            recent_form=prediction.recent_form,
         )

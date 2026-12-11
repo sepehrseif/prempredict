@@ -106,6 +106,32 @@
             {% endfor %}
           </div>
           <p class="result-explanation">{{ prediction.explanation }}</p>
+          <section class="recent-form" aria-labelledby="form-heading">
+            <h3 id="form-heading">Recent form <small>(oldest → newest)</small></h3>
+            <dl>
+              {% for team, results, latest in prediction.recent_form_rows %}
+                <div class="form-row">
+                  <dt>{{ team }}</dt>
+                  <dd>
+                    {% for result in results %}
+                      <span class="form-badge form-{{ result }}">{{ result }}</span>
+                    {% empty %}
+                      Recent form unavailable
+                    {% endfor %}
+                  </dd>
+                  {% if latest %}<dd class="form-date">Latest match {{ latest|date:"j M Y" }}</dd>{% endif %}
+                </div>
+              {% endfor %}
+            </dl>
+            <p class="form-date">
+              {% if prediction.form_checked_at %}
+                Results last checked {{ prediction.form_checked_at|date:"j M Y, H:i T" }}.
+                {% if prediction.recent_form.overdue %}The scheduled check was overdue when this prediction was made.{% endif %}
+              {% else %}
+                Feed check time unavailable for this prediction.
+              {% endif %}
+            </p>
+          </section>
           <section class="scoreline" aria-labelledby="score-heading">
             <h3 class="scoreline-title" id="score-heading">Predicted score</h3>
             <p class="scoreboard" aria-label="{{ prediction.home.short_name }} {{ prediction.predicted_score.home_goals }}, {{ prediction.away.short_name }} {{ prediction.predicted_score.away_goals }}">

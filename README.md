@@ -470,6 +470,24 @@ whole percentages that always add up to 100%. Above the numbers a short headline
 favourite (or "Too close to call" when the top two are less than 5 points apart), and below
 them a sentence reads the chances as "out of 100 matches like this one".
 
+Recent form shows each team's last five completed matches from `data/matches.sqlite3`,
+or as many as are available. Read the badges from oldest to newest. W, D and L mean
+win, draw and loss for the named team, whether they played at home or away.
+If form is unavailable, the rest of the prediction still appears.
+
+With `docker compose up`, the `match-results` service checks the current season's
+Premier League CSV at startup and every six hours. It imports the bundled match
+archive on first use, then adds completed matches and applies score corrections
+to `data/matches.sqlite3`. Both services share this database. Feed failures leave
+the last successful data available, and the worker retries after 15 minutes.
+[Football-Data results source](https://football-data.co.uk/englandm.php)
+
+When running Django directly, start the worker in a second terminal with
+`python manage.py refresh_match_results --watch`. For one immediate check, run
+`python manage.py refresh_match_results`. Each new prediction saves the latest
+included match date for each club and the last successful feed check time.
+The result flags checks that were overdue when the prediction was made.
+
 The result names the model version that produced it, taken from the `created` time in
 `probability_model_params.json` and `poisson_model_params.json` (the newer of the two), so
 retraining the models changes the version shown. If the models cannot be loaded, the page
@@ -510,6 +528,7 @@ of what the fan saw, so retraining the models never changes past predictions:
 | `home_goals`, `away_goals`, `score_chance` | Predicted score and its chance in percent |
 | `home_xg`, `away_xg` | Expected goals |
 | `likely_scores` | The three most likely scores, as `[home goals, away goals, chance]` |
+| `recent_form` | Each team's form when the prediction was made. Older predictions show “Recent form unavailable”. |
 | `version` | Model version that made the prediction |
 
 Admins do not make predictions: `/prediction/` and `/history/` send staff users to the

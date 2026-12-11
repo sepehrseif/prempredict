@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
+from history.models import Prediction
 from prempredict.predictions import PredictionSetupError, model_version
 from prempredict.teams import CURRENT_SEASON, load_teams
 
@@ -59,6 +60,51 @@ class MatchSelectionTests(TestCase):
     def test_prediction_names_the_model_version_that_served_it(self):
         response = self.pick("Arsenal FC", "Chelsea FC")
         self.assertContains(response, f'<span class="version-tag">{model_version()}</span>')
+
+    def test_reopening_uses_saved_form_after_new_results_arrive(self):
+        form = {
+            "teams": {
+                "Arsenal FC": {"results": ["W", "D"], "latest_match": "2026-12-06"},
+                "Chelsea FC": {"results": ["L"], "latest_match": "2026-12-05"},
+            },
+            "checked_at": "2026-12-07T09:30:00+00:00",
+            "overdue": True,
+        }
+        with mock.patch("prempredict.predictions.load_recent_form", return_value=form) as lookup:
+            response = self.pick("Arsenal FC", "Chelsea FC")
+            saved_url, _ = response.redirect_chain[0]
+            lookup.return_value = {"Arsenal FC": ["L"], "Chelsea FC": ["W"]}
+            reopened = self.client.get(saved_url)
+            lookup.assert_called_once_with("Arsenal FC", "Chelsea FC", CURRENT_SEASON)
+
+        self.assertEqual(Prediction.objects.get().recent_form, form)
+        for page in (response, reopened):
+            self.assertContains(page, "oldest → newest")
+            self.assertContains(page, "Results last checked 7 Dec 2026, 10:30 CET")
+            self.assertContains(page, "scheduled check was overdue")
+            self.assertContains(page, '<div class="form-row"><dt>Arsenal</dt><dd>'
+                                '<span class="form-badge form-W">W</span>'
+                                '<span class="form-badge form-D">D</span></dd>'
+                                '<dd class="form-date">Latest match 6 Dec 2026</dd></div>', html=True)
+            self.assertContains(page, '<div class="form-row"><dt>Chelsea</dt><dd>'
+                                '<span class="form-badge form-L">L</span></dd>'
+                                '<dd class="form-date">Latest match 5 Dec 2026</dd></div>', html=True)
+
+    def test_prediction_with_unavailable_form_still_shows_its_result(self):
+        with mock.patch("prempredict.predictions.load_recent_form", return_value={}):
+            response = self.pick("Arsenal FC", "Chelsea FC")
+        self.assertContains(response, "Recent form unavailable", count=2)
+        self.assertContains(response, "Predicted score")
+
+    def test_older_saved_prediction_shows_unavailable_form(self):
+        saved = Prediction.objects.create(
+            user=User.objects.get(username="fan"), home="Arsenal FC", away="Chelsea FC",
+            season=CURRENT_SEASON, home_win=50, draw=30, away_win=20,
+            home_goals=1, away_goals=0, home_xg=1.5, away_xg=1, version="v1",
+        )
+        response = self.client.get(reverse("prediction"), {"saved": saved.pk})
+        self.assertContains(response, "Recent form unavailable", count=2)
+        self.assertContains(response, '<span class="version-tag">v1</span>')
 
     def test_unavailable_model_keeps_the_matchup_and_says_so(self):
         with mock.patch("prempredict.views.predict", side_effect=PredictionSetupError("missing model")), \
