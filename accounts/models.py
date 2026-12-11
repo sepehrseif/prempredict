@@ -26,3 +26,9 @@ class EmailAddress(models.Model):
                 name="accounts_email_unique_case_insensitive",
             ),
         ]
+
+
+class BettingReminderOptOut(models.Model):
+    """A fan who accepted the betting notice and asked to skip future reminders."""
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
