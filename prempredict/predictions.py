@@ -6,10 +6,12 @@ The Poisson model also gives the expected goals and the most likely scorelines.
 """
 import json
 import sys
-from dataclasses import dataclass
-from datetime import datetime
+from dataclasses import dataclass, field
+from datetime import date, datetime
 
 from django.conf import settings
+
+from .recent_form import load_recent_form
 
 # The saved Poisson model was pickled from scripts run inside model/, so loading it
 # needs model/ on the import path (it unpickles as the module poisson_tools).
@@ -76,6 +78,20 @@ class MatchPrediction:
     predicted_score: Scoreline  # most likely score within the favourite outcome
     likely_scores: tuple[Scoreline, ...]  # most likely scores overall
     warnings: tuple[str, ...] = ()
+    recent_form: dict = field(default_factory=dict)
+
+    @property
+    def recent_form_rows(self):
+        for team in (self.home, self.away):
+            entry = self.recent_form.get("teams", {}).get(team.name, {})
+            results = entry.get("results", self.recent_form.get(team.name, []))
+            latest = entry.get("latest_match")
+            yield team.short_name, results, date.fromisoformat(latest) if latest else None
+
+    @property
+    def form_checked_at(self):
+        checked = self.recent_form.get("checked_at")
+        return datetime.fromisoformat(checked) if checked else None
 
     @property
     def favourite(self):
@@ -170,6 +186,7 @@ def from_saved(saved, home, away):
         expected_goals=(saved.home_xg, saved.away_xg),
         predicted_score=Scoreline(saved.home_goals, saved.away_goals, saved.score_chance),
         likely_scores=tuple(Scoreline(*score) for score in saved.likely_scores),
+        recent_form=saved.recent_form,
     )
 
 
@@ -194,4 +211,5 @@ def predict(home, away, season=DEFAULT_SEASON):
         predicted_score=predicted_score(scores, favourite),
         likely_scores=scores[:LIKELY_SCORES],
         warnings=tuple(result["warnings"]),
+        recent_form=load_recent_form(home.name, away.name, season),
     )

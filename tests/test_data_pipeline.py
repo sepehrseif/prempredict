@@ -19,6 +19,7 @@ class DataPipelineTests(unittest.TestCase):
 
             for name in (
                 "combine_data.py",
+                "team_names.py",
                 "import_matches.py",
                 "rebuild_database.py",
                 "schema.sql",

@@ -13,3 +13,10 @@ services:            # top level: the list of containers in this app
       DJANGO_DEBUG: "1"  # development mode (read in prempredict/settings.py)
     volumes:
       - .:/app       # share the project folder so code edits reload without rebuilding
+
+  match-results:
+    build: .
+    command: python manage.py refresh_match_results --watch
+    restart: unless-stopped
+    volumes:
+      - .:/app
