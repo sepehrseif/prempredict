@@ -16,7 +16,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from accounts.emails import emails_print_to_terminal, send_verification_email
-from accounts.models import EmailAddress
+from accounts.models import BettingReminderOptOut, EmailAddress
 from history.models import Prediction
 
 from .dashboard_demo import PREDICTIONS, VERSIONS
@@ -141,19 +141,27 @@ def prediction(request):
     teams = load_teams(CURRENT_SEASON)
     by_name = {team.name: team for team in teams}
     matchup = prediction = None
+    show_notice = acceptance_missing = False
 
     if request.method == "POST":
         form = MatchSelectionForm(request.POST, teams=teams)
-        if form.is_valid():
-            matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
-            try:
-                saved = Prediction.record(request.user, predict(*matchup, season=CURRENT_SEASON), CURRENT_SEASON)
-            except PredictionError:
-                # The page still shows the matchup, with a note that the prediction is unavailable.
-                logger.exception("Prediction failed for %s vs %s", *(team.name for team in matchup))
-            else:
-                # Show the saved result on a new page, so reloading it does not save it again.
-                return redirect(f"{reverse('prediction')}?saved={saved.pk}#match-result")
+        action = request.POST.get("action")
+        if form.is_valid() and action != "cancel":
+            accepted = action == "confirm" and request.POST.get("accept_terms") == "yes"
+            if accepted and request.POST.get("skip_reminder") == "yes":
+                BettingReminderOptOut.objects.get_or_create(user=request.user)
+            show_notice = not accepted and not BettingReminderOptOut.objects.filter(user=request.user).exists()
+            acceptance_missing = show_notice and action == "confirm"
+            if not show_notice:
+                matchup = (by_name[form.cleaned_data["home_team"]], by_name[form.cleaned_data["away_team"]])
+                try:
+                    saved = Prediction.record(request.user, predict(*matchup, season=CURRENT_SEASON), CURRENT_SEASON)
+                except PredictionError:
+                    # The page still shows the matchup, with a note that the prediction is unavailable.
+                    logger.exception("Prediction failed for %s vs %s", *(team.name for team in matchup))
+                else:
+                    # Show the saved result on a new page, so reloading it does not save it again.
+                    return redirect(f"{reverse('prediction')}?saved={saved.pk}#match-result")
     else:
         saved_id = request.GET.get("saved", "")
         saved = request.user.predictions.filter(pk=saved_id).first() if saved_id.isdigit() else None
@@ -174,6 +182,8 @@ def prediction(request):
         "sides": sides,
         "team_cards": [team.as_card() for team in teams],
         "season": CURRENT_SEASON.replace("-20", "–"),
+        "show_notice": show_notice,
+        "acceptance_missing": acceptance_missing,
         "matchup": matchup,
         "prediction": prediction,
     })

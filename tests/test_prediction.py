@@ -15,7 +15,8 @@ class MatchSelectionTests(TestCase):
         self.teams = load_teams(CURRENT_SEASON)
 
     def pick(self, home, away):
-        return self.client.post(reverse("prediction"), {"home_team": home, "away_team": away}, follow=True)
+        return self.client.post(reverse("prediction"), {"home_team": home, "away_team": away,
+                                                        "action": "confirm", "accept_terms": "yes"}, follow=True)
 
     def test_both_dropdowns_list_every_current_team(self):
         response = self.client.get(reverse("prediction"))
@@ -121,3 +122,45 @@ class MatchSelectionTests(TestCase):
         # The ring reads each team's card data from this script.
         self.assertContains(response, 'id="team-cards"')
         self.assertEqual(len(response.context["team_cards"]), len(self.teams))
+
+
+class BettingNoticeTests(TestCase):
+    teams = {"home_team": "Chelsea FC", "away_team": "Arsenal FC"}
+
+    def setUp(self):
+        self.fan = User.objects.create_user("notice-fan")
+        self.client.force_login(self.fan)
+
+    def submit(self, **fields):
+        return self.client.post(reverse("prediction"), {**self.teams, **fields}, follow=True)
+
+    @mock.patch("prempredict.views.predict")
+    def test_direct_post_skip_alone_and_cancel_never_run_prediction(self, predict):
+        first = self.submit()
+        self.assertContains(first, 'name="accept_terms" value="yes" required')
+        self.assertContains(first, 'name="skip_reminder" value="yes">')
+        self.assertContains(first, "Chelsea FC vs Arsenal FC")
+        denied = self.submit(action="confirm", skip_reminder="yes")
+        self.assertContains(denied, "Please accept the terms")
+        cancelled = self.submit(action="cancel", accept_terms="yes", skip_reminder="yes")
+        self.assertNotContains(cancelled, 'name="accept_terms"')
+        for field, value in self.teams.items():
+            self.assertEqual(cancelled.context["form"][field].value(), value)
+        self.assertContains(self.submit(), 'name="accept_terms"')
+        predict.assert_not_called()
+        self.assertFalse(self.fan.predictions.exists())
+
+    def test_acceptance_saves_once_and_reminds_again(self):
+        result = self.submit(action="confirm", accept_terms="yes")
+        self.assertContains(result, "Predicted score")
+        self.assertNotContains(self.client.get(result.redirect_chain[-1][0]), 'name="accept_terms"')
+        self.assertContains(self.submit(), 'name="accept_terms"')
+        self.assertEqual(self.fan.predictions.count(), 1)
+
+    def test_accepted_opt_out_persists_per_fan(self):
+        self.submit(action="confirm", accept_terms="yes", skip_reminder="yes")
+        self.client.logout()
+        self.client.force_login(self.fan)
+        self.assertContains(self.submit(), "Predicted score")
+        self.client.force_login(User.objects.create_user("another-fan"))
+        self.assertContains(self.submit(), 'name="accept_terms"')

@@ -764,3 +764,25 @@
     gap: 1rem;
   }
 }
+
+.betting-notice {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.betting-terms {
+  padding: 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
