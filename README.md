@@ -463,7 +463,11 @@ model reads, so the names match the model exactly.
 
 ### See the prediction
 
-**Get prediction** runs the trained models in `data/` for the chosen match and shows the chance
+After choosing teams, fans confirm that the prediction is for football analysis only and agree
+to avoid using it for betting. Cancel returns to the selected teams. Fans can tick
+**Do not show this betting reminder again** when accepting to save that preference to their account.
+
+After confirmation (or a saved opt-out), **Get prediction** runs the trained models in `data/` for the chosen match and shows the chance
 of a home win, a draw and an away win. Each chance is the average of the probability model
 (`probability_model.joblib`) and the Poisson goal model (`poisson_model.joblib`), rounded to
 whole percentages that always add up to 100%. Above the numbers a short headline says who is

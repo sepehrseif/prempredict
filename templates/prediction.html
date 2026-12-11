@@ -4,7 +4,7 @@
 {% block title %}Match prediction{% endblock %}
 {% block head %}
   <link rel="stylesheet" href="{% static 'prempredict/prediction.css' %}">
-  <script defer src="{% static 'prempredict/team-ring.js' %}"></script>
+  {% if not show_notice %}<script defer src="{% static 'prempredict/team-ring.js' %}"></script>{% endif %}
   <script defer src="{% static 'prempredict/outcome-reveal.js' %}"></script>
 {% endblock %}
 
@@ -25,6 +25,26 @@
         </div>
       {% endif %}
 
+      {% if show_notice %}
+        <section class="betting-notice" aria-labelledby="notice-heading" id="match-result">
+          <h2 id="notice-heading">Confirm your prediction request</h2>
+          <p>{{ sides.0.team.name }} vs {{ sides.1.team.name }}</p>
+          {{ form.home_team.as_hidden }}
+          {{ form.away_team.as_hidden }}
+          {% if acceptance_missing %}
+            <p class="form-error" role="alert">Please accept the terms to get your prediction.</p>
+          {% endif %}
+          <label class="betting-terms">
+            <input type="checkbox" name="accept_terms" value="yes" required>
+            PremPredict predictions are for football analysis only. I agree that I will not use them for betting.
+          </label>
+          <label><input type="checkbox" name="skip_reminder" value="yes"> Do not show this betting reminder again</label>
+          <div class="notice-actions">
+            <button type="submit" class="primary-button" name="action" value="confirm">Confirm prediction</button>
+            <button type="submit" name="action" value="cancel" formnovalidate>Cancel</button>
+          </div>
+        </section>
+      {% else %}
       <div class="matchup">
         {% for side in sides %}
           {% if not forloop.first %}<div class="versus" aria-hidden="true"><span>VS</span></div>{% endif %}
@@ -80,6 +100,7 @@
       </div>
 
       <button class="primary-button predict-button" type="submit">Get prediction</button>
+      {% endif %}
     </form>
 
     {% if matchup %}
