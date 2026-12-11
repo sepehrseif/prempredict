@@ -1,0 +1,56 @@
+"""Match rating-file names to the team names in the season CSVs."""
+
+team_name_map = {
+    "Manchester City": "Man City",
+    "Manchester United": "Man United",
+    "Liverpool FC": "Liverpool",
+    "Arsenal FC": "Arsenal",
+    "Chelsea FC": "Chelsea",
+    "Tottenham Hotspur": "Tottenham",
+    "Newcastle United": "Newcastle",
+    "Aston Villa": "Aston Villa",
+    "West Ham United": "West Ham",
+    "Brighton & Hove Albion": "Brighton",
+    "Wolverhampton Wanderers": "Wolves",
+    "Everton FC": "Everton",
+    "Crystal Palace": "Crystal Palace",
+    "AFC Bournemouth": "Bournemouth",
+    "Fulham FC": "Fulham",
+    "Brentford": "Brentford",
+    "Nottingham Forest": "Nott'm Forest",
+    "Burnley": "Burnley",
+    "Sheffield United": "Sheffield United",
+    "Luton Town": "Luton",
+
+    "Bolton Wanderers": "Bolton",
+    "Watford": "Watford",
+    "Wigan Athletic": "Wigan",
+    "Portsmouth": "Portsmouth",
+    "Blackburn Rovers": "Blackburn",
+    "Middlesbrough FC": "Middlesbrough",
+    "Reading FC": "Reading",
+    "Charlton Athletic": "Charlton",
+    "Derby County": "Derby",
+    "Sunderland AFC": "Sunderland",
+    "Birmingham City": "Birmingham",
+    "West Bromwich Albion": "West Brom",
+    "Hull City": "Hull",
+    "Stoke City": "Stoke",
+    "Blackpool FC": "Blackpool",
+    "Queens Park Rangers": "QPR",
+    "Queens Park Rangers FC": "QPR",
+    "Swansea City": "Swansea",
+    "Norwich City": "Norwich",
+    "Cardiff City": "Cardiff",
+    "Southampton FC": "Southampton",
+    "Leicester City": "Leicester",
+    "Huddersfield Town": "Huddersfield",
+    "Leeds United": "Leeds",
+    "Coventry City": "Coventry",
+    "Ipswich Town": "Ipswich",
+}
+
+
+def normalize_team_name(name):
+    name = " ".join(str(name).split())
+    return team_name_map.get(name, name)
