@@ -5,6 +5,13 @@ import pandas as pd
 from data.team_names import normalize_team_name
 from model.features import _parse_dates
 
+# Reuse the metrics already used to evaluate our models.
+from model.model_tools import (
+    ORDER,
+    brier_score,
+    log_loss,
+    ranked_probability_score,
+)
 
 # Find the folder containing the original season CSV files.
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -172,3 +179,56 @@ def odds_to_probabilities(odds):
     probabilities.columns = ["H", "D", "A"]
 
     return probabilities
+
+
+def evaluate_probabilities(actual_results, probabilities):
+    """Calculate the three comparison metrics for the same matches."""
+    # Empty data cannot produce meaningful scores.
+    if len(actual_results) == 0:
+        raise ValueError("No matches were supplied for evaluation")
+
+    # Each result must have one matching probability row.
+    if len(actual_results) != len(probabilities):
+        raise ValueError("Results and probabilities have different lengths")
+
+    # Check that results and probabilities use the same row indexes.
+    if not actual_results.index.equals(probabilities.index):
+        raise ValueError("Results and probabilities have different indexes")
+
+    # Actual results must be home win, draw or away win.
+    if not actual_results.isin(ORDER).all():
+        raise ValueError("Actual results must contain only H, D or A")
+
+    # Require a probability for each possible outcome.
+    missing = [
+        outcome for outcome in ORDER
+        if outcome not in probabilities.columns
+    ]
+    if missing:
+        raise ValueError(f"Missing probability columns: {missing}")
+
+    # Put outcomes in H, D, A order and convert values to numbers.
+    values = probabilities[ORDER].apply(
+        pd.to_numeric, errors="coerce"
+    )
+
+    # Reject missing probabilities and values outside zero to one.
+    invalid = values.isna() | values.lt(0) | values.gt(1)
+    if invalid.any(axis=1).any():
+        raise ValueError("Probabilities must be numbers between zero and one")
+
+    # Allow small differences caused by saving rounded probabilities.
+    totals = values.sum(axis=1)
+    if (totals.sub(1.0).abs() > 0.0002).any():
+        raise ValueError("Each probability row must sum to one")
+
+    # Normalize small rounding differences before scoring.
+    values = values.div(totals, axis=0)
+
+    # Lower scores mean better predictions for all three metrics.
+    return {
+        "matches": len(actual_results),
+        "log_loss": log_loss(actual_results, values),
+        "brier": brier_score(actual_results, values),
+        "rps": ranked_probability_score(actual_results, values),
+    }
