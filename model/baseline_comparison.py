@@ -20,6 +20,10 @@ from model.features import (
     VALID_END_SEASON,
 )
 
+
+# Locate the saved Poisson predictions for the test matches.
+from model.poisson_tools import POISSON_TEST_PREDICTIONS_PATH
+
 # Find the folder containing the original season CSV files.
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 ODDS_DIR = PROJECT_DIR / "data" / "Seasons information"
@@ -326,11 +330,45 @@ def compare_probability_model():
         }
     )
 
+
+
+    # Read the saved Poisson predictions and match them to the odds.
+    poisson_saved = pd.read_csv(POISSON_TEST_PREDICTIONS_PATH)
+    poisson_matched = align_predictions_with_odds(poisson_saved, odds)
+
+    # Both models must cover exactly the same test games.
+    poisson_keys = pd.MultiIndex.from_frame(
+        poisson_matched[MATCH_KEYS]
+    )
+    if (
+        len(poisson_keys) != len(saved_keys)
+        or not saved_keys.isin(poisson_keys).all()
+    ):
+        raise ValueError("Poisson predictions cover different test matches")
+
+    # Put Poisson rows in the same match order as the probability model.
+    poisson_matched = (
+        poisson_matched.set_index(MATCH_KEYS)
+        .reindex(saved_keys)
+        .reset_index()
+    )
+
+    # Use the same outcome names as the existing scoring functions.
+    poisson = poisson_matched[
+        ["P_Home", "P_Draw", "P_Away"]
+    ].rename(columns={
+        "P_Home": "H",
+        "P_Draw": "D",
+        "P_Away": "A",
+    })
+
+
     # Evaluate every method against exactly the same actual results.
     methods = {
         "Class prior": prior,
         "Bet365 odds": betting,
         "Probability model": model,
+        "Poisson model": poisson,
     }
 
     rows = []
