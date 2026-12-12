@@ -13,6 +13,13 @@ from model.model_tools import (
     ranked_probability_score,
 )
 
+# Use the same data files and test-season boundary as model training.
+from model.features import (
+    DATA_PATH,
+    PROBABILITY_TEST_PREDICTIONS_PATH,
+    VALID_END_SEASON,
+)
+
 # Find the folder containing the original season CSV files.
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 ODDS_DIR = PROJECT_DIR / "data" / "Seasons information"
@@ -260,3 +267,76 @@ def class_prior_probabilities(past_results, match_index):
         },
         index=match_index,
     )
+
+
+
+def compare_probability_model():
+    """Compare the probability model with two baselines on the same games."""
+    # Read historical data and saved held-out predictions.
+    history = pd.read_csv(DATA_PATH)
+    predictions = pd.read_csv(PROBABILITY_TEST_PREDICTIONS_PATH)
+
+    # Saved predictions must contain only test-season matches.
+    if not predictions["Season"].gt(VALID_END_SEASON).all():
+        raise ValueError("Saved predictions include non-test seasons")
+
+    # Read odds and match them to each prediction.
+    odds = load_betting_odds(predictions["Season"].unique())
+    matched = align_predictions_with_odds(predictions, odds)
+
+    # Check that predictions cover the current dataset's entire test set.
+    # This prevents silently evaluating an outdated prediction file.
+    current_test = history.loc[
+        history["Season"].gt(VALID_END_SEASON)
+        & history["FTR"].isin(ORDER),
+        MATCH_KEYS + ["FTR"],
+    ].copy()
+
+    current_test = align_predictions_with_odds(current_test, odds)
+
+    # Compare match identities rather than relying on CSV row order.
+    saved_keys = pd.MultiIndex.from_frame(matched[MATCH_KEYS])
+    current_keys = pd.MultiIndex.from_frame(current_test[MATCH_KEYS])
+
+    if (
+        len(saved_keys) != len(current_keys)
+        or not saved_keys.isin(current_keys).all()
+    ):
+        raise ValueError(
+            "Saved predictions do not match the current test dataset"
+        )
+
+    # Calculate class frequencies using only pre-test results.
+    past_results = history.loc[
+        history["Season"].le(VALID_END_SEASON)
+        & history["FTR"].isin(ORDER),
+        "FTR",
+    ]
+    prior = class_prior_probabilities(past_results, matched.index)
+
+    # Convert betting odds into normalized outcome probabilities.
+    betting = odds_to_probabilities(matched)
+
+    # Rename saved model columns to the standard H, D, A names.
+    model = matched[["P_Home", "P_Draw", "P_Away"]].rename(
+        columns={
+            "P_Home": "H",
+            "P_Draw": "D",
+            "P_Away": "A",
+        }
+    )
+
+    # Evaluate every method against exactly the same actual results.
+    methods = {
+        "Class prior": prior,
+        "Bet365 odds": betting,
+        "Probability model": model,
+    }
+
+    rows = []
+    for name, probabilities in methods.items():
+        scores = evaluate_probabilities(matched["FTR"], probabilities)
+        rows.append({"method": name, **scores})
+
+    # Return the table without changing any saved files.
+    return pd.DataFrame(rows)
