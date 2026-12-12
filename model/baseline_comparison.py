@@ -75,3 +75,62 @@ def load_betting_odds(seasons, source_dir=ODDS_DIR):
         raise ValueError("Duplicate matches found in betting odds")
 
     return odds
+
+
+def align_predictions_with_odds(predictions, odds):
+    """Match saved predictions to odds using season, date and teams."""
+    required = MATCH_KEYS + ["FTR"]
+
+    # Both tables need match details and the actual result.
+    for name, table in (("Predictions", predictions), ("Odds", odds)):
+        missing = [
+            column for column in required
+            if column not in table.columns
+        ]
+        if missing:
+            raise ValueError(f"{name}: missing columns {missing}")
+
+    # Work on copies so the original tables stay unchanged.
+    predictions = predictions.copy()
+    odds = odds.copy()
+
+    # Standardize both tables before matching their rows.
+    for name, table in (("Predictions", predictions), ("Odds", odds)):
+        table["Date"] = _parse_dates(table["Date"])
+
+        for column in ("HomeTeam", "AwayTeam"):
+            names = table[column].astype("string")
+
+            if (names.isna() | names.str.strip().eq("")).any():
+                raise ValueError(f"{name}: missing {column}")
+
+            table[column] = names.map(normalize_team_name)
+
+        # Each match must appear only once in each table.
+        if table.duplicated(MATCH_KEYS).any():
+            raise ValueError(f"{name}: duplicate matches")
+
+    # Keep prediction order and require exactly one odds row per match.
+    aligned = predictions.merge(
+        odds[MATCH_KEYS + ["FTR"] + ODDS_COLUMNS],
+        on=MATCH_KEYS,
+        how="left",
+        suffixes=("", "_odds"),
+        validate="one_to_one",
+        indicator=True,
+        sort=False,
+    )
+
+    # Stop instead of silently excluding unmatched predictions.
+    unmatched = aligned["_merge"].ne("both")
+    if unmatched.any():
+        raise ValueError(
+            f"{unmatched.sum()} predictions have no matching odds record"
+        )
+
+    # Matching records must agree about the actual match result.
+    if aligned["FTR"].ne(aligned["FTR_odds"]).any():
+        raise ValueError("Predictions and odds disagree on match results")
+
+    # Remove temporary columns used to check the match.
+    return aligned.drop(columns=["FTR_odds", "_merge"])
