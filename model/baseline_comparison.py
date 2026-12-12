@@ -232,3 +232,31 @@ def evaluate_probabilities(actual_results, probabilities):
         "brier": brier_score(actual_results, values),
         "rps": ranked_probability_score(actual_results, values),
     }
+
+
+
+def class_prior_probabilities(past_results, match_index):
+    """Use past outcome frequencies as probabilities for every test match."""
+    # We need valid historical results to calculate frequencies.
+    if len(past_results) == 0:
+        raise ValueError("No past results were supplied")
+
+    if not past_results.isin(ORDER).all():
+        raise ValueError("Past results must contain only H, D or A")
+
+    # Calculate the share of home wins, draws and away wins.
+    # An outcome absent from the historical data gets probability zero.
+    frequencies = (
+        past_results.value_counts(normalize=True)
+        .reindex(ORDER, fill_value=0.0)
+    )
+
+    # Give every test match the same historical probabilities.
+    # Preserve the test indexes so evaluation rows stay aligned.
+    return pd.DataFrame(
+        {
+            outcome: frequencies[outcome]
+            for outcome in ORDER
+        },
+        index=match_index,
+    )
