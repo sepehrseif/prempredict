@@ -4,8 +4,94 @@ import pandas as pd
 
 from model.baseline_comparison import (
     align_predictions_with_odds,
+    evaluate_probabilities,
     odds_to_probabilities,
 )
+
+class ProbabilityEvaluationTests(unittest.TestCase):
+    """Check probability scores and reject invalid evaluation data."""
+
+    def test_perfect_predictions_have_zero_scores(self):
+        """Give zero error when every actual result has probability one."""
+        actual = pd.Series(["H", "D", "A"])
+
+        # Each row predicts the actual result with complete certainty.
+        probabilities = pd.DataFrame({
+            "H": [1.0, 0.0, 0.0],
+            "D": [0.0, 1.0, 0.0],
+            "A": [0.0, 0.0, 1.0],
+        })
+
+        scores = evaluate_probabilities(actual, probabilities)
+
+        self.assertEqual(scores["matches"], 3)
+        for metric in ("log_loss", "brier", "rps"):
+            self.assertAlmostEqual(scores[metric], 0.0)
+
+    def test_imperfect_prediction_has_expected_scores(self):
+        """Check all three scores against hand-calculated values."""
+        actual = pd.Series(["H"])
+
+        # For a home win, these probabilities produce known errors.
+        probabilities = pd.DataFrame({
+            "H": [0.5],
+            "D": [0.25],
+            "A": [0.25],
+        })
+
+        scores = evaluate_probabilities(actual, probabilities)
+
+        self.assertAlmostEqual(scores["log_loss"], 0.69314718056)
+        self.assertAlmostEqual(scores["brier"], 0.375)
+        self.assertAlmostEqual(scores["rps"], 0.15625)
+
+    def test_different_indexes_are_rejected(self):
+        """Stop when results and probabilities have different row indexes."""
+        actual = pd.Series(["H"], index=[0])
+
+        # This row has a different index from the actual result.
+        probabilities = pd.DataFrame({
+            "H": [0.5],
+            "D": [0.25],
+            "A": [0.25],
+        }, index=[1])
+
+        with self.assertRaisesRegex(ValueError, "different indexes"):
+            evaluate_probabilities(actual, probabilities)
+
+    def test_incorrect_probability_total_is_rejected(self):
+        """Reject probabilities that do not add up to approximately one."""
+        actual = pd.Series(["H"])
+
+        # These probabilities total 1.5, which is invalid.
+        probabilities = pd.DataFrame({
+            "H": [0.5],
+            "D": [0.5],
+            "A": [0.5],
+        })
+
+        with self.assertRaisesRegex(ValueError, "sum to one"):
+            evaluate_probabilities(actual, probabilities)
+
+    def test_rounded_probabilities_are_normalized(self):
+        """Allow the small rounding error found in saved predictions."""
+        actual = pd.Series(["H"])
+
+        # Saved probabilities can total 0.9999 after rounding.
+        probabilities = pd.DataFrame({
+            "H": [0.3333],
+            "D": [0.3333],
+            "A": [0.3333],
+        })
+
+        scores = evaluate_probabilities(actual, probabilities)
+
+        # After normalization, each outcome has probability one third.
+        self.assertAlmostEqual(scores["log_loss"], 1.09861228867)
+        self.assertAlmostEqual(scores["brier"], 2 / 3)
+        self.assertAlmostEqual(scores["rps"], 5 / 18)
+
+
 
 class MatchAlignmentTests(unittest.TestCase):
     """Check that predictions are matched to the correct betting odds."""
@@ -154,3 +240,5 @@ class OddsProbabilityTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "missing columns"):
             odds_to_probabilities(odds)
+
+
