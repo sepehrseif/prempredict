@@ -449,6 +449,7 @@ Run the configuration tests without creating a test database:
 
 ```sh
 python manage.py test tests.test_database_settings -v 2
+```
 
 ### Pick a match
 
