@@ -8,9 +8,10 @@ from model.baseline_comparison import (
     compare_probability_model,
     evaluate_probabilities,
     odds_to_probabilities,
+    save_comparison_results,
 )
 
-
+from tempfile import TemporaryDirectory
 
 class ProbabilityEvaluationTests(unittest.TestCase):
     """Check probability scores and reject invalid evaluation data."""
@@ -341,3 +342,33 @@ class CompleteComparisonTests(unittest.TestCase):
             ValueError, "different test matches"
         ):
             self.run_comparison(incomplete)
+
+class ComparisonOutputTests(unittest.TestCase):
+    """Check that comparison results are saved correctly."""
+
+    def test_table_and_report_are_saved(self):
+        """Save outputs in a temporary folder and check their contents."""
+        # Use example scores so the test does not depend on real datasets.
+        table = pd.DataFrame([{
+            "method": "Example model",
+            "matches": 2,
+            "log_loss": 0.75,
+            "brier": 0.45,
+            "rps": 0.15,
+        }])
+
+        # Temporary files keep the project's real reports unchanged.
+        with TemporaryDirectory() as folder:
+            csv_path, report_path = save_comparison_results(
+                table, output_dir=folder
+            )
+
+            # Read the saved CSV and check its values and column names.
+            saved_table = pd.read_csv(csv_path)
+            pd.testing.assert_frame_equal(saved_table, table)
+
+            # Check that the text report includes the result and explanation.
+            report = report_path.read_text(encoding="utf-8")
+            self.assertIn("Example model", report)
+            self.assertIn("Lower scores are better", report)
+            self.assertIn("not betting profitability", report)
