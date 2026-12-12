@@ -89,7 +89,7 @@ The dataset covers the 2006–2007 to 2026–2027 seasons. The 2026–2027 seaso
 
 ### 2. Selecting relevant columns
 
-The original match CSV files may contain additional information, including betting odds and other columns that are not needed for this project.
+The original match CSV files contain additional columns, including betting odds. Odds are excluded from model training inputs but are used separately for baseline evaluation.
 
 Only the relevant columns are selected:
 
@@ -98,7 +98,7 @@ Only the relevant columns are selected:
 - Match statistics: `HS`, `AS`, `HST`, `AST`, `HF`, `AF`, `HC`, `AC`, `HY`, `AY`, `HR`, and `AR`.
 - Expected goals: `HxG` and `AxG`, when available.
 
-Betting-related columns are excluded because they are not required in the final dataset.
+Betting-related columns are excluded from the combined training dataset. The baseline comparison reads them directly from the original seasonal CSV files.
 
 Some older seasons may not contain all columns. Missing optional columns are handled during the combining process rather than causing the entire season to fail.
 
@@ -573,6 +573,67 @@ State if you are open to contributions and what your requirements are for accept
 For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
 You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+
+
+## Compare models against baselines
+
+Issue #6 evaluates whether our predictions improve on simple historical frequencies and betting-odds probabilities.
+
+Run from the project root with the project environment activated:
+
+```bash
+python -m model.baseline_comparison
+```
+
+The command compares five methods on the same completed test matches:
+
+- **Class prior:** home/draw/away frequencies from training and validation seasons only.
+- **Bet365 odds:** probabilities calculated from `B365H`, `B365D` and `B365A`.
+- **Probability model:** saved held-out probability predictions.
+- **Poisson model:** saved held-out outcome probabilities derived from predicted goals.
+- **Website ensemble:** an equal-weight average of the two models.
+
+For each outcome, betting odds are converted using:
+
+```text
+implied probability = 1 / decimal odds
+normalized probability = implied probability / sum of all three implied probabilities
+```
+
+Matches are aligned by season, date and normalized team names. Actual results must agree between sources. Missing matches, duplicate records or invalid odds stop the comparison rather than silently excluding games.
+
+The test set contains seasons after 2022–2023. Evaluation uses saved test predictions, not the final models refitted on all available data. Saved probabilities are rounded, so the ensemble evaluation approximates the website's combination before display rounding.
+
+### Results
+
+Current results cover 1,280 matches from 2023–2024 through the incomplete 2026–2027 season.
+
+| Method | Log loss | Brier | RPS |
+|---|---:|---:|---:|
+| Class prior | 1.075722 | 0.651379 | 0.231730 |
+| Bet365 odds | 0.974464 | 0.580201 | 0.197114 |
+| Probability model | 0.985767 | 0.588846 | 0.200853 |
+| Poisson model | 0.983173 | 0.586702 | 0.200339 |
+| Website ensemble (50/50) | 0.984037 | 0.587519 | 0.200511 |
+
+Lower scores are better for all three metrics. Brier is the mean sum of squared errors across the three outcomes. RPS uses the H/D/A order and divides the cumulative squared error by two.
+
+All model methods beat class prior, but Bet365 odds perform better on all three metrics in this evaluation. These results measure prediction quality; they do not establish betting profitability or guarantee future performance.
+
+The command saves results beside the model files:
+
+- `data/baseline_comparison.csv`
+- `data/baseline_comparison_report.txt`
+
+Rerun the comparison after regenerating test predictions. Update this results table if the outputs change.
+
+### Tests
+
+```bash
+python -m unittest tests.test_baseline_comparison -v
+```
+
+Tests cover match alignment, probability conversion, metric calculations, ensemble evaluation and report saving. They do not connect to the shared database.
 
 ## Authors and acknowledgment
 - Shohil Balaji
