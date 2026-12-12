@@ -134,3 +134,41 @@ def align_predictions_with_odds(predictions, odds):
 
     # Remove temporary columns used to check the match.
     return aligned.drop(columns=["FTR_odds", "_merge"])
+
+
+def odds_to_probabilities(odds):
+    """Convert decimal betting odds into normalized H, D and A probabilities."""
+    # All three outcome odds are needed for a fair comparison.
+    missing = [
+        column for column in ODDS_COLUMNS
+        if column not in odds.columns
+    ]
+    if missing:
+        raise ValueError(f"Odds: missing columns {missing}")
+
+    # Convert text values to numbers; invalid text becomes a missing value.
+    values = odds[ODDS_COLUMNS].apply(
+        pd.to_numeric, errors="coerce"
+    )
+
+    # Decimal odds must be finite numbers greater than one.
+    invalid = (
+        values.isna()
+        | values.le(1)
+        | values.isin([float("inf"), float("-inf")])
+    )
+    if invalid.any(axis=1).any():
+        raise ValueError(
+            "Betting odds must be finite numbers greater than one"
+        )
+
+    # Invert the odds to obtain the initial implied probabilities.
+    implied = 1.0 / values
+
+    # Normalize each match so its three probabilities sum to one.
+    probabilities = implied.div(implied.sum(axis=1), axis=0)
+
+    # Use the same outcome order as the existing model metrics.
+    probabilities.columns = ["H", "D", "A"]
+
+    return probabilities
