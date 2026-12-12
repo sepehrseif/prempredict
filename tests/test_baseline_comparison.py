@@ -1,12 +1,16 @@
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 
 from model.baseline_comparison import (
     align_predictions_with_odds,
+    compare_probability_model,
     evaluate_probabilities,
     odds_to_probabilities,
 )
+
+
 
 class ProbabilityEvaluationTests(unittest.TestCase):
     """Check probability scores and reject invalid evaluation data."""
@@ -241,4 +245,99 @@ class OddsProbabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing columns"):
             odds_to_probabilities(odds)
 
+class CompleteComparisonTests(unittest.TestCase):
+    """Check the full comparison using small example datasets."""
 
+    def setUp(self):
+        """Prepare historical results, predictions and matching odds."""
+        # These two games belong to the test seasons.
+        self.predictions = pd.DataFrame({
+            "Season": ["2023-2024", "2023-2024"],
+            "Date": ["2023-08-12", "2023-08-13"],
+            "HomeTeam": ["Arsenal", "Chelsea"],
+            "AwayTeam": ["Liverpool", "Everton"],
+            "FTR": ["H", "D"],
+            "P_Home": [0.6, 0.3],
+            "P_Draw": [0.2, 0.4],
+            "P_Away": [0.2, 0.3],
+        })
+
+        # Earlier results provide the class prior without using test results.
+        past = pd.DataFrame({
+            "Season": ["2022-2023"] * 3,
+            "Date": ["2022-08-01", "2022-08-02", "2022-08-03"],
+            "HomeTeam": ["Arsenal", "Chelsea", "Liverpool"],
+            "AwayTeam": ["Everton", "Arsenal", "Chelsea"],
+            "FTR": ["H", "D", "A"],
+        })
+        test_matches = self.predictions.drop(
+            columns=["P_Home", "P_Draw", "P_Away"]
+        )
+        self.history = pd.concat(
+            [past, test_matches], ignore_index=True
+        )
+
+        # Poisson uses different probabilities for the same games.
+        self.poisson = self.predictions.copy()
+        self.poisson["P_Home"] = [0.4, 0.2]
+        self.poisson["P_Draw"] = [0.3, 0.6]
+        self.poisson["P_Away"] = [0.3, 0.2]
+
+        # Provide valid odds for both test games.
+        self.odds = test_matches.copy()
+        self.odds["B365H"] = [2.0, 3.0]
+        self.odds["B365D"] = [4.0, 3.0]
+        self.odds["B365A"] = [4.0, 3.0]
+
+    def run_comparison(self, poisson):
+        """Supply example tables instead of reading project files."""
+        # The comparison reads history, probability predictions, then Poisson.
+        with patch(
+            "model.baseline_comparison.pd.read_csv",
+            side_effect=[self.history, self.predictions, poisson],
+        ), patch(
+            "model.baseline_comparison.load_betting_odds",
+            return_value=self.odds,
+        ):
+            return compare_probability_model()
+
+    def test_all_methods_use_the_same_games(self):
+        """Check all five methods and the combined model's scores."""
+        table = self.run_comparison(self.poisson).set_index("method")
+
+        # Every method must evaluate both example games.
+        self.assertEqual(len(table), 5)
+        self.assertTrue(table["matches"].eq(2).all())
+
+        # Equal weighting gives these combined probabilities.
+        expected = pd.DataFrame({
+            "H": [0.5, 0.25],
+            "D": [0.25, 0.5],
+            "A": [0.25, 0.25],
+        })
+        expected_scores = evaluate_probabilities(
+            self.predictions["FTR"], expected
+        )
+
+        # Confirm that the comparison really uses the 50/50 average.
+        for metric in ("log_loss", "brier", "rps"):
+            self.assertAlmostEqual(
+                table.loc["Website ensemble (50/50)", metric],
+                expected_scores[metric],
+            )
+
+    def test_poisson_row_order_does_not_change_scores(self):
+        """Match games by identity instead of their CSV row positions."""
+        original = self.run_comparison(self.poisson)
+        shuffled = self.run_comparison(self.poisson.iloc[::-1])
+
+        pd.testing.assert_frame_equal(original, shuffled)
+
+    def test_missing_poisson_match_is_rejected(self):
+        """Stop rather than compare models on different game sets."""
+        incomplete = self.poisson.iloc[:1]
+
+        with self.assertRaisesRegex(
+            ValueError, "different test matches"
+        ):
+            self.run_comparison(incomplete)
