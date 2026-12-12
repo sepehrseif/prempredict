@@ -1,0 +1,26 @@
+MODEL COMPARISON AGAINST BASELINES
+
+Test seasons: seasons after 2022-2023.
+All methods are evaluated on the same completed test matches.
+Class prior uses completed training and validation results only.
+
+Betting odds source: Bet365 columns B365H, B365D and B365A
+from the original CSV files in data/Seasons information/.
+Implied probabilities: invert each odd, then divide by their total.
+Missing or invalid odds stop evaluation; no games are silently dropped.
+
+Model predictions come from the saved test-prediction CSV files.
+The final models refitted on all data are not used for this evaluation.
+The website ensemble gives each probability model equal weight.
+Saved predictions are rounded, so ensemble scores are approximate.
+
+Metrics: log loss, multiclass Brier score and RPS in H/D/A order.
+Lower scores are better for all three metrics.
+These scores measure prediction quality, not betting profitability.
+
+                  method  matches  log_loss    brier      rps
+             Class prior     1280  1.075722 0.651379 0.231730
+             Bet365 odds     1280  0.974464 0.580201 0.197114
+       Probability model     1280  0.985767 0.588846 0.200853
+           Poisson model     1280  0.983173 0.586702 0.200339
+Website ensemble (50/50)     1280  0.984037 0.587519 0.200511

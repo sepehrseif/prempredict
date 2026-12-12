@@ -392,3 +392,65 @@ def compare_probability_model():
 
     # Return the table without changing any saved files.
     return pd.DataFrame(rows)
+
+
+def save_comparison_results(table, output_dir=PROJECT_DIR / "data"):
+    """Save the comparison table and a short explanation of the method."""
+    # Keep evaluation outputs beside the saved model files.
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_path = output_dir / "baseline_comparison.csv"
+    report_path = output_dir / "baseline_comparison_report.txt"
+
+    # Save numeric results in a format that spreadsheets can read.
+    table.to_csv(csv_path, index=False, float_format="%.8f")
+
+    # Explain how the comparison was performed and its limitations.
+    explanation = [
+        "MODEL COMPARISON AGAINST BASELINES",
+        "",
+        f"Test seasons: seasons after {VALID_END_SEASON}.",
+        "All methods are evaluated on the same completed test matches.",
+        "Class prior uses completed training and validation results only.",
+        "",
+        "Betting odds source: Bet365 columns B365H, B365D and B365A",
+        "from the original CSV files in data/Seasons information/.",
+        "Implied probabilities: invert each odd, then divide by their total.",
+        "Missing or invalid odds stop evaluation; no games are silently dropped.",
+        "",
+        "Model predictions come from the saved test-prediction CSV files.",
+        "The final models refitted on all data are not used for this evaluation.",
+        "The website ensemble gives each probability model equal weight.",
+        "Saved predictions are rounded, so ensemble scores are approximate.",
+        "",
+        "Metrics: log loss, multiclass Brier score and RPS in H/D/A order.",
+        "Lower scores are better for all three metrics.",
+        "These scores measure prediction quality, not betting profitability.",
+        "",
+        table.to_string(
+            index=False,
+            float_format=lambda value: f"{value:.6f}",
+        ),
+    ]
+
+    # Save the explanation and results as a readable text report.
+    report_path.write_text(
+        "\n".join(explanation) + "\n",
+        encoding="utf-8",
+    )
+
+    return csv_path, report_path
+
+
+# Run the comparison only when this module is executed as a command.
+if __name__ == "__main__":
+    results = compare_probability_model()
+    saved_csv, saved_report = save_comparison_results(results)
+
+    print(results.to_string(
+        index=False,
+        float_format=lambda value: f"{value:.6f}",
+    ))
+    print(f"\nTable saved to: {saved_csv}")
+    print(f"Report saved to: {saved_report}")
