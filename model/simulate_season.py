@@ -156,6 +156,101 @@ def simulate(table, remaining, grids, sims=10000, seed=0):
     return result.sort_values(["Title", "Exp_Pts"], ascending=False)
 
 
+# ---------------------------------------------------------------- run_season_simulation
+def run_season_simulation(
+    season=None,
+    sims=10000,
+    seed=0,
+    fixtures_path=None,
+    standings_path=None,
+):
+    """
+    Run a season simulation and return the complete league table.
+
+    This function is used by the Django API.
+    It does not print anything to the terminal.
+    """
+    features, _ = _project()
+
+    season = season or features.DEFAULT_SEASON
+
+    fixtures_path = (
+        fixtures_path
+        or features.DATA_FOLDER / "premier-league-fixtures.xlsx"
+    )
+
+    standings_path = (
+        standings_path
+        or features.DATA_FOLDER / "premier-league-standings-2026.csv"
+    )
+
+    ratings = features.load_season_ratings(season)
+
+    def resolve(name):
+        return features.resolve_team(name, ratings.index, season)
+
+    # Read and resolve fixtures.
+    fixtures = read_fixtures(fixtures_path)
+
+    fixtures["Home"] = fixtures["Home"].map(resolve)
+    fixtures["Away"] = fixtures["Away"].map(resolve)
+
+    teams = set(fixtures["Home"]) | set(fixtures["Away"])
+
+    # Build the current table from played fixtures.
+    table = current_table(fixtures, teams)
+
+    remaining = fixtures[
+        ~fixtures["Played"]
+    ].reset_index(drop=True)
+
+    if remaining.empty:
+        raise ValueError("No remaining fixtures: the season is finished.")
+
+    # Check the standings CSV.
+    warnings = check_standings(
+        standings_path,
+        table,
+        resolve,
+    )
+
+    # Predict scoreline probabilities for remaining fixtures.
+    grids, data = predict_grids(
+        remaining,
+        season,
+        list(zip(remaining["Home"], remaining["Away"])),
+    )
+
+    in_data = int((data["Season"] == season).sum())
+    played = int(fixtures["Played"].sum())
+
+    if in_data != played:
+        warnings.append(
+            f"The match data file has {in_data} matches of {season} "
+            f"but the fixtures file has {played} played. "
+            "Elo and form come from the data file - update it "
+            "for the best predictions."
+        )
+
+    # Simulate the remaining season.
+    result = simulate(
+        table,
+        remaining,
+        grids,
+        sims=sims,
+        seed=seed,
+    )
+
+    metadata = {
+        "season": season,
+        "simulations": sims,
+        "played_fixtures": played,
+        "remaining_fixtures": len(remaining),
+        "warnings": warnings,
+    }
+
+    return result, metadata
+
 # ---------------------------------------------------------------- main
 def main():
     features, _ = _project()
