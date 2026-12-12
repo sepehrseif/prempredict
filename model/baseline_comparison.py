@@ -363,7 +363,7 @@ def compare_probability_model():
     })
 
 
-    # Evaluate every method against exactly the same actual results.
+       # Evaluate every method against exactly the same actual results.
     methods = {
         "Class prior": prior,
         "Bet365 odds": betting,
@@ -375,6 +375,20 @@ def compare_probability_model():
     for name, probabilities in methods.items():
         scores = evaluate_probabilities(matched["FTR"], probabilities)
         rows.append({"method": name, **scores})
+
+    # Both models have passed validation; normalize rounding differences.
+    model_normalized = model.div(model.sum(axis=1), axis=0)
+    poisson_normalized = poisson.div(poisson.sum(axis=1), axis=0)
+
+    # Give both models equal weight, as the website does.
+    ensemble = (model_normalized + poisson_normalized) / 2
+
+    # Score the combined probabilities on the same test matches.
+    ensemble_scores = evaluate_probabilities(matched["FTR"], ensemble)
+    rows.append({
+        "method": "Website ensemble (50/50)",
+        **ensemble_scores,
+    })
 
     # Return the table without changing any saved files.
     return pd.DataFrame(rows)
