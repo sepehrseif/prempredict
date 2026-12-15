@@ -88,4 +88,4 @@ This is an ongoing educational project. Data quality, seasonal coverage and team
 
 Original course repository hosted on Chalmers GitLab. Model development, interface work and other components reflect the combined work of the team.
 
-No open-source licence has been added to this portfolio copy. Code and dataset reuse remain subject to the applicable authors’ and data providers’ rights. Historical match results are sourced through [Football-Data](https://football-data.co.uk/englandm.php).
+No open-source licence has been added to this portfolio copy. Code and dataset reuse remain subject to the applicable authors’ and data providers’ rights. Historical match results are sourced through [Football-Data](https://football-data.co.uk/englandm.php). Team ratings are sourced from [SoFIFA](https://sofifa.com/).
